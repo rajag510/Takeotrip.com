@@ -60,7 +60,23 @@
 }
 .motion-home .hero .content{
   padding-top:90px;
-  padding-bottom:148px;
+  padding-bottom:156px;
+}
+.motion-home .hero .eyebrow{
+  display:inline-block;
+  margin:0 0 10px;
+}
+.motion-home .hero h1{
+  margin:0 0 18px;
+}
+.motion-home .hero .hero-copy{
+  margin:0;
+  max-width:520px;
+  line-height:1.45;
+}
+.motion-home .hero .cta{
+  display:inline-flex;
+  margin:22px 0 0;
 }
 .motion-home .cta,
 .motion-home .promo-cta{
@@ -84,7 +100,6 @@
   transition:transform .15s ease,box-shadow .15s ease,filter .15s ease;
 }
 .motion-home .cta{
-  margin-top:22px;
   min-height:50px;
   padding:0 24px;
   font-size:14px;
@@ -115,9 +130,50 @@
     0 2px 0 var(--deep),
     0 6px 14px #10174833;
 }
+.motion-home .search{
+  gap:18px;
+  padding:22px 22px 20px;
+}
+.motion-home .search-tabs{
+  margin-bottom:0;
+  padding-bottom:14px;
+}
+.motion-home [data-home-panel]{
+  display:flex;
+  flex-direction:column;
+  gap:16px;
+}
+.motion-home [data-home-panel="flights"] .trip-types{
+  margin:0;
+}
+.motion-home [data-home-panel="flights"] .flight-row{
+  margin:0;
+}
+.motion-home [data-home-panel] > p{
+  margin:0;
+}
+.motion-home #multi-note{
+  margin:0;
+  color:#4e556e;
+  font-size:13px;
+  line-height:1.4;
+}
 @media(max-width:760px){
   .motion-home .hero .content{
     padding-top:72px;
-    padding-bottom:190px;
+    padding-bottom:198px;
+  }
+  .motion-home .hero h1{
+    margin:0 0 14px;
+  }
+  .motion-home .hero .cta{
+    margin-top:18px;
+  }
+  .motion-home .search{
+    gap:16px;
+    padding:16px;
+  }
+  .motion-home [data-home-panel]{
+    gap:14px;
   }
 }
