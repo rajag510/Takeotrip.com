@@ -1,0 +1,17 @@
+---
+import { brand, logoBox } from '../data/brand';
+
+interface Props {
+  variant?: 'navy' | 'white';
+  height?: number;
+  loading?: 'eager' | 'lazy';
+}
+const { variant = 'navy', height = 32, loading = 'eager' } = Astro.props;
+const box = logoBox(height);
+const file = variant === 'white' ? brand.whiteLogo : brand.colorLogo;
+---
+<picture>
+  <source type="image/avif" srcset={file.avif} />
+  <source type="image/webp" srcset={file.webp} />
+  <img src={file.png} alt="Takeotrip.com" width={box.width} height={box.height} loading={loading} decoding="async" />
+</picture>

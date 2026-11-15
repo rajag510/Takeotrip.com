@@ -1,0 +1,105 @@
+---
+import Base from '../../layouts/Base.astro';
+import Enquiry from '../../components/Enquiry.astro';
+import { categoryLabel, visaCountries, visaRegions, type VisaCategory } from '../../lib/visa';
+import { siteOrigin } from '../../lib/env';
+import Faq from '../../components/Faq.astro';
+import { faqPageLd, visaHubFaqs } from '../../lib/faq';
+
+const origin = siteOrigin(Astro.site);
+const jsonLd = [
+  {
+    '@type': 'WebPage',
+    name: 'Visa for Indians',
+    url: `${origin}/visa`,
+    description: 'Visa for Indians: sourced notes and filing for seven countries. Other destinations are listed as coming soon.',
+  },
+  {
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: origin },
+      { '@type': 'ListItem', position: 2, name: 'Visa services', item: `${origin}/visa` },
+    ],
+  },
+  faqPageLd(visaHubFaqs),
+];
+const categories: VisaCategory[] = ['visa-free', 'visa-on-arrival', 'e-visa', 'visa-required', 'conditional', 'unverified'];
+---
+<Base
+  title="Visa for Indians"
+  description="Visa for Indians, with filing open for seven countries. Other destinations say coming soon. Rules change, so confirm the official source."
+  path="/visa"
+  jsonLd={jsonLd}
+>
+  <section class="section">
+    <div class="wrap">
+      <p class="note">For Indian citizens, unless the card says otherwise</p>
+      <h1>Visa for Indians</h1>
+      <p><a href="/visa-map">Open the visa map</a> for the same categories, including countries we did not guess.</p>
+      <div class="disclaimer-banner">
+        <p><strong>Visa rules change often.</strong> Always confirm with the official embassy, consulate, or government portal before you apply or buy a non-refundable ticket. Takeotrip.com is not a government agency and is not affiliated with any embassy or visa centre.</p>
+      </div>
+      <p class="lead">Filing is open for the UAE, Thailand, Cambodia, Vietnam, Indonesia, Malaysia, and the Philippines. Other countries say Coming soon. Categories are filled only from India's Ministry of External Affairs or the destination's own site. If a fee or a timeline is not on this page, we did not have it from an official source. Do not treat a blank as a zero.</p>
+      <div class="visa-tools">
+        <div class="field">
+          <label for="visa-q">Search countries</label>
+          <input id="visa-q" type="search" placeholder="Try Thailand, UAE, Japan" autocomplete="off" />
+        </div>
+        <div class="field">
+          <label for="visa-region">Region</label>
+          <select id="visa-region">
+            <option value="">All regions</option>
+            {visaRegions.map((region) => <option value={region}>{region}</option>)}
+          </select>
+        </div>
+        <div class="field">
+          <label for="visa-cat">Category for Indian citizens</label>
+          <select id="visa-cat">
+            <option value="">All categories</option>
+            {categories.map((category) => <option value={category}>{categoryLabel[category]}</option>)}
+          </select>
+        </div>
+      </div>
+      <p id="visa-count" class="note" aria-live="polite">{visaCountries.length} countries and territories</p>
+      <div class="visa-grid" id="visa-grid">
+        {visaCountries.map((country) => (
+          <a class="visa-card" href={`/visa/${country.slug}`} data-name={country.name.toLowerCase()} data-region={country.region} data-category={country.category}>
+            <span class="flag" aria-hidden="true">{country.flag}</span>
+            <span>
+              <h2>{country.name}</h2>
+              <span class:list={['badge', country.category]}>{categoryLabel[country.category]}</span>
+              {country.service === 'live' && <span class="badge live">Filing open</span>}
+              {country.service === 'soon' && <span class="badge soon">Coming soon</span>}
+            </span>
+          </a>
+        ))}
+      </div>
+      </div>
+  </section>
+  <Enquiry level="h2" form="visa-enquiry" title="Still want a human to look?" intro="This box is only a question. To file a visa, open the country and choose Start visa application. Do not put a passport number in this message." />
+  <Faq heading="Visa for Indians: FAQs" items={visaHubFaqs} />
+</Base>
+<script>
+  const q = document.querySelector<HTMLInputElement>('#visa-q');
+  const region = document.querySelector<HTMLSelectElement>('#visa-region');
+  const category = document.querySelector<HTMLSelectElement>('#visa-cat');
+  const cards = [...document.querySelectorAll<HTMLAnchorElement>('.visa-card')];
+  const count = document.querySelector('#visa-count');
+  const apply = () => {
+    const query = (q?.value || '').trim().toLowerCase();
+    const regionValue = region?.value || '';
+    const categoryValue = category?.value || '';
+    let shown = 0;
+    for (const card of cards) {
+      const ok = (!query || (card.dataset.name || '').includes(query))
+        && (!regionValue || card.dataset.region === regionValue)
+        && (!categoryValue || card.dataset.category === categoryValue);
+      card.hidden = !ok;
+      if (ok) shown += 1;
+    }
+    if (count) count.textContent = `${shown} shown`;
+  };
+  q?.addEventListener('input', apply);
+  region?.addEventListener('change', apply);
+  category?.addEventListener('change', apply);
+</script>

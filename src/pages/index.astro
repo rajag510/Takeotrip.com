@@ -1,0 +1,459 @@
+---
+import Base from '../layouts/Base.astro';
+import Picture from '../components/Picture.astro';
+import PopularRoutes from '../components/PopularRoutes.astro';
+import Sky from '../components/Sky.astro';
+import Icon from '../components/Icon.astro';
+import { features, fareBrands, photos, trustBadges } from '../data/site';
+import { routes } from '../data/routes';
+import { searchFlights } from '../lib/flight-search';
+import { addDays, defaultDepart, formatMoney } from '../lib/format';
+import { bookingsCount } from '../lib/env';
+import { testimonials } from '../data/testimonials';
+import Faq from '../components/Faq.astro';
+import { faqPageLd, homeFaqs } from '../lib/faq';
+import { getCollection } from 'astro:content';
+
+const journalGroup: Record<string, { group: string; label: string }> = {
+  'how-takeotrip-shows-fares': { group: 'news', label: 'Travel & News' },
+  'cheapest-flights-delhi-to-goa': { group: 'guides', label: 'Guides' },
+  'affordable-months-fly-dubai': { group: 'tips', label: 'Travel Tips' },
+  'mumbai-bangkok-long-weekend': { group: 'guides', label: 'Guides' },
+  'bengaluru-singapore-when-to-book': { group: 'guides', label: 'Guides' },
+};
+const posts = (await getCollection('blog'))
+  .filter((post) => !post.data.draft)
+  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
+  .map((post) => {
+    const meta = journalGroup[post.id] || { group: 'guides', label: post.data.category };
+    const when = post.data.pubDate.toLocaleDateString('en-IN', { month: 'short', year: 'numeric' });
+    const photos: Record<string, { photo: string; photoAlt: string }> = {
+      news: { photo: 'https://images.unsplash.com/photo-1697360855755-eaf8c2779c7c?auto=format&fit=crop&w=800&q=80', photoAlt: 'Dubai skyline at night' },
+      tips: { photo: 'https://images.unsplash.com/photo-1727193119530-33131863aa4d?auto=format&fit=crop&w=800&q=80', photoAlt: 'Coastline at Palolem Beach in Goa' },
+      guides: { photo: 'https://images.unsplash.com/photo-1622833065251-be0d3ceaea04?auto=format&fit=crop&w=800&q=80', photoAlt: 'Bali rice terraces' },
+    };
+    return { ...post, ...meta, when, ...(photos[meta.group] || photos.guides) };
+  });
+
+const depart = defaultDepart();
+const back = addDays(depart, 6);
+const tripMonths = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const tripFace = (iso: string) => {
+  const [year, month, day] = iso.split('-');
+  return `${Number(day)} ${tripMonths[Number(month) - 1]} ${year}`;
+};
+const departFace = tripFace(depart);
+const returnFace = tripFace(back);
+const dealSlugs = ['delhi-to-dubai', 'mumbai-to-london', 'delhi-to-new-york', 'bengaluru-to-singapore'];
+const deals = await Promise.all(dealSlugs.map(async (slug) => {
+  const route = routes.find((item) => item.slug === slug)!;
+  const fares = await searchFlights({
+    origin: route.origin,
+    destination: route.destination,
+    depart,
+    returnDate: back,
+    adults: 1,
+    currency: 'INR',
+    trip: 'round',
+    subid: `takeotrip-deal-${slug}`,
+  });
+  const cheapest = fares.results[0];
+  return { route, fare: cheapest, source: fares.source, currency: fares.currency };
+}));
+const count = bookingsCount();
+const featureIcons = ['plane', 'id-card', 'book-open', 'id-card', 'shield-check'];
+const utility = [
+  { href: '/tracker', icon: 'radar', title: 'Aircraft positions', text: 'Off until a commercial data licence is confirmed. Not a flight-number tracker.' },
+  { href: '/currency-converter', icon: 'arrow-left-right', title: 'Currency converter', text: 'ECB reference rates, once each business day. Not a bank buying rate.' },
+  { href: '/visa', icon: 'book-open', title: 'Visa for Indians', text: 'Filing is open for seven countries. We do not stamp passports.' },
+  { href: '/insurance', icon: 'shield-check', title: 'Travel insurance', text: 'Enquiry only. We do not sell a policy on this page.' },
+];
+---
+<Base
+  title="Find the trip that feels right"
+  description="Compare routes, choose your dates, and take the next step with confidence. Cached fares can change before you pay."
+  path="/"
+  chrome="motion"
+  jsonLd={[faqPageLd(homeFaqs)]}
+>
+  <div class="motion-home">
+    <section class="hero" aria-label="Homepage">
+      <Sky />
+      <span class="plane-note">Take off into your next getaway</span>
+      <div class="content">
+        <span class="eyebrow">PLAN YOUR NEXT GETAWAY</span>
+        <h1>Find the trip that feels right.</h1>
+        <p class="hero-copy">Compare routes, choose your dates, and take the next step with confidence.</p>
+        <a class="cta" href="#search">Explore flights</a>
+      </div>
+    </section>
+    <div class="search-wrap" id="search">
+      <form class="search" data-fare-form action="/search" method="get" id="home-search">
+        <nav class="search-tabs" aria-label="Search services">
+          <button type="button" data-home-tab="flights" aria-pressed="true"><span class="service-icon" aria-hidden="true"><svg viewBox="0 0 32 32"><defs><linearGradient id="iconFlight" x2="0" y2="1"><stop stop-color="#7fb3ff"/><stop offset="1" stop-color="#1748b0"/></linearGradient></defs><path d="M4 18.5 13 16 10 5.5q-.2-1.5 1.3-1.8l2.1-.4 6.1 11.5 7.2-2q2.4-.6 3.2 1.3.6 1.7-1.8 2.7L11 25.3 6 23q-1.7-.8-.7-2.1l2-1.3z" fill="url(#iconFlight)" stroke="#163b8c" stroke-width=".7" stroke-linejoin="round"/><path d="m12 6 2 .5m6 8.3 6.7-1.9" stroke="#fff" stroke-width="1" stroke-linecap="round" opacity=".9"/></svg></span>Flights</button>
+          <button type="button" data-home-tab="hotels" aria-pressed="false"><span class="service-icon" aria-hidden="true"><svg viewBox="0 0 32 32"><defs><linearGradient id="iconHotel" x2="0" y2="1"><stop stop-color="#94c4ff"/><stop offset="1" stop-color="#2862c5"/></linearGradient></defs><path d="M7 27V8l9-4 9 4v19z" fill="url(#iconHotel)" stroke="#183c85" stroke-width="1.2" stroke-linejoin="round"/><path d="M11 11h3v3h-3zm7 0h3v3h-3zm-7 6h3v3h-3zm7 0h3v3h-3z" fill="#eff6ff"/><path d="M14 22h5v5h-5z" fill="#173c8d"/><path d="M9 8 16 5l7 3" fill="none" stroke="#fff" stroke-width="1.3" stroke-linecap="round"/></svg></span>Hotels</button>
+          <button type="button" data-home-tab="cars" aria-pressed="false"><span class="service-icon" aria-hidden="true"><svg viewBox="0 0 32 32"><defs><linearGradient id="iconCar" x2="0" y2="1"><stop stop-color="#79adff"/><stop offset="1" stop-color="#1644a7"/></linearGradient></defs><path d="m5 18 2-6q.8-2 3-2h11q2 0 3 2l3 6 2 2v5h-3v-2H7v2H4v-5z" fill="url(#iconCar)" stroke="#163b8c" stroke-width="1.2" stroke-linejoin="round"/><path d="m9 12-1.5 5h15L20 12z" fill="#eaf3ff" stroke="#2f5cac" stroke-width=".8"/><circle cx="9" cy="23" r="2.5" fill="#18316d"/><circle cx="23" cy="23" r="2.5" fill="#18316d"/><path d="M5 19h3m17 0h3" stroke="#fff" stroke-width="1" stroke-linecap="round"/></svg></span>Car rentals</button>
+          <button type="button" data-home-tab="holidays" aria-pressed="false"><span class="service-icon" aria-hidden="true"><svg viewBox="0 0 32 32"><defs><linearGradient id="iconSun" x2="0" y2="1"><stop stop-color="#ffe998"/><stop offset="1" stop-color="#f39a27"/></linearGradient><linearGradient id="iconBag" x2="0" y2="1"><stop stop-color="#77b5ff"/><stop offset="1" stop-color="#204ba7"/></linearGradient></defs><circle cx="21.5" cy="9" r="5.2" fill="url(#iconSun)" stroke="#d8871f" stroke-width=".8"/><path d="M5 24c4-5 8-5 12 0m-9 0q4-8 8-10m-5 10-2-8m5 8q1-5 6-7" fill="none" stroke="#168276" stroke-width="1.8" stroke-linecap="round"/><rect x="17" y="18" width="11" height="10" rx="2" fill="url(#iconBag)" stroke="#163b8c" stroke-width=".8"/><path d="M20 18v-2h5v2m-2 3v4" fill="none" stroke="#e8f2ff" stroke-width="1.2" stroke-linecap="round"/></svg></span>Holiday packages</button>
+          <button type="button" data-home-tab="visa" aria-pressed="false"><span class="service-icon" aria-hidden="true"><svg viewBox="0 0 32 32"><defs><linearGradient id="iconVisa" x2="0" y2="1"><stop stop-color="#5276d9"/><stop offset="1" stop-color="#172d78"/></linearGradient></defs><path d="M7 5h17q2 0 2 2v19H9q-2 0-2-2z" fill="url(#iconVisa)" stroke="#14265f" stroke-width="1.1"/><path d="M10 8h12" stroke="#dbe8ff" stroke-width="1.2"/><circle cx="17" cy="17" r="5" fill="#e9f2ff" stroke="#91b7ef" stroke-width=".8"/><path d="M12 17h10m-5-5c-2 2-2 8 0 10m0-10c2 2 2 8 0 10" fill="none" stroke="#4472c4" stroke-width=".8"/><path d="M7 9H5v15q0 2 2 2" fill="none" stroke="#8ca9e5" stroke-width="1.2"/></svg></span>Visa</button>
+        </nav>
+        <div data-home-panel="flights">
+          <div class="trip-types" role="group" aria-label="Trip type">
+            <button type="button" data-trip="round" aria-pressed="true">Round Trip</button>
+            <button type="button" data-trip="oneway" aria-pressed="false">One Way</button>
+            <button type="button" data-trip="multi" aria-pressed="false">Multi-City</button>
+          </div>
+          <p class="hero-copy" id="multi-note" hidden>Multi-city search is not available. Search one route at a time.</p>
+          <div class="flight-row">
+            <div class="field" data-autocomplete>
+              <label for="origin">From</label>
+              <input id="origin" name="origin" required value="Delhi (DEL)" autocomplete="off" />
+              <small>City or airport</small>
+              <ul role="listbox" hidden></ul>
+            </div>
+            <button class="swap-btn" type="button" data-swap aria-label="Swap origin and destination">⇄</button>
+            <div class="field" data-autocomplete>
+              <label for="destination">To</label>
+              <input id="destination" name="destination" required autocomplete="off" placeholder="Destination" />
+              <small>City or airport</small>
+              <ul role="listbox" hidden></ul>
+            </div>
+            <div class="date-group">
+              <div class="field date-face">
+                <label for="depart">Depart</label>
+                <span class="date-read" data-date-for="depart">{departFace}</span>
+                <input id="depart" class="date-native" name="depart" type="date" required value={depart} />
+              </div>
+              <div class="field date-face" data-return-field>
+                <label for="return">Return</label>
+                <span class="date-read" data-date-for="return">{returnFace}</span>
+                <input id="return" class="date-native" name="return" type="date" required value={back} />
+              </div>
+            </div>
+            <div class="field">
+              <label for="adults">Travellers</label>
+              <select id="adults" name="adults">{[1,2,3,4,5,6,7,8,9].map((n) => <option value={n}>{n} adult{n === 1 ? '' : 's'}</option>)}</select>
+              <small>Cabin is chosen on Aviasales</small>
+            </div>
+            <button class="searchbtn" type="submit"><span>⌕</span>Search flights</button>
+          </div>
+          <input type="hidden" name="trip" value="round" />
+          <input type="hidden" name="currency" value="INR" />
+          <input type="hidden" name="subid" value="takeotrip-home" />
+          <p class="form-error" data-form-error role="alert"></p>
+        </div>
+        <div data-home-panel="hotels" hidden>
+          <div class="flight-row">
+            <div class="field"><label for="hotel-city">City</label><input id="hotel-city" name="destination" form="hotel-search" required placeholder="Goa" /></div>
+            <div class="date-group">
+              <div class="field"><label for="checkIn">Check-in</label><input id="checkIn" name="checkIn" form="hotel-search" type="date" required value={depart} /></div>
+              <div class="field"><label for="checkOut">Check-out</label><input id="checkOut" name="checkOut" form="hotel-search" type="date" required value={back} /></div>
+            </div>
+            <div class="field"><label for="hotel-adults">Guests</label><select id="hotel-adults" name="adults" form="hotel-search"><option value="1">1 adult</option><option value="2" selected>2 adults</option><option value="3">3 adults</option><option value="4">4 adults</option></select></div>
+            <button class="searchbtn" type="submit" form="hotel-search">Search hotels</button>
+          </div>
+          <p>Search opens Hotellook. Takeotrip does not hold rooms or show live hotel prices.</p>
+        </div>
+        <div data-home-panel="cars" hidden>
+          <p>Compare vehicle terms with the rental provider. Booking and payment happen there. <a href="/disclosure">Affiliate disclosure</a>.</p>
+          <script is:inline async src="https://tpwdgt.com/content?trs=377662&shmarker=596373.takeotrip&locale=en-US&powered_by=true&campaign_id=222&promo_id=8813" charset="utf-8"></script>
+          <noscript><p>Enable JavaScript to search rental cars.</p></noscript>
+        </div>
+        <div data-home-panel="holidays" hidden>
+          <p>Holiday packages are not for sale here yet. Tell us the trip and we will reply when this is staffed.</p>
+          <div class="flight-row">
+            <div class="field"><label for="h-name">Name</label><input id="h-name" name="name" form="holiday-home" required /></div>
+            <div class="field"><label for="h-email">Email</label><input id="h-email" name="email" form="holiday-home" type="email" required /></div>
+            <div class="field"><label for="h-note">Trip</label><input id="h-note" name="message" form="holiday-home" placeholder="Delhi, 5 nights in Goa, December" /></div>
+            <button class="searchbtn" type="submit" form="holiday-home">Enquire</button>
+          </div>
+        </div>
+        <div data-home-panel="visa" hidden>
+          <p>Filing is open for seven countries. Other destinations say coming soon.</p>
+          <a class="searchbtn" href="/visa">Open visa</a>
+        </div>
+      </form>
+      <form id="hotel-search" action="/api/hotels" method="get" hidden>
+        <input type="hidden" name="subid" value="takeotrip-hotels" />
+      </form>
+      <form id="holiday-home" name="holiday-enquiry" method="POST" data-netlify="true" netlify-honeypot="bot-field" hidden>
+        <input type="hidden" name="form-name" value="holiday-enquiry" />
+        <p class="hp"><label>Leave blank<input name="bot-field" /></label></p>
+      </form>
+    </div>
+    <section class="style-section style-section-top" aria-labelledby="style-title">
+      <div class="content">
+        <div class="section-heading"><div><h2 id="style-title">Explore by Travel Style</h2><p>Find a trip that fits the way you like to travel</p></div></div>
+        <div class="style-strip">
+          <a class="style-card" href="#curated"><img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=600&q=80" alt="Snowy mountain peaks" loading="lazy" /><div class="style-label"><span class="style-symbol"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 19 6-9 3 4 3-6 6 11H3z"/><path d="m8 19 4-6 3 3"/></svg></span>Adventure</div></a>
+          <a class="style-card" href="#curated"><img src="https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?auto=format&fit=crop&w=600&q=80" alt="Traditional Kyoto street" loading="lazy" /><div class="style-label"><span class="style-symbol"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20h18M5 20V9l7-5 7 5v11M9 20v-6h6v6M8 10h.01M12 10h.01M16 10h.01"/></svg></span>Culture</div></a>
+          <a class="style-card" href="#curated"><img src="https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=600&q=80" alt="Mountain lake landscape" loading="lazy" /><div class="style-label"><span class="style-symbol"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4C9 4 4 8 4 15c0 3 2 5 5 5 7 0 11-6 11-16Z"/><path d="M4 20c3-5 7-8 12-11"/></svg></span>Nature</div></a>
+          <a class="style-card" href="#curated"><img src="https://images.unsplash.com/photo-1545389336-cf090694435e?auto=format&fit=crop&w=600&q=80" alt="A peaceful wellness retreat" loading="lazy" /><div class="style-label"><span class="style-symbol"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20c-1-4-4-6-8-6 1 4 4 6 8 6Zm0 0c1-4 4-6 8-6-1 4-4 6-8 6Zm0-1c-3-3-3-7 0-11 3 4 3 8 0 11Z"/><path d="M12 8V4"/></svg></span>Wellness</div></a>
+          <a class="style-card" href="#curated"><img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=600&q=80" alt="A table of prepared food" loading="lazy" /><div class="style-label"><span class="style-symbol"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v7M10 4v7M13 4v7M7 8h6M10 11v9M18 4c-2 3-2 7 0 9v7"/></svg></span>Food & Drink</div></a>
+        </div>
+      </div>
+    </section>
+    <section class="promo-banner" aria-label="Featured holiday">
+      <div class="promo-inner">
+        <div class="promo-copy">
+          <span class="promo-kicker">A NEW WAY TO GET AWAY</span>
+          <h2>Make room for a little more Bali.</h2>
+          <p>Temple mornings, green rice terraces, and time to slow down. Find a holiday that feels like yours.</p>
+          <a class="promo-cta" href="/holidays">Explore holiday packages →</a>
+        </div>
+        <div class="promo-fact">Bali · 5 days / 4 nights</div>
+      </div>
+    </section>
+    <section class="after">
+      <div class="content">
+        <div class="section-heading">
+          <div><h2>Popular routes</h2><p>Quick fare ideas from Delhi. This page does not read your location.</p></div>
+          <span class="airport-tag">⌖ <span>Example airport · <b>Delhi (DEL)</b></span></span>
+        </div>
+        <div class="route-grid">
+          <a class="route-card" href="/flights/delhi-to-goa"><div class="route-destination"><div><h3>Goa</h3><small>Beach escape</small></div><span class="route-code-pill">GOI</span></div><div class="route-codes"><span><b>DEL</b><small>Delhi</small></span><i class="route-connector"><span>✈</span></i><span><b>GOI</b><small>Goa</small></span></div><div class="route-meta"><small>Direct · 2h 35m</small><span class="route-fare">₹4,850<small>sample fare</small></span></div></a>
+          <a class="route-card" href="/search?origin=DEL&destination=BOM"><div class="route-destination"><div><h3>Mumbai</h3><small>City break</small></div><span class="route-code-pill">BOM</span></div><div class="route-codes"><span><b>DEL</b><small>Delhi</small></span><i class="route-connector"><span>✈</span></i><span><b>BOM</b><small>Mumbai</small></span></div><div class="route-meta"><small>Direct · 2h 10m</small><span class="route-fare">₹5,240<small>sample fare</small></span></div></a>
+          <a class="route-card" href="/flights/delhi-to-dubai"><div class="route-destination"><div><h3>Dubai</h3><small>International favourite</small></div><span class="route-code-pill">DXB</span></div><div class="route-codes"><span><b>DEL</b><small>Delhi</small></span><i class="route-connector"><span>✈</span></i><span><b>DXB</b><small>Dubai</small></span></div><div class="route-meta"><small>Direct · 3h 45m</small><span class="route-fare">₹13,900<small>sample fare</small></span></div></a>
+          <a class="route-card" href="/flights/delhi-to-bangkok"><div class="route-destination"><div><h3>Bangkok</h3><small>Culture & food</small></div><span class="route-code-pill">BKK</span></div><div class="route-codes"><span><b>DEL</b><small>Delhi</small></span><i class="route-connector"><span>✈</span></i><span><b>BKK</b><small>Bangkok</small></span></div><div class="route-meta"><small>Direct · 4h 20m</small><span class="route-fare">₹9,650<small>sample fare</small></span></div></a>
+        </div>
+        <section class="curated-section" id="curated" aria-labelledby="curated-title">
+          <div class="curated-heading">
+            <div><span class="curated-eyebrow">CURATED FOR YOU</span><h2 id="curated-title">Extraordinary Places, Handpicked</h2><p>A collection of iconic escapes and hidden gems for every kind of traveller.</p></div>
+            <a class="curated-cta" href="/flights">Explore all destinations <span>→</span></a>
+          </div>
+          <div class="destination-grid">
+            <a class="destination-card" href="/flights"><div class="destination-photo-wrap"><img class="destination-photo" src="https://images.unsplash.com/photo-1670614300606-eda33e2146be?auto=format&fit=crop&w=700&q=80" alt="Santorini's blue-domed buildings above the sea" loading="lazy" /></div><div class="destination-info"><h3>Santorini, Greece</h3><p>Cliffside charm, epic sunsets</p><div class="tag-row"><span class="dest-tag">Beaches</span><span class="dest-tag">Romance</span></div></div></a>
+            <a class="destination-card" href="/flights"><div class="destination-photo-wrap"><img class="destination-photo" src="https://images.unsplash.com/photo-1664543219977-ad362c2ec439?auto=format&fit=crop&w=700&q=80" alt="Longtail boat at Railay Beach in Krabi" loading="lazy" /></div><div class="destination-info"><h3>Krabi, Thailand</h3><p>Turquoise water, dramatic cliffs</p><div class="tag-row"><span class="dest-tag">Nature</span><span class="dest-tag">Adventure</span></div></div></a>
+            <a class="destination-card" href="/flights"><div class="destination-photo-wrap"><img class="destination-photo" src="https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?auto=format&fit=crop&w=700&q=80" alt="Traditional architecture in Kyoto, Japan" loading="lazy" /></div><div class="destination-info"><h3>Kyoto, Japan</h3><p>Timeless culture, seasonal beauty</p><div class="tag-row"><span class="dest-tag">Culture</span><span class="dest-tag">History</span></div></div></a>
+            <a class="destination-card" href="/flights"><div class="destination-photo-wrap"><img class="destination-photo" src="https://images.unsplash.com/photo-1660840680134-e1dae52add06?auto=format&fit=crop&w=700&q=80" alt="Machu Picchu terraces in the Andes" loading="lazy" /></div><div class="destination-info"><h3>Machu Picchu, Peru</h3><p>A legendary journey in the Andes</p><div class="tag-row"><span class="dest-tag">Hiking</span><span class="dest-tag">Heritage</span></div></div></a>
+          </div>
+        </section>
+        <section class="journal-section" aria-labelledby="journal-title">
+          <div class="journal-head">
+            <div><h2 id="journal-title">Travel Journal</h2><p>Guides, travel news and useful tips for your next trip.</p></div>
+            <nav class="journal-filters" aria-label="Travel Journal categories">
+              <button type="button" data-journal-filter="all" aria-pressed="true">All stories</button>
+              <button type="button" data-journal-filter="guides" aria-pressed="false">Guides</button>
+              <button type="button" data-journal-filter="news" aria-pressed="false">Travel & News</button>
+              <button type="button" data-journal-filter="tips" aria-pressed="false">Travel Tips</button>
+            </nav>
+          </div>
+          <div class="journal-grid">
+            {posts.map((post) => (
+              <a class="journal-card" data-journal-category={post.group} href={`/blog/${post.id}`}>
+                <img class="journal-photo" src={post.photo} alt={post.photoAlt} loading="lazy" />
+                <div class="journal-body">
+                  <div class="journal-meta"><span class="journal-category">{post.label}</span><span class="journal-read">{post.when}</span></div>
+                  <h3>{post.data.title}</h3>
+                  <p>{post.data.description}</p>
+                  <div class="journal-footer"><span>{post.data.category}</span><span class="journal-more">Read story →</span></div>
+                </div>
+              </a>
+            ))}
+          </div>
+        </section>
+      </div>
+    </section>
+  </div>
+
+  <section class="section">
+    <div class="wrap">
+      <h2 class="vh">Why this search</h2>
+    </div>
+    <div class="wrap trust">
+      {trustBadges.filter((item) => item.enabled).map((item) => (
+        <article data-reveal>
+          <h3>{item.title}</h3>
+          <p>{item.text}</p>
+        </article>
+      ))}
+    </div>
+    {count && <p class="wrap note">{count.toLocaleString('en-IN')} travelers booked through us. Count set by the owner from affiliate reports.</p>}
+  </section>
+
+  <section class="section" style="padding-top:0">
+    <div class="wrap"><h2 class="vh">What you can do here</h2></div>
+    <div class="wrap features">
+      {features.map((item, index) => (
+        <a class="feature" href={item.href} data-reveal>
+          <span class="icon-bubble"><Icon name={featureIcons[index]} /></span>
+          <h3>{item.title}</h3>
+          <p>{item.text}</p>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <section class="section" id="deals" style="background:var(--soft)">
+    <div class="wrap">
+      <h2>Popular flight deals</h2>
+      <p class="lead">Landmark photos are the destination. Prices are cached Aviasales fares when a token is set, and labelled samples otherwise. Round trip, one adult, departing {depart}. City pages: <a href="/flights/cheap-flights-from-delhi">cheap flights from Delhi</a>, <a href="/flights/cheap-flights-from-mumbai">cheap flights from Mumbai</a>, <a href="/flights/cheap-flights-from-bangalore">cheap flights from Bangalore</a>.</p>
+      <p><a href="/deals">See all deals</a></p>
+      <div class="deals">
+        {deals.map(({ route, fare, source, currency }) => (
+          <a class="deal" href={`/flights/${route.slug}`}>
+            <div class="deal-media">
+              <Picture name={route.image || 'dubai'} alt={photos[route.image as 'dubai'].alt} widths={[640, 960]} width={960} height={640} sizes="(max-width: 700px) 100vw, 25vw" />
+              <div class="deal-shade"></div>
+            </div>
+            <div class="deal-body">
+              <span class:list={['badge', source === 'sample' ? 'sample' : 'cached']}>{source === 'sample' ? 'Sample' : 'Cached fare'}</span>
+              <h3>{route.title.replace(' flights', '')}</h3>
+              {fare && <p class="price-line">From {formatMoney(fare.price, currency)}</p>}
+              {fare && <p class="note">Per adult, round trip. Not a discount.</p>}
+            </div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+  <Faq heading="Book flights: FAQs" items={homeFaqs} />
+
+  <section class="section">
+    <div class="wrap split soft-panel">
+      <div class="panel">
+        <h2>Corporate travel</h2>
+        <p>Teams can ask for a route list. Takeotrip does not issue invoices or hold a corporate fare contract on this site.</p>
+        <form name="corporate-enquiry" method="POST" data-netlify="true" netlify-honeypot="bot-field">
+          <input type="hidden" name="form-name" value="corporate-enquiry" />
+          <p class="hp"><label>Leave blank<input name="bot-field" /></label></p>
+          <div class="field"><label for="co-name">Company</label><input id="co-name" name="company" required /></div>
+          <div class="field"><label for="co-email">Work email</label><input id="co-email" name="email" type="email" required /></div>
+          <div class="field"><label for="co-note">Routes you fly</label><textarea id="co-note" name="message" rows="3"></textarea></div>
+          <button class="btn btn-navy" type="submit">Enquire</button>
+        </form>
+      </div>
+      <div>
+        <Picture name="corporate" alt={photos.corporate.alt} widths={[640, 1100]} width={1100} height={825} sizes="(max-width: 800px) 100vw, 45vw" />
+        <p class="note">Photo: {photos.corporate.credit} / Pexels. Closest available frame: window seat and clouds. A suitcase is not in this photo.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap"><h2>Tools</h2></div>
+    <div class="wrap utilities">
+      {utility.map((item) => (
+        <a class="utility" href={item.href}>
+          <span class="icon-bubble"><Icon name={item.icon} /></span>
+          <h3>{item.title}</h3>
+          <p>{item.text}</p>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0">
+    <div class="wrap">
+      <h2>{fareBrands.heading}</h2>
+      <p class="lead">{fareBrands.note}</p>
+      <div class="brands">
+        {fareBrands.airlines.map((airline) => (
+          <span class="brand-pill">
+            <img src={`https://pics.avs.io/60/60/${airline.code}.png`} alt={`${airline.name} logo`} width="28" height="28" loading="lazy" decoding="async" referrerpolicy="no-referrer" />
+            {airline.name}
+          </span>
+        ))}
+        {fareBrands.agencies.map((name) => <span class="brand-pill">{name}</span>)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0">
+    <div class="wrap">
+      <h2>Traveler notes</h2>
+      <p class="notice">Placeholders. Takeotrip does not invent reviews. Edit <code>src/data/testimonials.ts</code> when someone sends a real one, and set <code>placeholder: false</code>.</p>
+      <div class="trust">
+        {testimonials.map((item) => (
+          <article>
+            <p>“{item.quote}”</p>
+            <p class="note">{item.name} · {item.detail}{item.placeholder ? ' · Placeholder' : ''}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="globe-band" style="padding-top:0">
+    <div class="wrap split">
+      <div>
+        <h2>A light look at the route</h2>
+        <p class="lead">The small globe is decoration. It loads after the page, and only on a desktop that can spare it. Your search does not wait for it.</p>
+        <p><a href="/blog">Read the blog</a> · <a href="/trip-budget-calculator">Plan a trip budget</a></p>
+      </div>
+      <canvas id="globe" width="320" height="280" style="width:min(100%,320px);height:280px" aria-hidden="true"></canvas>
+    </div>
+  </section>
+</Base>
+<script>
+  import { initPlaces } from '../scripts/places-ui';
+  initPlaces(document);
+  const tabs = [...document.querySelectorAll<HTMLButtonElement>('[data-home-tab]')];
+  const panels = [...document.querySelectorAll<HTMLElement>('[data-home-panel]')];
+  const requested = new URLSearchParams(location.search).get('panel');
+  const showTab = (name: string) => {
+    tabs.forEach((tab) => tab.setAttribute('aria-pressed', tab.dataset.homeTab === name ? 'true' : 'false'));
+    panels.forEach((panel) => { panel.hidden = panel.dataset.homePanel !== name; });
+  };
+  tabs.forEach((tab) => tab.addEventListener('click', () => showTab(tab.dataset.homeTab || 'flights')));
+  if (requested) showTab(requested);
+  const tripInput = document.querySelector<HTMLInputElement>('input[name="trip"]');
+  const returnField = document.querySelector<HTMLElement>('[data-return-field]');
+  const returnInput = document.querySelector<HTMLInputElement>('#return');
+  const departInput = document.querySelector<HTMLInputElement>('#depart');
+  const multi = document.querySelector<HTMLElement>('#multi-note');
+  const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  const paintDate = (input: HTMLInputElement | null) => {
+    if (!input) return;
+    const label = document.querySelector<HTMLElement>(`[data-date-for="${input.id}"]`);
+    const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(input.value);
+    if (label && match) label.textContent = `${Number(match[3])} ${months[Number(match[2]) - 1]} ${match[1]}`;
+  };
+  const keepOrder = () => {
+    if (!departInput || !returnInput) return;
+    returnInput.min = departInput.value;
+    if (returnInput.value && returnInput.value < departInput.value) returnInput.value = departInput.value;
+    paintDate(departInput);
+    paintDate(returnInput);
+  };
+  paintDate(departInput);
+  paintDate(returnInput);
+  departInput?.addEventListener('change', keepOrder);
+  returnInput?.addEventListener('change', keepOrder);
+  document.querySelectorAll<HTMLButtonElement>('[data-trip]').forEach((button) => {
+    button.addEventListener('click', () => {
+      const mode = button.dataset.trip || 'round';
+      document.querySelectorAll<HTMLButtonElement>('[data-trip]').forEach((item) => item.setAttribute('aria-pressed', item === button ? 'true' : 'false'));
+      if (multi) multi.hidden = mode !== 'multi';
+      if (mode === 'multi') return;
+      if (tripInput) tripInput.value = mode;
+      if (returnField) returnField.hidden = mode === 'oneway';
+      if (returnInput) returnInput.disabled = mode === 'oneway';
+    });
+  });
+  document.querySelector<HTMLButtonElement>('[data-swap]')?.addEventListener('click', () => {
+    const from = document.querySelector<HTMLInputElement>('#origin');
+    const to = document.querySelector<HTMLInputElement>('#destination');
+    if (!from || !to) return;
+    const next = from.value;
+    from.value = to.value;
+    to.value = next;
+  });
+  const motion = matchMedia('(prefers-reduced-motion: reduce)');
+  const sky = document.querySelector<SVGSVGElement>('svg.sky');
+  const applyMotion = () => {
+    if (!sky) return;
+    if (motion.matches) sky.pauseAnimations();
+    else sky.unpauseAnimations();
+  };
+  applyMotion();
+  motion.addEventListener?.('change', applyMotion);
+  const filters = [...document.querySelectorAll<HTMLButtonElement>('[data-journal-filter]')];
+  const cards = [...document.querySelectorAll<HTMLElement>('[data-journal-category]')];
+  filters.forEach((button) => {
+    button.addEventListener('click', () => {
+      const group = button.dataset.journalFilter || 'all';
+      filters.forEach((item) => item.setAttribute('aria-pressed', item === button ? 'true' : 'false'));
+      cards.forEach((card) => { card.hidden = group !== 'all' && card.dataset.journalCategory !== group; });
+    });
+  });
+</script>

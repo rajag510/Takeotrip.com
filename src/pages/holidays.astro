@@ -1,0 +1,47 @@
+---
+import Base from '../layouts/Base.astro';
+import Enquiry from '../components/Enquiry.astro';
+import Faq from '../components/Faq.astro';
+import Picture from '../components/Picture.astro';
+import { holidayShowcases } from '../data/holidays';
+import { photos } from '../data/site';
+import { faqPageLd, holidayFaqs } from '../lib/faq';
+import { formatMoney } from '../lib/format';
+---
+<Base title="Plan a holiday" description="Holiday outlines with labelled illustrative prices. They are not quotes. Enquire for a real plan." path="/holidays" jsonLd={[faqPageLd(holidayFaqs)]}>
+  <section class="section">
+    <div class="wrap">
+      <h1>Plan a holiday</h1>
+      <p class="lead">Four outlines you can enquire about. The rupee figures are illustrative for two adults and are not a quote, a discount, or a held booking.</p>
+      <div class="deals holiday-grid">
+        {holidayShowcases.map((item) => (
+          <article class="deal holiday-card">
+            {item.image ? (
+              <div class="deal-media">
+                <Picture name={item.image} alt={photos.dubai.alt} widths={[640, 960]} width={960} height={640} sizes="(max-width: 700px) 100vw, 25vw" />
+              </div>
+            ) : (
+              <div class="deal-media holiday-fallback" role="img" aria-label={`${item.name}. No destination photograph is on file.`}>
+                <span>{item.name}</span>
+              </div>
+            )}
+            <div class="deal-body">
+              <span class="badge sample">Illustrative</span>
+              <h2>{item.name}</h2>
+              <p class="note">{item.nights} nights</p>
+              <p class="price-line">{formatMoney(item.price, 'INR')}</p>
+              <p class="note">Illustrative total for 2 adults. Not a quote.</p>
+              <ul>{item.highlights.map((line) => <li>{line}</li>)}</ul>
+              <a class="btn btn-navy" href="#holiday-enquiry">Enquire</a>
+            </div>
+          </article>
+        ))}
+      </div>
+      <p class="note">Longer notes already exist for <a href="/holidays/thailand-tour-package">Thailand</a> and <a href="/holidays/dubai-holiday-package">Dubai</a>.</p>
+    </div>
+  </section>
+  <div id="holiday-enquiry">
+  <Enquiry level="h2" form="holiday-enquiry" title="Send a holiday enquiry" intro="Describe the country, the month, and the city you fly from. The figures above are not the price we will reply with." />
+  </div>
+  <Faq heading="Plan a holiday: FAQs" items={holidayFaqs} />
+</Base>

@@ -1,0 +1,7 @@
+name = "takeotrip"
+pages_build_output_dir = "dist"
+compatibility_date = "2026-11-15"
+compatibility_flags = ["nodejs_compat"]
+
+# Pages Functions in /functions use node:crypto and Buffer from the visa code.
+# Cron Triggers are not available on Pages. workers/schedule is a separate Worker.

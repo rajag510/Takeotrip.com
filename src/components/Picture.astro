@@ -1,0 +1,28 @@
+---
+interface Props {
+  name: string;
+  alt: string;
+  widths: number[];
+  width: number;
+  height: number;
+  sizes?: string;
+  eager?: boolean;
+}
+const { name, alt, widths, width, height, sizes = '100vw', eager = false } = Astro.props;
+const srcset = (ext: string) => widths.map((w) => `/images/${name}-${w}.${ext} ${w}w`).join(', ');
+const largest = widths[widths.length - 1];
+---
+<picture>
+  <source type="image/avif" srcset={srcset('avif')} sizes={sizes} />
+  <source type="image/webp" srcset={srcset('webp')} sizes={sizes} />
+  <img
+    src={`/images/${name}-${largest}.jpg`}
+    alt={alt}
+    width={width}
+    height={height}
+    sizes={sizes}
+    loading={eager ? 'eager' : 'lazy'}
+    fetchpriority={eager ? 'high' : 'auto'}
+    decoding="async"
+  />
+</picture>

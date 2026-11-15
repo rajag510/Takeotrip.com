@@ -1,0 +1,189 @@
+---
+import Base from '../layouts/Base.astro';
+import Faq from '../components/Faq.astro';
+import { DEAL_ORIGIN_CODES, isDealOrigin } from '../lib/deals';
+import { dealFaqs, faqPageLd } from '../lib/faq';
+import { placeLabel } from '../lib/places';
+
+const requested = Astro.url.searchParams.get('origin')?.toUpperCase() || 'DEL';
+const origin = isDealOrigin(requested) ? requested : 'DEL';
+---
+<Base title="Cheap flight deals" description="Cached round trips from Delhi and other Indian cities, plus the next Friday and Saturday weekends. Prices can change. No sample fares." path="/deals" jsonLd={[faqPageLd(dealFaqs)]}>
+  <section class="finder">
+    <div class="wrap">
+      <h1>Cheap flight deals</h1>
+      <p class="lead">Cached fares from Travelpayouts, shown in rupees for one adult on a round trip. They can change before you pay. This page does not show a discount, a crossed-out price, or a sample fare.</p>
+      <form class="search-card" id="deals-form" method="get" action="/deals">
+        <div class="form-grid">
+          <div class="field">
+            <label for="deals-origin">From</label>
+            <select id="deals-origin" name="origin">
+              {DEAL_ORIGIN_CODES.map((code) => (
+                <option value={code} selected={code === origin}>{placeLabel(code)} ({code})</option>
+              ))}
+            </select>
+          </div>
+          <button class="btn btn-blue" type="submit">Show cached fares</button>
+        </div>
+      </form>
+      <p class="note" id="deals-note">Prices load from the cached fare service. If the lists stay empty, the fare token is not set or that city had no cached rows.</p>
+      <p class="status-error" id="deals-error" role="alert"></p>
+    </div>
+  </section>
+  <section class="section" style="padding-top:0">
+    <div class="wrap">
+      <h2>Cheapest fares from your city</h2>
+      <p class="lead">The lowest cached round trips returned for this origin. Not every airline, and not a live checkout price.</p>
+      <div class="deals" id="deals-cheap"></div>
+    </div>
+  </section>
+  <section class="section" style="padding-top:0;background:var(--soft)">
+    <div class="wrap">
+      <h2>Weekend getaways</h2>
+      <p class="lead">Friday to Sunday and Saturday to Monday, for the next four weekends in India time. Each card is one city the search can price. It is not a ranking.</p>
+      <div class="deals" id="deals-weekend"></div>
+    </div>
+  </section>
+  <Faq heading="Cheap flight deals: FAQs" items={dealFaqs} />
+</Base>
+<script>
+  import { formatMoney } from '../lib/format';
+
+  const PHOTOS: Record<string, { alt: string }> = {
+    dubai: { alt: 'Dubai skyline at dusk with the Burj Khalifa at the centre' },
+    london: { alt: 'Big Ben and the Palace of Westminster beside the Thames at sunset' },
+    newyork: { alt: 'The Statue of Liberty seen across the water through a ferry window' },
+    singapore: { alt: 'Marina Bay Sands and the ArtScience Museum across the water in Singapore' },
+  };
+  const PATTERNS: Record<string, string> = { 'fri-sun': 'Fri–Sun', 'sat-mon': 'Sat–Mon' };
+
+  type Card = {
+    originName?: string;
+    destinationName?: string;
+    origin?: string;
+    destination?: string;
+    depart?: string;
+    returnDate?: string;
+    price?: number;
+    href?: string;
+    pattern?: string;
+    photo?: string;
+  };
+
+  const form = document.querySelector<HTMLFormElement>('#deals-form');
+  const select = document.querySelector<HTMLSelectElement>('#deals-origin');
+  const note = document.querySelector<HTMLElement>('#deals-note');
+  const error = document.querySelector<HTMLElement>('#deals-error');
+  const cheap = document.querySelector<HTMLElement>('#deals-cheap');
+  const weekend = document.querySelector<HTMLElement>('#deals-weekend');
+
+  function day(iso: string): string {
+    return new Intl.DateTimeFormat('en-IN', { day: 'numeric', month: 'short', timeZone: 'UTC' }).format(new Date(`${iso}T00:00:00Z`));
+  }
+
+  function safeHref(href: string | undefined): string {
+    if (href && href.startsWith('/search?') && !href.includes('://') && !href.includes(' ')) return href;
+    return '/flights';
+  }
+
+  function render(target: HTMLElement, cards: Card[], empty: string) {
+    target.replaceChildren();
+    if (!cards.length) {
+      const p = document.createElement('p');
+      p.className = 'note';
+      p.textContent = empty;
+      target.append(p);
+      return;
+    }
+    for (const card of cards) {
+      const link = document.createElement('a');
+      link.className = 'deal';
+      link.href = safeHref(card.href);
+      const photo = card.photo ? PHOTOS[card.photo] : undefined;
+      if (photo && card.photo) {
+        const media = document.createElement('div');
+        media.className = 'deal-media';
+        const picture = document.createElement('picture');
+        const avif = document.createElement('source');
+        avif.type = 'image/avif';
+        avif.srcset = `/images/${card.photo}-640.avif 640w, /images/${card.photo}-960.avif 960w`;
+        avif.sizes = '(max-width: 700px) 100vw, 25vw';
+        const webp = document.createElement('source');
+        webp.type = 'image/webp';
+        webp.srcset = `/images/${card.photo}-640.webp 640w, /images/${card.photo}-960.webp 960w`;
+        webp.sizes = '(max-width: 700px) 100vw, 25vw';
+        const img = document.createElement('img');
+        img.src = `/images/${card.photo}-960.jpg`;
+        img.alt = photo.alt;
+        img.width = 960;
+        img.height = 640;
+        img.loading = 'lazy';
+        picture.append(avif, webp, img);
+        const shade = document.createElement('div');
+        shade.className = 'deal-shade';
+        media.append(picture, shade);
+        link.append(media);
+      }
+      const body = document.createElement('div');
+      body.className = 'deal-body';
+      const badge = document.createElement('span');
+      badge.className = 'badge cached';
+      badge.textContent = 'Cached fare';
+      const title = document.createElement('h3');
+      title.textContent = `${card.originName || card.origin || ''} to ${card.destinationName || card.destination || ''}`;
+      const price = document.createElement('p');
+      price.className = 'price-line';
+      price.textContent = typeof card.price === 'number' ? `From ${formatMoney(card.price, 'INR')} per person, cached` : '';
+      const meta = document.createElement('p');
+      meta.className = 'note';
+      const when = card.depart && card.returnDate ? `${day(card.depart)} – ${day(card.returnDate)}` : '';
+      const pattern = card.pattern ? PATTERNS[card.pattern] : '';
+      meta.textContent = [pattern, when, 'Cached fare, subject to change.'].filter(Boolean).join(' · ');
+      body.append(badge, title, price, meta);
+      link.append(body);
+      target.append(link);
+    }
+  }
+
+  async function load(origin: string) {
+    if (!note || !error || !cheap || !weekend) return;
+    error.textContent = '';
+    note.textContent = 'Loading cached fares…';
+    cheap.replaceChildren();
+    weekend.replaceChildren();
+    const response = await fetch(`/api/deals?origin=${encodeURIComponent(origin)}`);
+    const body = await response.json() as {
+      ok?: boolean;
+      message?: string;
+      disclaimer?: string;
+      cheapest?: Card[];
+      weekends?: Card[];
+    };
+    if (!response.ok || !body.ok) {
+      note.textContent = 'Prices load from the cached fare service. Sample fares are not shown here.';
+      error.textContent = body.message || 'Cached prices are unavailable.';
+      render(cheap, [], 'No cached fares came back for that city.');
+      render(weekend, [], 'No cached weekend fares came back for those dates.');
+      return;
+    }
+    note.textContent = body.disclaimer || 'Cached prices, may change. Not a live checkout fare.';
+    render(cheap, body.cheapest || [], 'No cached fares came back for that city.');
+    render(weekend, body.weekends || [], 'No cached weekend fares came back for those dates.');
+    if (body.message) error.textContent = body.message;
+  }
+
+  form?.addEventListener('submit', (event) => {
+    event.preventDefault();
+    const origin = select?.value || 'DEL';
+    const url = new URL(window.location.href);
+    url.searchParams.set('origin', origin);
+    history.replaceState(null, '', url);
+    load(origin).catch(() => {
+      if (error) error.textContent = 'Cached prices are unavailable.';
+    });
+  });
+
+  load(select?.value || 'DEL').catch(() => {
+    if (error) error.textContent = 'Cached prices are unavailable.';
+  });
+</script>

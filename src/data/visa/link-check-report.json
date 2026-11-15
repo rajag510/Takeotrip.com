@@ -1,0 +1,376 @@
+{
+  "summary": {
+    "checkedAt": "2026-11-06T19:53:20.144Z",
+    "total": 58,
+    "ok": 44,
+    "broken": [],
+    "manualCheck": [
+      {
+        "url": "https://evisa.gov.az/",
+        "status": 403,
+        "error": null
+      },
+      {
+        "url": "https://evisa.gov.vn/",
+        "status": null,
+        "error": "UNABLE_TO_VERIFY_LEAF_SIGNATURE"
+      },
+      {
+        "url": "https://evisacuba.cu/",
+        "status": null,
+        "error": "UND_ERR_CONNECT_TIMEOUT"
+      },
+      {
+        "url": "https://france-visas.gouv.fr/en/",
+        "status": 403,
+        "error": null
+      },
+      {
+        "url": "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-finder",
+        "status": 403,
+        "error": null
+      },
+      {
+        "url": "https://immigration.gov.vu/visa-exempted-countries",
+        "status": 403,
+        "error": null
+      },
+      {
+        "url": "https://travel.state.gov/content/travel/en/us-visas/tourism-visit/visitor.html",
+        "status": 403,
+        "error": null
+      },
+      {
+        "url": "https://visa.visitsaudi.com/",
+        "status": 403,
+        "error": null
+      },
+      {
+        "url": "https://www.immigration.gov.np/",
+        "status": null,
+        "error": "UNABLE_TO_VERIFY_LEAF_SIGNATURE"
+      },
+      {
+        "url": "https://www.mfa.gr/en/visas/",
+        "status": 403,
+        "error": null
+      },
+      {
+        "url": "https://www.mofa.go.jp/j_info/visit/visa/index.html",
+        "status": 403,
+        "error": null
+      },
+      {
+        "url": "https://www.mofa.go.jp/j_info/visit/visa/visaonline.html",
+        "status": 403,
+        "error": null
+      },
+      {
+        "url": "https://www.rop.gov.om/english/visaservices_mainpage.aspx",
+        "status": null,
+        "error": "UND_ERR_CONNECT_TIMEOUT"
+      },
+      {
+        "url": "https://www.visit.doi.gov.bt/",
+        "status": 500,
+        "error": null
+      }
+    ]
+  },
+  "results": [
+    {
+      "url": "https://consular.mfa.gov.cn/VISA/",
+      "status": 200,
+      "verdict": "ok"
+    },
+    {
+      "url": "https://electronic-visa.kdmid.ru/index_en.html",
+      "status": 200,
+      "verdict": "ok"
+    },
+    {
+      "url": "https://eta.gov.lk/slvisa/",
+      "status": 200,
+      "verdict": "ok"
+    },
+    {
+      "url": "https://etakenya.go.ke/",
+      "status": 200,
+      "verdict": "ok"
+    },
+    {
+      "url": "https://evisa.gov.az/",
+      "status": 403,
+      "verdict": "manual-check"
+    },
+    {
+      "url": "https://evisa.gov.vn/",
+      "status": null,
+      "verdict": "manual-check",
+      "error": "UNABLE_TO_VERIFY_LEAF_SIGNATURE"
+    },
+    {
+      "url": "https://evisa.imigrasi.go.id/",
+      "status": 200,
+      "verdict": "ok"
+    },
+    {
+      "url": "https://evisa.xuatnhapcanh.gov.vn/web/guest/trang-chu-ttdt",
+      "status": 200,
+      "verdict": "ok"
+    },
+    {
+      "url": "https://evisacuba.cu/",
+      "status": null,
+      "verdict": "manual-check",
+      "error": "UND_ERR_CONNECT_TIMEOUT"
+    },
+    {
+      "url": "https://france-visas.gouv.fr/en/",
+      "status": 403,
+      "verdict": "manual-check"
+    },
+    {
+      "url": "https://hayya.qa/",
+      "status": 200,
+      "verdict": "ok"
+    },
+    {
+      "url": "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-finder",
+      "status": 403,
+      "verdict": "manual-check"
+    },
+    {
+      "url": "https://immigration.gov.vu/visa-exempted-countries",
+      "status": 403,
+      "verdict": "manual-check"
+    },
+    {
+      "url": "https://imuga.immigration.gov.mv/visa",
+      "status": 200,
+      "verdict": "ok"
+    },
+    {
+      "url": "https://in.china-embassy.gov.cn/eng/sggg/202408/t20240820_11476941.htm",
+      "status": 200,
+      "verdict": "ok"
+    },
+    {
+      "url": "https://indianvisaonline.gov.in/",
+      "status": 200,
+      "verdict": "ok"
+    },
+    {
+      "url": "https://malaysiavisa.imi.gov.my",
+      "status": 200,
+      "verdict": "ok"
+    },
+    {
+      "url": "https://nepaliport.immigration.gov.np/",
+      "status": 200,
+      "verdict": "ok"
+    },
+    {
+      "url": "https://newdelhi.thaiembassy.org/en/page/visa",
+      "status": 200,
+      "verdict": "ok"
+    },
+    {
+      "url": "https://passport.govmu.org/",
+      "status": 200,
+      "verdict": "ok"
+    },
+    {
+      "url": "https://portal.moi.gov.qa/qatarvisas/",
+      "status": 200,
+      "verdict": "ok"
+    },
+    {
+      "url": "https://services.bahrain.bh/wps/portal/evisa_en",
+      "status": 200,
+      "verdict": "ok"
+    },
+    {
+      "url": "https://tdac.immigration.go.th",
+      "status": 200,
+      "verdict": "ok"
+    },
+    {
+      "url": "https://travel.state.gov/content/travel/en/us-visas/tourism-visit/visitor.html",
+      "status": 403,
+      "verdict": "manual-check"
+    },
+    {
+      "url": "https://u.ae/en/information-and-services/visa-and-emirates-id/types-of-visas/tourist-visa",
+      "status": 200,
+      "verdict": "ok"
+    },
+    {
+      "url": "https://u.ae/en/information-and-services/visa-and-emirates-id/Visa-information/do-you-need-an-entry-permit-or-a-visa-to-enter-the-UAE",
+      "status": 200,
+      "verdict": "ok"
+    },
+    {
+      "url": "https://visa.visitsaudi.com/",
+      "status": 403,
+      "verdict": "manual-check"
+    },
+    {
+      "url": "https://visa2egypt.gov.eg/",
+      "status": 200,
+      "verdict": "ok"
+    },
+    {
+      "url": "https://vistoperitalia.esteri.it/",
+      "status": 200,
+      "verdict": "ok"
+    },
+    {
+      "url": "https://voyage.gouv.tg/",
+      "status": 200,
+      "verdict": "ok"
+    },
+    {
+      "url": "https://www.auswaertiges-amt.de/en/visa-service",
+      "status": 200,
+      "verdict": "ok"
+    },
+    {
+      "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/visit-canada.html",
+      "status": 200,
+      "verdict": "ok"
+    },
+    {
+      "url": "https://www.dha.gov.za/",
+      "status": 200,
+      "verdict": "ok"
+    },
+    {
+      "url": "https://www.ease.gov.cv/",
+      "status": 200,
+      "verdict": "ok"
+    },
+    {
+      "url": "https://www.evisa.gov.et/",
+      "status": 200,
+      "verdict": "ok"
+    },
+    {
+      "url": "https://www.evisa.gov.ge/",
+      "status": 200,
+      "verdict": "ok"
+    },
+    {
+      "url": "https://www.evisa.gov.tr/en/",
+      "status": 200,
+      "verdict": "ok"
+    },
+    {
+      "url": "https://www.exteriores.gob.es/en/ServiciosAlCiudadano/Paginas/Servicios-consulares.aspx",
+      "status": 200,
+      "verdict": "ok"
+    },
+    {
+      "url": "https://www.fm.gov.om/en/visitors/entry-visas/",
+      "status": 200,
+      "verdict": "ok"
+    },
+    {
+      "url": "https://www.gov.uk/check-uk-visa",
+      "status": 200,
+      "verdict": "ok"
+    },
+    {
+      "url": "https://www.ica.gov.sg/information-and-e-services/entry-and-departure/entering-singapore/visa-guidelines",
+      "status": 200,
+      "verdict": "ok"
+    },
+    {
+      "url": "https://www.imi.gov.my/index.php/en/main-services/visa/visa-requirement-by-country/",
+      "status": 200,
+      "verdict": "ok"
+    },
+    {
+      "url": "https://www.immd.gov.hk/eng/services/visas/visit-transit/visit-visa-entry-permit.html",
+      "status": 200,
+      "verdict": "ok"
+    },
+    {
+      "url": "https://www.immigration.gov.np/",
+      "status": null,
+      "verdict": "manual-check",
+      "error": "UNABLE_TO_VERIFY_LEAF_SIGNATURE"
+    },
+    {
+      "url": "https://www.immigration.govt.nz/new-zealand-visas",
+      "status": 200,
+      "verdict": "ok"
+    },
+    {
+      "url": "https://www.mea.gov.in/lok-sabha.htm?dtl/40685/QUESTION+NO1203+VISA+FREE+ACCESS=",
+      "status": 200,
+      "verdict": "ok"
+    },
+    {
+      "url": "https://www.mea.gov.in/VFFIN.htm",
+      "status": 200,
+      "verdict": "ok"
+    },
+    {
+      "url": "https://www.mea.gov.in/visa-services.htm",
+      "status": 200,
+      "verdict": "ok"
+    },
+    {
+      "url": "https://www.mfa.gr/en/visas/",
+      "status": 403,
+      "verdict": "manual-check"
+    },
+    {
+      "url": "https://www.mfat.gov.ws/wp-content/uploads/2013/10/Entry-requirements-into-Samoa.pdf",
+      "status": 200,
+      "verdict": "ok"
+    },
+    {
+      "url": "https://www.mofa.go.jp/j_info/visit/visa/index.html",
+      "status": 403,
+      "verdict": "manual-check"
+    },
+    {
+      "url": "https://www.mofa.go.jp/j_info/visit/visa/visaonline.html",
+      "status": 403,
+      "verdict": "manual-check"
+    },
+    {
+      "url": "https://www.netherlandsworldwide.nl/visa-the-netherlands",
+      "status": 200,
+      "verdict": "ok"
+    },
+    {
+      "url": "https://www.rop.gov.om/english/visaservices_mainpage.aspx",
+      "status": null,
+      "verdict": "manual-check",
+      "error": "UND_ERR_CONNECT_TIMEOUT"
+    },
+    {
+      "url": "https://www.sem.admin.ch/sem/en/home/themen/einreise.html",
+      "status": 200,
+      "verdict": "ok"
+    },
+    {
+      "url": "https://www.thaievisa.go.th",
+      "status": 200,
+      "verdict": "ok"
+    },
+    {
+      "url": "https://www.visa.go.kr/",
+      "status": 200,
+      "verdict": "ok"
+    },
+    {
+      "url": "https://www.visit.doi.gov.bt/",
+      "status": 500,
+      "verdict": "manual-check"
+    }
+  ]
+}

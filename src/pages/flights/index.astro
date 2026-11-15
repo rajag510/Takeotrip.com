@@ -1,0 +1,36 @@
+---
+import Base from '../../layouts/Base.astro';
+import Faq from '../../components/Faq.astro';
+import SearchPanel from '../../components/SearchPanel.astro';
+import PopularRoutes from '../../components/PopularRoutes.astro';
+import { routes } from '../../data/routes';
+import { faqPageLd, flightFaqs } from '../../lib/faq';
+const english = routes;
+---
+<Base title="Search and book flights" description="Search and book flights from cached fares, with a route guide. You pay on Aviasales. A Sample badge means the token is not set." path="/flights"
+  jsonLd={[faqPageLd(flightFaqs)]}
+>
+  <section class="finder">
+    <div class="wrap">
+      <h1>Search and book flights</h1>
+      <p class="lead">Search a cached fare, then buy the ticket on Aviasales. Type a city or a 3-letter code. The form still works if suggestions do not load.</p>
+      <SearchPanel subid="takeotrip-flights" />
+    </div>
+  </section>
+  <PopularRoutes />
+  <section class="section">
+    <div class="wrap">
+      <h2>Flights from a city</h2>
+      <ul>
+        <li><a href="/flights/cheap-flights-from-delhi">Cheap flights from Delhi</a></li>
+        <li><a href="/flights/cheap-flights-from-mumbai">Cheap flights from Mumbai</a></li>
+        <li><a href="/flights/cheap-flights-from-bangalore">Cheap flights from Bangalore</a></li>
+      </ul>
+      <h2>Route guides</h2>
+      <ul>
+        {english.map((route) => <li><a href={`/flights/${route.slug}`}>{route.title}</a></li>)}
+      </ul>
+    </div>
+  </section>
+  <Faq heading="Search and book flights: FAQs" items={flightFaqs} />
+</Base>

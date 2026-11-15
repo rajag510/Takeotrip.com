@@ -1,0 +1,5331 @@
+[
+  {
+    "slug": "afghanistan",
+    "name": "Afghanistan",
+    "iso2": "AF",
+    "region": "Asia",
+    "flag": "🇦🇫",
+    "audience": "indian-citizens",
+    "category": "unverified",
+    "categoryNote": null,
+    "summary": [],
+    "visaTypes": [],
+    "documents": [],
+    "processingTime": null,
+    "fees": null,
+    "steps": [],
+    "portals": [],
+    "sourceUrls": [
+      "https://www.mea.gov.in/VFFIN.htm"
+    ],
+    "lastVerified": "2026-11-06",
+    "detailLevel": "official-link-only",
+    "conflicts": null
+  },
+  {
+    "slug": "albania",
+    "name": "Albania",
+    "iso2": "AL",
+    "region": "Europe",
+    "flag": "🇦🇱",
+    "audience": "indian-citizens",
+    "category": "e-visa",
+    "categoryNote": null,
+    "summary": [
+      "India's Ministry of External Affairs lists Albania among places with an e-visa facility for ordinary Indian passports. That row does not state the fee, the stay, or the documents. Use the official portal before you apply."
+    ],
+    "visaTypes": [],
+    "documents": [],
+    "processingTime": null,
+    "fees": null,
+    "steps": [],
+    "portals": [],
+    "sourceUrls": [
+      "https://www.mea.gov.in/VFFIN.htm"
+    ],
+    "lastVerified": "2026-11-06",
+    "detailLevel": "researched",
+    "conflicts": null
+  },
+  {
+    "slug": "algeria",
+    "name": "Algeria",
+    "iso2": "DZ",
+    "region": "Africa",
+    "flag": "🇩🇿",
+    "audience": "indian-citizens",
+    "category": "unverified",
+    "categoryNote": null,
+    "summary": [],
+    "visaTypes": [],
+    "documents": [],
+    "processingTime": null,
+    "fees": null,
+    "steps": [],
+    "portals": [],
+    "sourceUrls": [
+      "https://www.mea.gov.in/VFFIN.htm"
+    ],
+    "lastVerified": "2026-11-06",
+    "detailLevel": "official-link-only",
+    "conflicts": null
+  },
+  {
+    "slug": "andorra",
+    "name": "Andorra",
+    "iso2": "AD",
+    "region": "Europe",
+    "flag": "🇦🇩",
+    "audience": "indian-citizens",
+    "category": "unverified",
+    "categoryNote": null,
+    "summary": [],
+    "visaTypes": [],
+    "documents": [],
+    "processingTime": null,
+    "fees": null,
+    "steps": [],
+    "portals": [],
+    "sourceUrls": [
+      "https://www.mea.gov.in/VFFIN.htm"
+    ],
+    "lastVerified": "2026-11-06",
+    "detailLevel": "official-link-only",
+    "conflicts": null
+  },
+  {
+    "slug": "angola",
+    "name": "Angola",
+    "iso2": "AO",
+    "region": "Africa",
+    "flag": "🇦🇴",
+    "audience": "indian-citizens",
+    "category": "visa-free",
+    "categoryNote": null,
+    "summary": [
+      "India's Ministry of External Affairs lists Angola for visa-free entry (30 days) for ordinary Indian passports.",
+      "Also listed for visa on arrival. MEA gives no extra condition in that cell."
+    ],
+    "visaTypes": [],
+    "documents": [],
+    "processingTime": null,
+    "fees": null,
+    "steps": [],
+    "portals": [],
+    "sourceUrls": [
+      "https://www.mea.gov.in/VFFIN.htm"
+    ],
+    "lastVerified": "2026-11-06",
+    "detailLevel": "researched",
+    "conflicts": null
+  },
+  {
+    "slug": "antigua-and-barbuda",
+    "name": "Antigua and Barbuda",
+    "iso2": "AG",
+    "region": "Caribbean",
+    "flag": "🇦🇬",
+    "audience": "indian-citizens",
+    "category": "conditional",
+    "categoryNote": "Conditions apply. Read them before you treat this as permission to travel.",
+    "summary": [
+      "MEA states visa on arrival if the person has a US or UK visa."
+    ],
+    "visaTypes": [],
+    "documents": [],
+    "processingTime": null,
+    "fees": null,
+    "steps": [],
+    "portals": [],
+    "sourceUrls": [
+      "https://www.mea.gov.in/VFFIN.htm"
+    ],
+    "lastVerified": "2026-11-06",
+    "detailLevel": "researched",
+    "conflicts": null
+  },
+  {
+    "slug": "argentina",
+    "name": "Argentina",
+    "iso2": "AR",
+    "region": "South America",
+    "flag": "🇦🇷",
+    "audience": "indian-citizens",
+    "category": "e-visa",
+    "categoryNote": null,
+    "summary": [
+      "India's Ministry of External Affairs lists Argentina among places with an e-visa facility for ordinary Indian passports. That row does not state the fee, the stay, or the documents. Use the official portal before you apply."
+    ],
+    "visaTypes": [],
+    "documents": [],
+    "processingTime": null,
+    "fees": null,
+    "steps": [],
+    "portals": [],
+    "sourceUrls": [
+      "https://www.mea.gov.in/VFFIN.htm"
+    ],
+    "lastVerified": "2026-11-06",
+    "detailLevel": "researched",
+    "conflicts": null
+  },
+  {
+    "slug": "armenia",
+    "name": "Armenia",
+    "iso2": "AM",
+    "region": "Asia",
+    "flag": "🇦🇲",
+    "audience": "indian-citizens",
+    "category": "conditional",
+    "categoryNote": "Conditions apply. Read them before you treat this as permission to travel.",
+    "summary": [
+      "MEA states visa on arrival at the border if the traveller holds a valid residence permit or visa from the EU/Schengen states, the USA, Australia, New Zealand, South Korea, the UK, Canada, Russia, or Japan, or a residence permit from the UAE, Saudi Arabia, Kuwait, Qatar, Bahrain, or Oman.",
+      "India's Ministry of External Affairs lists an e-visa facility. Travel medical insurance is mandatory. MEA also lists a second path that needs a visa or residence permit from a named country, or an invitation plus funds."
+    ],
+    "visaTypes": [],
+    "documents": [],
+    "processingTime": null,
+    "fees": null,
+    "steps": [],
+    "portals": [],
+    "sourceUrls": [
+      "https://www.mea.gov.in/VFFIN.htm"
+    ],
+    "lastVerified": "2026-11-06",
+    "detailLevel": "researched",
+    "conflicts": null
+  },
+  {
+    "slug": "australia",
+    "name": "Australia",
+    "iso2": "AU",
+    "region": "Oceania",
+    "flag": "🇦🇺",
+    "audience": "indian-citizens",
+    "category": "e-visa",
+    "categoryNote": null,
+    "summary": [
+      "India's Ministry of External Affairs lists Australia among places with an e-visa facility for ordinary Indian passports. That row does not state the fee, the stay, or the documents. Use the official portal before you apply.",
+      "Home Affairs publishes the visa finder. MEA lists an e-visa facility and does not give a fee in that row. Use the visa finder for the subclass, the charge, and the documents."
+    ],
+    "visaTypes": [],
+    "documents": [],
+    "processingTime": null,
+    "fees": null,
+    "steps": [],
+    "portals": [
+      {
+        "label": "Australian Home Affairs, visa finder",
+        "url": "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-finder"
+      }
+    ],
+    "sourceUrls": [
+      "https://www.mea.gov.in/VFFIN.htm",
+      "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-finder"
+    ],
+    "lastVerified": "2026-11-06",
+    "detailLevel": "researched",
+    "conflicts": null
+  },
+  {
+    "slug": "austria",
+    "name": "Austria",
+    "iso2": "AT",
+    "region": "Europe",
+    "flag": "🇦🇹",
+    "audience": "indian-citizens",
+    "category": "unverified",
+    "categoryNote": null,
+    "summary": [
+      "Austria is a Schengen state. MEA does not list it as visa-free for ordinary Indian passports. Short stays are decided by that state's visa service. This page does not state a Schengen fee or a processing time. Apply through the official portal of the country that is your main destination."
+    ],
+    "visaTypes": [],
+    "documents": [],
+    "processingTime": null,
+    "fees": null,
+    "steps": [
+      "Open the official visa page linked here for Austria and complete that state's own eligibility check."
+    ],
+    "portals": [],
+    "sourceUrls": [
+      "https://www.mea.gov.in/VFFIN.htm"
+    ],
+    "lastVerified": "2026-11-06",
+    "detailLevel": "researched",
+    "conflicts": null
+  },
+  {
+    "slug": "azerbaijan",
+    "name": "Azerbaijan",
+    "iso2": "AZ",
+    "region": "Asia",
+    "flag": "🇦🇿",
+    "audience": "indian-citizens",
+    "category": "e-visa",
+    "categoryNote": null,
+    "summary": [
+      "India's Ministry of External Affairs lists Azerbaijan among places with an e-visa facility for ordinary Indian passports. That row does not state the fee, the stay, or the documents. Use the official portal before you apply.",
+      "Azerbaijan's ASAN e-Visa portal is https://evisa.gov.az/. MEA lists an e-visa facility and does not add conditions in that row."
+    ],
+    "visaTypes": [],
+    "documents": [],
+    "processingTime": null,
+    "fees": null,
+    "steps": [],
+    "portals": [
+      {
+        "label": "Azerbaijan e-Visa",
+        "url": "https://evisa.gov.az/"
+      }
+    ],
+    "sourceUrls": [
+      "https://www.mea.gov.in/VFFIN.htm",
+      "https://evisa.gov.az/"
+    ],
+    "lastVerified": "2026-11-06",
+    "detailLevel": "researched",
+    "conflicts": null
+  },
+  {
+    "slug": "bahamas",
+    "name": "Bahamas",
+    "iso2": "BS",
+    "region": "Caribbean",
+    "flag": "🇧🇸",
+    "audience": "indian-citizens",
+    "category": "unverified",
+    "categoryNote": null,
+    "summary": [],
+    "visaTypes": [],
+    "documents": [],
+    "processingTime": null,
+    "fees": null,
+    "steps": [],
+    "portals": [],
+    "sourceUrls": [
+      "https://www.mea.gov.in/VFFIN.htm"
+    ],
+    "lastVerified": "2026-11-06",
+    "detailLevel": "official-link-only",
+    "conflicts": null
+  },
+  {
+    "slug": "bahrain",
+    "name": "Bahrain",
+    "iso2": "BH",
+    "region": "Middle East",
+    "flag": "🇧🇭",
+    "audience": "indian-citizens",
+    "category": "conditional",
+    "categoryNote": "Conditions apply. Read them before you treat this as permission to travel.",
+    "summary": [
+      "MEA states visa on arrival only for Indian nationals who hold a valid UAE, UK, USA, or Saudi visit visa (not Hajj or Umrah), a Schengen visit visa, or a US green card. It names a two-week single-entry visit visa and a three-month multiple-entry visit visa."
+    ],
+    "visaTypes": [],
+    "documents": [],
+    "processingTime": null,
+    "fees": null,
+    "steps": [],
+    "portals": [
+      {
+        "label": "Bahrain eVisa",
+        "url": "https://services.bahrain.bh/wps/portal/evisa_en"
+      }
+    ],
+    "sourceUrls": [
+      "https://www.mea.gov.in/VFFIN.htm",
+      "https://services.bahrain.bh/wps/portal/evisa_en"
+    ],
+    "lastVerified": "2026-11-06",
+    "detailLevel": "researched",
+    "conflicts": null
+  },
+  {
+    "slug": "bangladesh",
+    "name": "Bangladesh",
+    "iso2": "BD",
+    "region": "Asia",
+    "flag": "🇧🇩",
+    "audience": "indian-citizens",
+    "category": "unverified",
+    "categoryNote": null,
+    "summary": [],
+    "visaTypes": [],
+    "documents": [],
+    "processingTime": null,
+    "fees": null,
+    "steps": [],
+    "portals": [],
+    "sourceUrls": [
+      "https://www.mea.gov.in/VFFIN.htm"
+    ],
+    "lastVerified": "2026-11-06",
+    "detailLevel": "official-link-only",
+    "conflicts": null
+  },
+  {
+    "slug": "barbados",
+    "name": "Barbados",
+    "iso2": "BB",
+    "region": "Caribbean",
+    "flag": "🇧🇧",
+    "audience": "indian-citizens",
+    "category": "visa-free",
+    "categoryNote": null,
+    "summary": [
+      "India's Ministry of External Affairs lists Barbados for visa-free entry (90 days) for ordinary Indian passports.",
+      "MEA states tourist and business, and no extension in the normal case."
+    ],
+    "visaTypes": [],
+    "documents": [],
+    "processingTime": null,
+    "fees": null,
+    "steps": [],
+    "portals": [],
+    "sourceUrls": [
+      "https://www.mea.gov.in/VFFIN.htm"
+    ],
+    "lastVerified": "2026-11-06",
+    "detailLevel": "researched",
+    "conflicts": null
+  },
+  {
+    "slug": "belarus",
+    "name": "Belarus",
+    "iso2": "BY",
+    "region": "Europe",
+    "flag": "🇧🇾",
+    "audience": "indian-citizens",
+    "category": "conditional",
+    "categoryNote": "Conditions apply. Read them before you treat this as permission to travel.",
+    "summary": [
+      "India's Ministry of External Affairs lists Belarus for visa-free entry (30 days) for ordinary Indian passports.",
+      "MEA states this is conditional: funds, medical insurance of at least EUR 10,000, a valid multiple EU/Schengen visa with an entry stamp, and a ticket out of Minsk National Airport within 30 days. It also says this visa-free path cannot be used from Moscow airport."
+    ],
+    "visaTypes": [],
+    "documents": [],
+    "processingTime": null,
+    "fees": null,
+    "steps": [],
+    "portals": [],
+    "sourceUrls": [
+      "https://www.mea.gov.in/VFFIN.htm"
+    ],
+    "lastVerified": "2026-11-06",
+    "detailLevel": "researched",
+    "conflicts": null
+  },
+  {
+    "slug": "belgium",
+    "name": "Belgium",
+    "iso2": "BE",
+    "region": "Europe",
+    "flag": "🇧🇪",
+    "audience": "indian-citizens",
+    "category": "unverified",
+    "categoryNote": null,
+    "summary": [
+      "Belgium is a Schengen state. MEA does not list it as visa-free for ordinary Indian passports. Short stays are decided by that state's visa service. This page does not state a Schengen fee or a processing time. Apply through the official portal of the country that is your main destination."
+    ],
+    "visaTypes": [],
+    "documents": [],
+    "processingTime": null,
+    "fees": null,
+    "steps": [
+      "Open the official visa page linked here for Belgium and complete that state's own eligibility check."
+    ],
+    "portals": [],
+    "sourceUrls": [
+      "https://www.mea.gov.in/VFFIN.htm"
+    ],
+    "lastVerified": "2026-11-06",
+    "detailLevel": "researched",
+    "conflicts": null
+  },
+  {
+    "slug": "belize",
+    "name": "Belize",
+    "iso2": "BZ",
+    "region": "Central America",
+    "flag": "🇧🇿",
+    "audience": "indian-citizens",
+    "category": "unverified",
+    "categoryNote": null,
+    "summary": [],
+    "visaTypes": [],
+    "documents": [],
+    "processingTime": null,
+    "fees": null,
+    "steps": [],
+    "portals": [],
+    "sourceUrls": [
+      "https://www.mea.gov.in/VFFIN.htm"
+    ],
+    "lastVerified": "2026-11-06",
+    "detailLevel": "official-link-only",
+    "conflicts": null
+  },
+  {
+    "slug": "benin",
+    "name": "Benin",
+    "iso2": "BJ",
+    "region": "Africa",
+    "flag": "🇧🇯",
+    "audience": "indian-citizens",
+    "category": "e-visa",
+    "categoryNote": null,
+    "summary": [
+      "India's Ministry of External Affairs lists Benin among places with an e-visa facility for ordinary Indian passports. That row does not state the fee, the stay, or the documents. Use the official portal before you apply."
+    ],
+    "visaTypes": [],
+    "documents": [],
+    "processingTime": null,
+    "fees": null,
+    "steps": [],
+    "portals": [],
+    "sourceUrls": [
+      "https://www.mea.gov.in/VFFIN.htm"
+    ],
+    "lastVerified": "2026-11-06",
+    "detailLevel": "researched",
+    "conflicts": null
+  },
+  {
+    "slug": "bhutan",
+    "name": "Bhutan",
+    "iso2": "BT",
+    "region": "Asia",
+    "flag": "🇧🇹",
+    "audience": "indian-citizens",
+    "category": "visa-free",
+    "categoryNote": null,
+    "summary": [
+      "India's Ministry of External Affairs lists Bhutan for visa-free entry (No limit stated by MEA) for ordinary Indian passports.",
+      "Bhutan's own immigration site runs an e-permit and lists a contact for Indian, Bangladeshi and Maldivian permits. Confirm the permit step on that site."
+    ],
+    "visaTypes": [],
+    "documents": [],
+    "processingTime": null,
+    "fees": null,
+    "steps": [],
+    "portals": [
+      {
+        "label": "Bhutan Department of Immigration, e-visa and e-permit",
+        "url": "https://www.visit.doi.gov.bt/"
+      }
+    ],
+    "sourceUrls": [
+      "https://www.mea.gov.in/VFFIN.htm",
+      "https://www.visit.doi.gov.bt/"
+    ],
+    "lastVerified": "2026-11-06",
+    "detailLevel": "researched",
+    "conflicts": null
+  },
+  {
+    "slug": "bolivia",
+    "name": "Bolivia",
+    "iso2": "BO",
+    "region": "South America",
+    "flag": "🇧🇴",
+    "audience": "indian-citizens",
+    "category": "unverified",
+    "categoryNote": null,
+    "summary": [],
+    "visaTypes": [],
+    "documents": [],
+    "processingTime": null,
+    "fees": null,
+    "steps": [],
+    "portals": [],
+    "sourceUrls": [
+      "https://www.mea.gov.in/VFFIN.htm"
+    ],
+    "lastVerified": "2026-11-06",
+    "detailLevel": "official-link-only",
+    "conflicts": null
+  },
+  {
+    "slug": "bosnia-and-herzegovina",
+    "name": "Bosnia and Herzegovina",
+    "iso2": "BA",
+    "region": "Europe",
+    "flag": "🇧🇦",
+    "audience": "indian-citizens",
+    "category": "unverified",
+    "categoryNote": null,
+    "summary": [],
+    "visaTypes": [],
+    "documents": [],
+    "processingTime": null,
+    "fees": null,
+    "steps": [],
+    "portals": [],
+    "sourceUrls": [
+      "https://www.mea.gov.in/VFFIN.htm"
+    ],
+    "lastVerified": "2026-11-06",
+    "detailLevel": "official-link-only",
+    "conflicts": null
+  },
+  {
+    "slug": "botswana",
+    "name": "Botswana",
+    "iso2": "BW",
+    "region": "Africa",
+    "flag": "🇧🇼",
+    "audience": "indian-citizens",
+    "category": "e-visa",
+    "categoryNote": null,
+    "summary": [
+      "India's Ministry of External Affairs lists Botswana among places with an e-visa facility for ordinary Indian passports. That row does not state the fee, the stay, or the documents. Use the official portal before you apply."
+    ],
+    "visaTypes": [],
+    "documents": [],
+    "processingTime": null,
+    "fees": null,
+    "steps": [],
+    "portals": [],
+    "sourceUrls": [
+      "https://www.mea.gov.in/VFFIN.htm"
+    ],
+    "lastVerified": "2026-11-06",
+    "detailLevel": "researched",
+    "conflicts": null
+  },
+  {
+    "slug": "brazil",
+    "name": "Brazil",
+    "iso2": "BR",
+    "region": "South America",
+    "flag": "🇧🇷",
+    "audience": "indian-citizens",
+    "category": "unverified",
+    "categoryNote": null,
+    "summary": [],
+    "visaTypes": [],
+    "documents": [],
+    "processingTime": null,
+    "fees": null,
+    "steps": [],
+    "portals": [],
+    "sourceUrls": [
+      "https://www.mea.gov.in/VFFIN.htm"
+    ],
+    "lastVerified": "2026-11-06",
+    "detailLevel": "official-link-only",
+    "conflicts": null
+  },
+  {
+    "slug": "brunei",
+    "name": "Brunei",
+    "iso2": "BN",
+    "region": "Asia",
+    "flag": "🇧🇳",
+    "audience": "indian-citizens",
+    "category": "unverified",
+    "categoryNote": null,
+    "summary": [],
+    "visaTypes": [],
+    "documents": [],
+    "processingTime": null,
+    "fees": null,
+    "steps": [],
+    "portals": [],
+    "sourceUrls": [
+      "https://www.mea.gov.in/VFFIN.htm"
+    ],
+    "lastVerified": "2026-11-06",
+    "detailLevel": "official-link-only",
+    "conflicts": null
+  },
+  {
+    "slug": "bulgaria",
+    "name": "Bulgaria",
+    "iso2": "BG",
+    "region": "Europe",
+    "flag": "🇧🇬",
+    "audience": "indian-citizens",
+    "category": "unverified",
+    "categoryNote": null,
+    "summary": [],
+    "visaTypes": [],
+    "documents": [],
+    "processingTime": null,
+    "fees": null,
+    "steps": [],
+    "portals": [],
+    "sourceUrls": [
+      "https://www.mea.gov.in/VFFIN.htm"
+    ],
+    "lastVerified": "2026-11-06",
+    "detailLevel": "official-link-only",
+    "conflicts": null
+  },
+  {
+    "slug": "burkina-faso",
+    "name": "Burkina Faso",
+    "iso2": "BF",
+    "region": "Africa",
+    "flag": "🇧🇫",
+    "audience": "indian-citizens",
+    "category": "e-visa",
+    "categoryNote": null,
+    "summary": [
+      "India's Ministry of External Affairs lists Burkina Faso among places with an e-visa facility for ordinary Indian passports. That row does not state the fee, the stay, or the documents. Use the official portal before you apply."
+    ],
+    "visaTypes": [],
+    "documents": [],
+    "processingTime": null,
+    "fees": null,
+    "steps": [],
+    "portals": [],
+    "sourceUrls": [
+      "https://www.mea.gov.in/VFFIN.htm"
+    ],
+    "lastVerified": "2026-11-06",
+    "detailLevel": "researched",
+    "conflicts": null
+  },
+  {
+    "slug": "burundi",
+    "name": "Burundi",
+    "iso2": "BI",
+    "region": "Africa",
+    "flag": "🇧🇮",
+    "audience": "indian-citizens",
+    "category": "visa-on-arrival",
+    "categoryNote": null,
+    "summary": [
+      "India's Ministry of External Affairs lists Burundi for visa on arrival and does not add a condition in that cell."
+    ],
+    "visaTypes": [],
+    "documents": [],
+    "processingTime": null,
+    "fees": null,
+    "steps": [],
+    "portals": [],
+    "sourceUrls": [
+      "https://www.mea.gov.in/VFFIN.htm"
+    ],
+    "lastVerified": "2026-11-06",
+    "detailLevel": "researched",
+    "conflicts": null
+  },
+  {
+    "slug": "cabo-verde",
+    "name": "Cabo Verde",
+    "iso2": "CV",
+    "region": "Africa",
+    "flag": "🇨🇻",
+    "audience": "indian-citizens",
+    "category": "visa-on-arrival",
+    "categoryNote": null,
+    "summary": [
+      "MEA states a 30-day tourist visa at entry after pre-registration and payment on https://www.ease.gov.cv."
+    ],
+    "visaTypes": [],
+    "documents": [],
+    "processingTime": null,
+    "fees": null,
+    "steps": [],
+    "portals": [
+      {
+        "label": "Cabo Verde EASE",
+        "url": "https://www.ease.gov.cv/"
+      }
+    ],
+    "sourceUrls": [
+      "https://www.mea.gov.in/VFFIN.htm",
+      "https://www.ease.gov.cv/"
+    ],
+    "lastVerified": "2026-11-06",
+    "detailLevel": "researched",
+    "conflicts": null
+  },
+  {
+    "slug": "cambodia",
+    "name": "Cambodia",
+    "iso2": "KH",
+    "region": "Asia",
+    "flag": "🇰🇭",
+    "audience": "indian-citizens",
+    "category": "visa-on-arrival",
+    "categoryNote": null,
+    "summary": [
+      "MEA states tourist and business visa on arrival, single entry, one month, extendable by one month, and that immigration may ask for a hotel booking or accommodation details and a return ticket.",
+      "India's Ministry of External Affairs lists an e-visa facility. MEA lists tourist and business e-visa."
+    ],
+    "visaTypes": [],
+    "documents": [],
+    "processingTime": null,
+    "fees": null,
+    "steps": [],
+    "portals": [],
+    "sourceUrls": [
+      "https://www.mea.gov.in/VFFIN.htm"
+    ],
+    "lastVerified": "2026-11-06",
+    "detailLevel": "researched",
+    "conflicts": null
+  },
+  {
+    "slug": "cameroon",
+    "name": "Cameroon",
+    "iso2": "CM",
+    "region": "Africa",
+    "flag": "🇨🇲",
+    "audience": "indian-citizens",
+    "category": "e-visa",
+    "categoryNote": null,
+    "summary": [
+      "India's Ministry of External Affairs lists Cameroon among places with an e-visa facility for ordinary Indian passports. That row does not state the fee, the stay, or the documents. Use the official portal before you apply."
+    ],
+    "visaTypes": [],
+    "documents": [],
+    "processingTime": null,
+    "fees": null,
+    "steps": [],
+    "portals": [],
+    "sourceUrls": [
+      "https://www.mea.gov.in/VFFIN.htm"
+    ],
+    "lastVerified": "2026-11-06",
+    "detailLevel": "researched",
+    "conflicts": null
+  },
+  {
+    "slug": "canada",
+    "name": "Canada",
+    "iso2": "CA",
+    "region": "North America",
+    "flag": "🇨🇦",
+    "audience": "indian-citizens",
+    "category": "unverified",
+    "categoryNote": null,
+    "summary": [
+      "Immigration, Refugees and Citizenship Canada publishes the visit-Canada guide. MEA does not list Canada as visa-free for ordinary Indian passports. Confirm on that guide whether you need a visitor visa or an eTA. We are not stating a fee."
+    ],
+    "visaTypes": [],
+    "documents": [],
+    "processingTime": null,
+    "fees": null,
+    "steps": [],
+    "portals": [
+      {
+        "label": "IRCC, visit Canada",
+        "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/visit-canada.html"
+      }
+    ],
+    "sourceUrls": [
+      "https://www.mea.gov.in/VFFIN.htm",
+      "https://www.canada.ca/en/immigration-refugees-citizenship/services/visit-canada.html"
+    ],
+    "lastVerified": "2026-11-06",
+    "detailLevel": "researched",
+    "conflicts": null
+  },
+  {
+    "slug": "central-african-republic",
+    "name": "Central African Republic",
+    "iso2": "CF",
+    "region": "Africa",
+    "flag": "🇨🇫",
+    "audience": "indian-citizens",
+    "category": "visa-on-arrival",
+    "categoryNote": null,
+    "summary": [
+      "India's Ministry of External Affairs lists Central African Republic for visa on arrival and does not add a condition in that cell."
+    ],
+    "visaTypes": [],
+    "documents": [],
+    "processingTime": null,
+    "fees": null,
+    "steps": [],
+    "portals": [],
+    "sourceUrls": [
+      "https://www.mea.gov.in/VFFIN.htm"
+    ],
+    "lastVerified": "2026-11-06",
+    "detailLevel": "researched",
+    "conflicts": null
+  },
+  {
+    "slug": "chad",
+    "name": "Chad",
+    "iso2": "TD",
+    "region": "Africa",
+    "flag": "🇹🇩",
+    "audience": "indian-citizens",
+    "category": "unverified",
+    "categoryNote": null,
+    "summary": [],
+    "visaTypes": [],
+    "documents": [],
+    "processingTime": null,
+    "fees": null,
+    "steps": [],
+    "portals": [],
+    "sourceUrls": [
+      "https://www.mea.gov.in/VFFIN.htm"
+    ],
+    "lastVerified": "2026-11-06",
+    "detailLevel": "official-link-only",
+    "conflicts": null
+  },
+  {
+    "slug": "chile",
+    "name": "Chile",
+    "iso2": "CL",
+    "region": "South America",
+    "flag": "🇨🇱",
+    "audience": "indian-citizens",
+    "category": "e-visa",
+    "categoryNote": null,
+    "summary": [
+      "India's Ministry of External Affairs lists Chile among places with an e-visa facility for ordinary Indian passports. That row does not state the fee, the stay, or the documents. Use the official portal before you apply."
+    ],
+    "visaTypes": [],
+    "documents": [],
+    "processingTime": null,
+    "fees": null,
+    "steps": [],
+    "portals": [],
+    "sourceUrls": [
+      "https://www.mea.gov.in/VFFIN.htm"
+    ],
+    "lastVerified": "2026-11-06",
+    "detailLevel": "researched",
+    "conflicts": null
+  },
+  {
+    "slug": "china",
+    "name": "China",
+    "iso2": "CN",
+    "region": "Asia",
+    "flag": "🇨🇳",
+    "audience": "indian-citizens",
+    "category": "unverified",
+    "categoryNote": null,
+    "summary": [
+      "The Embassy of China in India says applicants fill the form at https://consular.mfa.gov.cn/VISA/ and then submit the passport at the Chinese embassy or consulate general in India. The notice we opened does not state the fee or a processing time. We are not copying a fee from anywhere else."
+    ],
+    "visaTypes": [],
+    "documents": [],
+    "processingTime": null,
+    "fees": null,
+    "steps": [
+      "Read the embassy notice dated 22 October 2026 on in.china-embassy.gov.cn.",
+      "Complete the form on the MFA consular site, then submit documents where the notice tells you."
+    ],
+    "portals": [
+      {
+        "label": "Embassy of China in India, visa application notice",
+        "url": "https://in.china-embassy.gov.cn/eng/sggg/202408/t20240820_11476941.htm"
+      },
+      {
+        "label": "China consular visa form",
+        "url": "https://consular.mfa.gov.cn/VISA/"
+      }
+    ],
+    "sourceUrls": [
+      "https://www.mea.gov.in/VFFIN.htm",
+      "https://in.china-embassy.gov.cn/eng/sggg/202408/t20240820_11476941.htm",
+      "https://consular.mfa.gov.cn/VISA/"
+    ],
+    "lastVerified": "2026-11-06",
+    "detailLevel": "researched",
+    "conflicts": null
+  },
+  {
+    "slug": "colombia",
+    "name": "Colombia",
+    "iso2": "CO",
+    "region": "South America",
+    "flag": "🇨🇴",
+    "audience": "indian-citizens",
+    "category": "unverified",
+    "categoryNote": null,
+    "summary": [],
+    "visaTypes": [],
+    "documents": [],
+    "processingTime": null,
+    "fees": null,
+    "steps": [],
+    "portals": [],
+    "sourceUrls": [
+      "https://www.mea.gov.in/VFFIN.htm"
+    ],
+    "lastVerified": "2026-11-06",
+    "detailLevel": "official-link-only",
+    "conflicts": null
+  },
+  {
+    "slug": "comoros",
+    "name": "Comoros",
+    "iso2": "KM",
+    "region": "Africa",
+    "flag": "🇰🇲",
+    "audience": "indian-citizens",
+    "category": "visa-on-arrival",
+    "categoryNote": null,
+    "summary": [
+      "MEA states visa on arrival for 45 days, fee 30 euro, plus proof of accommodation and a return ticket."
+    ],
+    "visaTypes": [],
+    "documents": [],
+    "processingTime": null,
+    "fees": null,
+    "steps": [],
+    "portals": [],
+    "sourceUrls": [
+      "https://www.mea.gov.in/VFFIN.htm"
+    ],
+    "lastVerified": "2026-11-06",
+    "detailLevel": "researched",
+    "conflicts": null
+  },
+  {
+    "slug": "congo",
+    "name": "Congo",
+    "iso2": "CG",
+    "region": "Africa",
+    "flag": "🇨🇬",
+    "audience": "indian-citizens",
+    "category": "unverified",
+    "categoryNote": null,
+    "summary": [],
+    "visaTypes": [],
+    "documents": [],
+    "processingTime": null,
+    "fees": null,
+    "steps": [],
+    "portals": [],
+    "sourceUrls": [
+      "https://www.mea.gov.in/VFFIN.htm"
+    ],
+    "lastVerified": "2026-11-06",
+    "detailLevel": "official-link-only",
+    "conflicts": null
+  },
+  {
+    "slug": "costa-rica",
+    "name": "Costa Rica",
+    "iso2": "CR",
+    "region": "Central America",
+    "flag": "🇨🇷",
+    "audience": "indian-citizens",
+    "category": "unverified",
+    "categoryNote": null,
+    "summary": [],
+    "visaTypes": [],
+    "documents": [],
+    "processingTime": null,
+    "fees": null,
+    "steps": [],
+    "portals": [],
+    "sourceUrls": [
+      "https://www.mea.gov.in/VFFIN.htm"
+    ],
+    "lastVerified": "2026-11-06",
+    "detailLevel": "official-link-only",
+    "conflicts": null
+  },
+  {
+    "slug": "croatia",
+    "name": "Croatia",
+    "iso2": "HR",
+    "region": "Europe",
+    "flag": "🇭🇷",
+    "audience": "indian-citizens",
+    "category": "unverified",
+    "categoryNote": null,
+    "summary": [
+      "Croatia is a Schengen state. MEA does not list it as visa-free for ordinary Indian passports. Short stays are decided by that state's visa service. This page does not state a Schengen fee or a processing time. Apply through the official portal of the country that is your main destination."
+    ],
+    "visaTypes": [],
+    "documents": [],
+    "processingTime": null,
+    "fees": null,
+    "steps": [
+      "Open the official visa page linked here for Croatia and complete that state's own eligibility check."
+    ],
+    "portals": [],
+    "sourceUrls": [
+      "https://www.mea.gov.in/VFFIN.htm"
+    ],
+    "lastVerified": "2026-11-06",
+    "detailLevel": "researched",
+    "conflicts": null
+  },
+  {
+    "slug": "cuba",
+    "name": "Cuba",
+    "iso2": "CU",
+    "region": "Caribbean",
+    "flag": "🇨🇺",
+    "audience": "indian-citizens",
+    "category": "e-visa",
+    "categoryNote": null,
+    "summary": [
+      "India's Ministry of External Affairs lists an e-visa facility. MEA states a tourist e-visa is single entry, stay 90 days, extendable for 90 days. Apply at https://evisacuba.cu."
+    ],
+    "visaTypes": [],
+    "documents": [],
+    "processingTime": null,
+    "fees": null,
+    "steps": [],
+    "portals": [
+      {
+        "label": "Cuba e-visa",
+        "url": "https://evisacuba.cu/"
+      }
+    ],
+    "sourceUrls": [
+      "https://www.mea.gov.in/VFFIN.htm",
+      "https://evisacuba.cu/"
+    ],
+    "lastVerified": "2026-11-06",
+    "detailLevel": "researched",
+    "conflicts": null
+  },
+  {
+    "slug": "cyprus",
+    "name": "Cyprus",
+    "iso2": "CY",
+    "region": "Europe",
+    "flag": "🇨🇾",
+    "audience": "indian-citizens",
+    "category": "unverified",
+    "categoryNote": null,
+    "summary": [],
+    "visaTypes": [],
+    "documents": [],
+    "processingTime": null,
+    "fees": null,
+    "steps": [],
+    "portals": [],
+    "sourceUrls": [
+      "https://www.mea.gov.in/VFFIN.htm"
+    ],
+    "lastVerified": "2026-11-06",
+    "detailLevel": "official-link-only",
+    "conflicts": null
+  },
+  {
+    "slug": "czechia",
+    "name": "Czechia",
+    "iso2": "CZ",
+    "region": "Europe",
+    "flag": "🇨🇿",
+    "audience": "indian-citizens",
+    "category": "unverified",
+    "categoryNote": null,
+    "summary": [
+      "Czechia is a Schengen state. MEA does not list it as visa-free for ordinary Indian passports. Short stays are decided by that state's visa service. This page does not state a Schengen fee or a processing time. Apply through the official portal of the country that is your main destination."
+    ],
+    "visaTypes": [],
+    "documents": [],
+    "processingTime": null,
+    "fees": null,
+    "steps": [
+      "Open the official visa page linked here for Czechia and complete that state's own eligibility check."
+    ],
+    "portals": [],
+    "sourceUrls": [
+      "https://www.mea.gov.in/VFFIN.htm"
+    ],
+    "lastVerified": "2026-11-06",
+    "detailLevel": "researched",
+    "conflicts": null
+  },
+  {
+    "slug": "cote-divoire",
+    "name": "Côte d'Ivoire",
+    "iso2": "CI",
+    "region": "Africa",
+    "flag": "🇨🇮",
+    "audience": "indian-citizens",
+    "category": "e-visa",
+    "categoryNote": null,
+    "summary": [
+      "India's Ministry of External Affairs lists Côte d'Ivoire among places with an e-visa facility for ordinary Indian passports. That row does not state the fee, the stay, or the documents. Use the official portal before you apply."
+    ],
+    "visaTypes": [],
+    "documents": [],
+    "processingTime": null,
+    "fees": null,
+    "steps": [],
+    "portals": [],
+    "sourceUrls": [
+      "https://www.mea.gov.in/VFFIN.htm"
+    ],
+    "lastVerified": "2026-11-06",
+    "detailLevel": "researched",
+    "conflicts": null
+  },
+  {
+    "slug": "democratic-republic-of-the-congo",
+    "name": "Democratic Republic of the Congo",
+    "iso2": "CD",
+    "region": "Africa",
+    "flag": "🇨🇩",
+    "audience": "indian-citizens",
+    "category": "visa-on-arrival",
+    "categoryNote": null,
+    "summary": [
+      "India's Ministry of External Affairs lists Democratic Republic of the Congo for visa on arrival and does not add a condition in that cell."
+    ],
+    "visaTypes": [],
+    "documents": [],
+    "processingTime": null,
+    "fees": null,
+    "steps": [],
+    "portals": [],
+    "sourceUrls": [
+      "https://www.mea.gov.in/VFFIN.htm"
+    ],
+    "lastVerified": "2026-11-06",
+    "detailLevel": "researched",
+    "conflicts": null
+  },
+  {
+    "slug": "denmark",
+    "name": "Denmark",
+    "iso2": "DK",
+    "region": "Europe",
+    "flag": "🇩🇰",
+    "audience": "indian-citizens",
+    "category": "unverified",
+    "categoryNote": null,
+    "summary": [
+      "Denmark is a Schengen state. MEA does not list it as visa-free for ordinary Indian passports. Short stays are decided by that state's visa service. This page does not state a Schengen fee or a processing time. Apply through the official portal of the country that is your main destination."
+    ],
+    "visaTypes": [],
+    "documents": [],
+    "processingTime": null,
+    "fees": null,
+    "steps": [
+      "Open the official visa page linked here for Denmark and complete that state's own eligibility check."
+    ],
+    "portals": [],
+    "sourceUrls": [
+      "https://www.mea.gov.in/VFFIN.htm"
+    ],
+    "lastVerified": "2026-11-06",
+    "detailLevel": "researched",
+    "conflicts": null
+  },
+  {
+    "slug": "djibouti",
+    "name": "Djibouti",
+    "iso2": "DJ",
+    "region": "Africa",
+    "flag": "🇩🇯",
+    "audience": "indian-citizens",
+    "category": "visa-on-arrival",
+    "categoryNote": null,
+    "summary": [
+      "India's Ministry of External Affairs lists Djibouti for visa on arrival and does not add a condition in that cell."
+    ],
+    "visaTypes": [],
+    "documents": [],
+    "processingTime": null,
+    "fees": null,
+    "steps": [],
+    "portals": [],
+    "sourceUrls": [
+      "https://www.mea.gov.in/VFFIN.htm"
+    ],
+    "lastVerified": "2026-11-06",
+    "detailLevel": "researched",
+    "conflicts": null
+  },
+  {
+    "slug": "dominica",
+    "name": "Dominica",
+    "iso2": "DM",
+    "region": "Caribbean",
+    "flag": "🇩🇲",
+    "audience": "indian-citizens",
+    "category": "visa-free",
+    "categoryNote": null,
+    "summary": [
+      "India's Ministry of External Affairs lists Dominica for visa-free entry (180 days) for ordinary Indian passports."
+    ],
+    "visaTypes": [],
+    "documents": [],
+    "processingTime": null,
+    "fees": null,
+    "steps": [],
+    "portals": [],
+    "sourceUrls": [
+      "https://www.mea.gov.in/VFFIN.htm"
+    ],
+    "lastVerified": "2026-11-06",
+    "detailLevel": "researched",
+    "conflicts": null
+  },
+  {
+    "slug": "dominican-republic",
+    "name": "Dominican Republic",
+    "iso2": "DO",
+    "region": "Caribbean",
+    "flag": "🇩🇴",
+    "audience": "indian-citizens",
+    "category": "conditional",
+    "categoryNote": "Conditions apply. Read them before you treat this as permission to travel.",
+    "summary": [
+      "India's Ministry of External Affairs lists Dominican Republic for visa-free entry for ordinary Indian passports.",
+      "MEA states visa-free entry only for Indian nationals who can legally enter the EU, the USA, Canada, or Great Britain, and that a tourist card is still expected."
+    ],
+    "visaTypes": [],
+    "documents": [],
+    "processingTime": null,
+    "fees": null,
+    "steps": [],
+    "portals": [],
+    "sourceUrls": [
+      "https://www.mea.gov.in/VFFIN.htm"
+    ],
+    "lastVerified": "2026-11-06",
+    "detailLevel": "researched",
+    "conflicts": null
+  },
+  {
+    "slug": "ecuador",
+    "name": "Ecuador",
+    "iso2": "EC",
+    "region": "South America",
+    "flag": "🇪🇨",
+    "audience": "indian-citizens",
+    "category": "unverified",
+    "categoryNote": null,
+    "summary": [],
+    "visaTypes": [],
+    "documents": [],
+    "processingTime": null,
+    "fees": null,
+    "steps": [],
+    "portals": [],
+    "sourceUrls": [
+      "https://www.mea.gov.in/VFFIN.htm"
+    ],
+    "lastVerified": "2026-11-06",
+    "detailLevel": "official-link-only",
+    "conflicts": null
+  },
+  {
+    "slug": "egypt",
+    "name": "Egypt",
+    "iso2": "EG",
+    "region": "Africa",
+    "flag": "🇪🇬",
+    "audience": "indian-citizens",
+    "category": "conditional",
+    "categoryNote": "Conditions apply. Read them before you treat this as permission to travel.",
+    "summary": [
+      "MEA states visa on arrival only if the traveller holds a valid US, Schengen, UK, or GCC visa and has travelled on that visa at least once."
+    ],
+    "visaTypes": [],
+    "documents": [],
+    "processingTime": null,
+    "fees": null,
+    "steps": [],
+    "portals": [
+      {
+        "label": "Egypt visa portal",
+        "url": "https://visa2egypt.gov.eg/"
+      }
+    ],
+    "sourceUrls": [
+      "https://www.mea.gov.in/VFFIN.htm",
+      "https://visa2egypt.gov.eg/"
+    ],
+    "lastVerified": "2026-11-06",
+    "detailLevel": "researched",
+    "conflicts": null
+  },
+  {
+    "slug": "el-salvador",
+    "name": "El Salvador",
+    "iso2": "SV",
+    "region": "Central America",
+    "flag": "🇸🇻",
+    "audience": "indian-citizens",
+    "category": "unverified",
+    "categoryNote": null,
+    "summary": [],
+    "visaTypes": [],
+    "documents": [],
+    "processingTime": null,
+    "fees": null,
+    "steps": [],
+    "portals": [],
+    "sourceUrls": [
+      "https://www.mea.gov.in/VFFIN.htm"
+    ],
+    "lastVerified": "2026-11-06",
+    "detailLevel": "official-link-only",
+    "conflicts": null
+  },
+  {
+    "slug": "equatorial-guinea",
+    "name": "Equatorial Guinea",
+    "iso2": "GQ",
+    "region": "Africa",
+    "flag": "🇬🇶",
+    "audience": "indian-citizens",
+    "category": "e-visa",
+    "categoryNote": null,
+    "summary": [
+      "India's Ministry of External Affairs lists Equatorial Guinea among places with an e-visa facility for ordinary Indian passports. That row does not state the fee, the stay, or the documents. Use the official portal before you apply."
+    ],
+    "visaTypes": [],
+    "documents": [],
+    "processingTime": null,
+    "fees": null,
+    "steps": [],
+    "portals": [],
+    "sourceUrls": [
+      "https://www.mea.gov.in/VFFIN.htm"
+    ],
+    "lastVerified": "2026-11-06",
+    "detailLevel": "researched",
+    "conflicts": null
+  },
+  {
+    "slug": "eritrea",
+    "name": "Eritrea",
+    "iso2": "ER",
+    "region": "Africa",
+    "flag": "🇪🇷",
+    "audience": "indian-citizens",
+    "category": "visa-on-arrival",
+    "categoryNote": null,
+    "summary": [
+      "MEA states group applications of 4 to 5 people. An individual case is not entertained, on that wording."
+    ],
+    "visaTypes": [],
+    "documents": [],
+    "processingTime": null,
+    "fees": null,
+    "steps": [],
+    "portals": [],
+    "sourceUrls": [
+      "https://www.mea.gov.in/VFFIN.htm"
+    ],
+    "lastVerified": "2026-11-06",
+    "detailLevel": "researched",
+    "conflicts": null
+  },
+  {
+    "slug": "estonia",
+    "name": "Estonia",
+    "iso2": "EE",
+    "region": "Europe",
+    "flag": "🇪🇪",
+    "audience": "indian-citizens",
+    "category": "unverified",
+    "categoryNote": null,
+    "summary": [
+      "Estonia is a Schengen state. MEA does not list it as visa-free for ordinary Indian passports. Short stays are decided by that state's visa service. This page does not state a Schengen fee or a processing time. Apply through the official portal of the country that is your main destination."
+    ],
+    "visaTypes": [],
+    "documents": [],
+    "processingTime": null,
+    "fees": null,
+    "steps": [
+      "Open the official visa page linked here for Estonia and complete that state's own eligibility check."
+    ],
+    "portals": [],
+    "sourceUrls": [
+      "https://www.mea.gov.in/VFFIN.htm"
+    ],
+    "lastVerified": "2026-11-06",
+    "detailLevel": "researched",
+    "conflicts": null
+  },
+  {
+    "slug": "eswatini",
+    "name": "Eswatini",
+    "iso2": "SZ",
+    "region": "Africa",
+    "flag": "🇸🇿",
+    "audience": "indian-citizens",
+    "category": "unverified",
+    "categoryNote": null,
+    "summary": [],
+    "visaTypes": [],
+    "documents": [],
+    "processingTime": null,
+    "fees": null,
+    "steps": [],
+    "portals": [],
+    "sourceUrls": [
+      "https://www.mea.gov.in/VFFIN.htm"
+    ],
+    "lastVerified": "2026-11-06",
+    "detailLevel": "official-link-only",
+    "conflicts": null
+  },
+  {
+    "slug": "ethiopia",
+    "name": "Ethiopia",
+    "iso2": "ET",
+    "region": "Africa",
+    "flag": "🇪🇹",
+    "audience": "indian-citizens",
+    "category": "visa-on-arrival",
+    "categoryNote": null,
+    "summary": [
+      "MEA states a one-month tourism visa on arrival at Addis Ababa Bole airport.",
+      "India's Ministry of External Affairs lists an e-visa facility. MEA states an e-tourist visa generally takes 3 working days, at https://www.evisa.gov.et, and a 30-day visa on arrival is also described for ordinary Indian passports."
+    ],
+    "visaTypes": [],
+    "documents": [],
+    "processingTime": null,
+    "fees": null,
+    "steps": [],
+    "portals": [
+      {
+        "label": "Ethiopia e-visa",
+        "url": "https://www.evisa.gov.et/"
+      }
+    ],
+    "sourceUrls": [
+      "https://www.mea.gov.in/VFFIN.htm",
+      "https://www.evisa.gov.et/"
+    ],
+    "lastVerified": "2026-11-06",
+    "detailLevel": "researched",
+    "conflicts": null
+  },
+  {
+    "slug": "fiji",
+    "name": "Fiji",
+    "iso2": "FJ",
+    "region": "Oceania",
+    "flag": "🇫🇯",
+    "audience": "indian-citizens",
+    "category": "visa-on-arrival",
+    "categoryNote": null,
+    "summary": [
+      "India's Ministry of External Affairs lists Fiji for visa on arrival and does not add a condition in that cell."
+    ],
+    "visaTypes": [],
+    "documents": [],
+    "processingTime": null,
+    "fees": null,
+    "steps": [],
+    "portals": [],
+    "sourceUrls": [
+      "https://www.mea.gov.in/VFFIN.htm"
+    ],
+    "lastVerified": "2026-11-06",
+    "detailLevel": "researched",
+    "conflicts": null
+  },
+  {
+    "slug": "finland",
+    "name": "Finland",
+    "iso2": "FI",
+    "region": "Europe",
+    "flag": "🇫🇮",
+    "audience": "indian-citizens",
+    "category": "unverified",
+    "categoryNote": null,
+    "summary": [
+      "Finland is a Schengen state. MEA does not list it as visa-free for ordinary Indian passports. Short stays are decided by that state's visa service. This page does not state a Schengen fee or a processing time. Apply through the official portal of the country that is your main destination."
+    ],
+    "visaTypes": [],
+    "documents": [],
+    "processingTime": null,
+    "fees": null,
+    "steps": [
+      "Open the official visa page linked here for Finland and complete that state's own eligibility check."
+    ],
+    "portals": [],
+    "sourceUrls": [
+      "https://www.mea.gov.in/VFFIN.htm"
+    ],
+    "lastVerified": "2026-11-06",
+    "detailLevel": "researched",
+    "conflicts": null
+  },
+  {
+    "slug": "france",
+    "name": "France",
+    "iso2": "FR",
+    "region": "Europe",
+    "flag": "🇫🇷",
+    "audience": "indian-citizens",
+    "category": "unverified",
+    "categoryNote": null,
+    "summary": [
+      "France is a Schengen state. MEA does not list it as visa-free for ordinary Indian passports. Short stays are decided by that state's visa service. This page does not state a Schengen fee or a processing time. Apply through the official portal of the country that is your main destination."
+    ],
+    "visaTypes": [],
+    "documents": [],
+    "processingTime": null,
+    "fees": null,
+    "steps": [
+      "Open the official visa page linked here for France and complete that state's own eligibility check."
+    ],
+    "portals": [
+      {
+        "label": "France-Visas",
+        "url": "https://france-visas.gouv.fr/en/"
+      }
+    ],
+    "sourceUrls": [
+      "https://www.mea.gov.in/VFFIN.htm",
+      "https://france-visas.gouv.fr/en/"
+    ],
+    "lastVerified": "2026-11-06",
+    "detailLevel": "researched",
+    "conflicts": null
+  },
+  {
+    "slug": "gabon",
+    "name": "Gabon",
+    "iso2": "GA",
+    "region": "Africa",
+    "flag": "🇬🇦",
+    "audience": "indian-citizens",
+    "category": "visa-on-arrival",
+    "categoryNote": null,
+    "summary": [
+      "India's Ministry of External Affairs lists Gabon for visa on arrival and does not add a condition in that cell."
+    ],
+    "visaTypes": [],
+    "documents": [],
+    "processingTime": null,
+    "fees": null,
+    "steps": [],
+    "portals": [],
+    "sourceUrls": [
+      "https://www.mea.gov.in/VFFIN.htm"
+    ],
+    "lastVerified": "2026-11-06",
+    "detailLevel": "researched",
+    "conflicts": null
+  },
+  {
+    "slug": "gambia",
+    "name": "Gambia",
+    "iso2": "GM",
+    "region": "Africa",
+    "flag": "🇬🇲",
+    "audience": "indian-citizens",
+    "category": "unverified",
+    "categoryNote": null,
+    "summary": [],
+    "visaTypes": [],
+    "documents": [],
+    "processingTime": null,
+    "fees": null,
+    "steps": [],
+    "portals": [],
+    "sourceUrls": [
+      "https://www.mea.gov.in/VFFIN.htm"
+    ],
+    "lastVerified": "2026-11-06",
+    "detailLevel": "official-link-only",
+    "conflicts": null
+  },
+  {
+    "slug": "georgia",
+    "name": "Georgia",
+    "iso2": "GE",
+    "region": "Asia",
+    "flag": "🇬🇪",
+    "audience": "indian-citizens",
+    "category": "e-visa",
+    "categoryNote": null,
+    "summary": [
+      "India's Ministry of External Affairs lists Georgia among places with an e-visa facility for ordinary Indian passports. That row does not state the fee, the stay, or the documents. Use the official portal before you apply.",
+      "Georgia's e-Visa portal is https://www.evisa.gov.ge/. MEA lists an e-visa facility and does not add conditions in that row."
+    ],
+    "visaTypes": [],
+    "documents": [],
+    "processingTime": null,
+    "fees": null,
+    "steps": [],
+    "portals": [
+      {
+        "label": "Georgia e-Visa",
+        "url": "https://www.evisa.gov.ge/"
+      }
+    ],
+    "sourceUrls": [
+      "https://www.mea.gov.in/VFFIN.htm",
+      "https://www.evisa.gov.ge/"
+    ],
+    "lastVerified": "2026-11-06",
+    "detailLevel": "researched",
+    "conflicts": null
+  },
+  {
+    "slug": "germany",
+    "name": "Germany",
+    "iso2": "DE",
+    "region": "Europe",
+    "flag": "🇩🇪",
+    "audience": "indian-citizens",
+    "category": "unverified",
+    "categoryNote": null,
+    "summary": [
+      "Germany is a Schengen state. MEA does not list it as visa-free for ordinary Indian passports. Short stays are decided by that state's visa service. This page does not state a Schengen fee or a processing time. Apply through the official portal of the country that is your main destination."
+    ],
+    "visaTypes": [],
+    "documents": [],
+    "processingTime": null,
+    "fees": null,
+    "steps": [
+      "Open the official visa page linked here for Germany and complete that state's own eligibility check."
+    ],
+    "portals": [
+      {
+        "label": "German Federal Foreign Office, visa service",
+        "url": "https://www.auswaertiges-amt.de/en/visa-service"
+      }
+    ],
+    "sourceUrls": [
+      "https://www.mea.gov.in/VFFIN.htm",
+      "https://www.auswaertiges-amt.de/en/visa-service"
+    ],
+    "lastVerified": "2026-11-06",
+    "detailLevel": "researched",
+    "conflicts": null
+  },
+  {
+    "slug": "ghana",
+    "name": "Ghana",
+    "iso2": "GH",
+    "region": "Africa",
+    "flag": "🇬🇭",
+    "audience": "indian-citizens",
+    "category": "visa-on-arrival",
+    "categoryNote": null,
+    "summary": [
+      "India's Ministry of External Affairs lists Ghana for visa on arrival and does not add a condition in that cell."
+    ],
+    "visaTypes": [],
+    "documents": [],
+    "processingTime": null,
+    "fees": null,
+    "steps": [],
+    "portals": [],
+    "sourceUrls": [
+      "https://www.mea.gov.in/VFFIN.htm"
+    ],
+    "lastVerified": "2026-11-06",
+    "detailLevel": "researched",
+    "conflicts": null
+  },
+  {
+    "slug": "greece",
+    "name": "Greece",
+    "iso2": "GR",
+    "region": "Europe",
+    "flag": "🇬🇷",
+    "audience": "indian-citizens",
+    "category": "unverified",
+    "categoryNote": null,
+    "summary": [
+      "Greece is a Schengen state. MEA does not list it as visa-free for ordinary Indian passports. Short stays are decided by that state's visa service. This page does not state a Schengen fee or a processing time. Apply through the official portal of the country that is your main destination."
+    ],
+    "visaTypes": [],
+    "documents": [],
+    "processingTime": null,
+    "fees": null,
+    "steps": [
+      "Open the official visa page linked here for Greece and complete that state's own eligibility check."
+    ],
+    "portals": [
+      {
+        "label": "Hellenic Ministry of Foreign Affairs",
+        "url": "https://www.mfa.gr/en/visas/"
+      }
+    ],
+    "sourceUrls": [
+      "https://www.mea.gov.in/VFFIN.htm",
+      "https://www.mfa.gr/en/visas/"
+    ],
+    "lastVerified": "2026-11-06",
+    "detailLevel": "researched",
+    "conflicts": null
+  },
+  {
+    "slug": "grenada",
+    "name": "Grenada",
+    "iso2": "GD",
+    "region": "Caribbean",
+    "flag": "🇬🇩",
+    "audience": "indian-citizens",
+    "category": "visa-free",
+    "categoryNote": null,
+    "summary": [
+      "India's Ministry of External Affairs lists Grenada for visa-free entry (90 days) for ordinary Indian passports."
+    ],
+    "visaTypes": [],
+    "documents": [],
+    "processingTime": null,
+    "fees": null,
+    "steps": [],
+    "portals": [],
+    "sourceUrls": [
+      "https://www.mea.gov.in/VFFIN.htm"
+    ],
+    "lastVerified": "2026-11-06",
+    "detailLevel": "researched",
+    "conflicts": null
+  },
+  {
+    "slug": "guatemala",
+    "name": "Guatemala",
+    "iso2": "GT",
+    "region": "Central America",
+    "flag": "🇬🇹",
+    "audience": "indian-citizens",
+    "category": "unverified",
+    "categoryNote": null,
+    "summary": [],
+    "visaTypes": [],
+    "documents": [],
+    "processingTime": null,
+    "fees": null,
+    "steps": [],
+    "portals": [],
+    "sourceUrls": [
+      "https://www.mea.gov.in/VFFIN.htm"
+    ],
+    "lastVerified": "2026-11-06",
+    "detailLevel": "official-link-only",
+    "conflicts": null
+  },
+  {
+    "slug": "guinea",
+    "name": "Guinea",
+    "iso2": "GN",
+    "region": "Africa",
+    "flag": "🇬🇳",
+    "audience": "indian-citizens",
+    "category": "e-visa",
+    "categoryNote": null,
+    "summary": [
+      "India's Ministry of External Affairs lists Guinea among places with an e-visa facility for ordinary Indian passports. That row does not state the fee, the stay, or the documents. Use the official portal before you apply."
+    ],
+    "visaTypes": [],
+    "documents": [],
+    "processingTime": null,
+    "fees": null,
+    "steps": [],
+    "portals": [],
+    "sourceUrls": [
+      "https://www.mea.gov.in/VFFIN.htm"
+    ],
+    "lastVerified": "2026-11-06",
+    "detailLevel": "researched",
+    "conflicts": null
+  },
+  {
+    "slug": "guinea-bissau",
+    "name": "Guinea-Bissau",
+    "iso2": "GW",
+    "region": "Africa",
+    "flag": "🇬🇼",
+    "audience": "indian-citizens",
+    "category": "visa-on-arrival",
+    "categoryNote": null,
+    "summary": [
+      "MEA states visa on arrival for 90 days at a fee of 100 US dollars, and advises getting an entry authorisation from the Ministry of Interior via the host."
+    ],
+    "visaTypes": [],
+    "documents": [],
+    "processingTime": null,
+    "fees": null,
+    "steps": [],
+    "portals": [],
+    "sourceUrls": [
+      "https://www.mea.gov.in/VFFIN.htm"
+    ],
+    "lastVerified": "2026-11-06",
+    "detailLevel": "researched",
+    "conflicts": null
+  },
+  {
+    "slug": "guyana",
+    "name": "Guyana",
+    "iso2": "GY",
+    "region": "South America",
+    "flag": "🇬🇾",
+    "audience": "indian-citizens",
+    "category": "unverified",
+    "categoryNote": null,
+    "summary": [],
+    "visaTypes": [],
+    "documents": [],
+    "processingTime": null,
+    "fees": null,
+    "steps": [],
+    "portals": [],
+    "sourceUrls": [
+      "https://www.mea.gov.in/VFFIN.htm"
+    ],
+    "lastVerified": "2026-11-06",
+    "detailLevel": "official-link-only",
+    "conflicts": null
+  },
+  {
+    "slug": "haiti",
+    "name": "Haiti",
+    "iso2": "HT",
+    "region": "Caribbean",
+    "flag": "🇭🇹",
+    "audience": "indian-citizens",
+    "category": "unverified",
+    "categoryNote": "Conditions apply. Read them before you treat this as permission to travel.",
+    "summary": [
+      "MEA's visa-free table mentions Haiti and then says there is no bilateral agreement and that the mission has not received written confirmation from Haiti. Because MEA itself flags the gap, this page does not call Haiti visa-free."
+    ],
+    "visaTypes": [],
+    "documents": [],
+    "processingTime": null,
+    "fees": null,
+    "steps": [],
+    "portals": [],
+    "sourceUrls": [
+      "https://www.mea.gov.in/VFFIN.htm"
+    ],
+    "lastVerified": "2026-11-06",
+    "detailLevel": "researched",
+    "conflicts": null
+  },
+  {
+    "slug": "honduras",
+    "name": "Honduras",
+    "iso2": "HN",
+    "region": "Central America",
+    "flag": "🇭🇳",
+    "audience": "indian-citizens",
+    "category": "unverified",
+    "categoryNote": null,
+    "summary": [],
+    "visaTypes": [],
+    "documents": [],
+    "processingTime": null,
+    "fees": null,
+    "steps": [],
+    "portals": [],
+    "sourceUrls": [
+      "https://www.mea.gov.in/VFFIN.htm"
+    ],
+    "lastVerified": "2026-11-06",
+    "detailLevel": "official-link-only",
+    "conflicts": null
+  },
+  {
+    "slug": "hong-kong",
+    "name": "Hong Kong",
+    "iso2": "HK",
+    "region": "Asia",
+    "flag": "🇭🇰",
+    "audience": "indian-citizens",
+    "category": "e-visa",
+    "categoryNote": null,
+    "summary": [
+      "India's Ministry of External Affairs lists an e-visa facility. MEA states Indian nationals apply for Pre-Arrival Registration. On success it describes six months' validity, multiple visits, 14 days each stay."
+    ],
+    "visaTypes": [],
+    "documents": [],
+    "processingTime": null,
+    "fees": null,
+    "steps": [],
+    "portals": [
+      {
+        "label": "Hong Kong Immigration Department",
+        "url": "https://www.immd.gov.hk/eng/services/visas/visit-transit/visit-visa-entry-permit.html"
+      }
+    ],
+    "sourceUrls": [
+      "https://www.mea.gov.in/VFFIN.htm",
+      "https://www.immd.gov.hk/eng/services/visas/visit-transit/visit-visa-entry-permit.html"
+    ],
+    "lastVerified": "2026-11-06",
+    "detailLevel": "researched",
+    "conflicts": null
+  },
+  {
+    "slug": "hungary",
+    "name": "Hungary",
+    "iso2": "HU",
+    "region": "Europe",
+    "flag": "🇭🇺",
+    "audience": "indian-citizens",
+    "category": "unverified",
+    "categoryNote": null,
+    "summary": [
+      "Hungary is a Schengen state. MEA does not list it as visa-free for ordinary Indian passports. Short stays are decided by that state's visa service. This page does not state a Schengen fee or a processing time. Apply through the official portal of the country that is your main destination."
+    ],
+    "visaTypes": [],
+    "documents": [],
+    "processingTime": null,
+    "fees": null,
+    "steps": [
+      "Open the official visa page linked here for Hungary and complete that state's own eligibility check."
+    ],
+    "portals": [],
+    "sourceUrls": [
+      "https://www.mea.gov.in/VFFIN.htm"
+    ],
+    "lastVerified": "2026-11-06",
+    "detailLevel": "researched",
+    "conflicts": null
+  },
+  {
+    "slug": "iceland",
+    "name": "Iceland",
+    "iso2": "IS",
+    "region": "Europe",
+    "flag": "🇮🇸",
+    "audience": "indian-citizens",
+    "category": "unverified",
+    "categoryNote": null,
+    "summary": [
+      "Iceland is a Schengen state. MEA does not list it as visa-free for ordinary Indian passports. Short stays are decided by that state's visa service. This page does not state a Schengen fee or a processing time. Apply through the official portal of the country that is your main destination."
+    ],
+    "visaTypes": [],
+    "documents": [],
+    "processingTime": null,
+    "fees": null,
+    "steps": [
+      "Open the official visa page linked here for Iceland and complete that state's own eligibility check."
+    ],
+    "portals": [],
+    "sourceUrls": [
+      "https://www.mea.gov.in/VFFIN.htm"
+    ],
+    "lastVerified": "2026-11-06",
+    "detailLevel": "researched",
+    "conflicts": null
+  },
+  {
+    "slug": "india",
+    "name": "India",
+    "iso2": "IN",
+    "region": "Asia",
+    "flag": "🇮🇳",
+    "audience": "foreign-visitors-to-india",
+    "category": "unverified",
+    "categoryNote": null,
+    "summary": [
+      "This row is for foreign visitors coming to India, not for Indian citizens travelling inside India.",
+      "The official application portal is https://indianvisaonline.gov.in/.",
+      "In a written Lok Sabha reply, MEA said visa-free entry to India is available to citizens of Nepal and Bhutan, except when they enter from China, Macau, Hong Kong, or Pakistan, and to Maldivian nationals for up to 90 days for tourism, medical treatment including Ayush, and business. Other nationalities should use the portal. This page does not list their fees or documents."
+    ],
+    "visaTypes": [],
+    "documents": [],
+    "processingTime": null,
+    "fees": null,
+    "steps": [
+      "Open indianvisaonline.gov.in and use the category that matches the passport you hold."
+    ],
+    "portals": [
+      {
+        "label": "Indian Visa Online",
+        "url": "https://indianvisaonline.gov.in/"
+      },
+      {
+        "label": "MEA visa services",
+        "url": "https://www.mea.gov.in/visa-services.htm"
+      }
+    ],
+    "sourceUrls": [
+      "https://www.mea.gov.in/VFFIN.htm",
+      "https://indianvisaonline.gov.in/",
+      "https://www.mea.gov.in/visa-services.htm",
+      "https://www.mea.gov.in/lok-sabha.htm?dtl/40685/QUESTION+NO1203+VISA+FREE+ACCESS="
+    ],
+    "lastVerified": "2026-11-06",
+    "detailLevel": "researched",
+    "conflicts": null
+  },
+  {
+    "slug": "indonesia",
+    "name": "Indonesia",
+    "iso2": "ID",
+    "region": "Asia",
+    "flag": "🇮🇩",
+    "audience": "indian-citizens",
+    "category": "visa-on-arrival",
+    "categoryNote": null,
+    "summary": [
+      "MEA states 30 days, single entry, extendable once for 30 days.",
+      "Indonesia's official e-Visa site is https://evisa.imigrasi.go.id/. It also describes an electronic visa on arrival and says an arrival card is required within three days before arrival. MEA's visa-on-arrival row is the 30-day single entry noted above. Confirm on the e-Visa site which product applies to an Indian passport."
+    ],
+    "visaTypes": [],
+    "documents": [],
+    "processingTime": null,
+    "fees": null,
+    "steps": [],
+    "portals": [
+      {
+        "label": "Indonesia official e-Visa",
+        "url": "https://evisa.imigrasi.go.id/"
+      }
+    ],
+    "sourceUrls": [
+      "https://www.mea.gov.in/VFFIN.htm",
+      "https://evisa.imigrasi.go.id/"
+    ],
+    "lastVerified": "2026-11-06",
+    "detailLevel": "researched",
+    "conflicts": null
+  },
+  {
+    "slug": "iran",
+    "name": "Iran",
+    "iso2": "IR",
+    "region": "Middle East",
+    "flag": "🇮🇷",
+    "audience": "indian-citizens",
+    "category": "unverified",
+    "categoryNote": null,
+    "summary": [],
+    "visaTypes": [],
+    "documents": [],
+    "processingTime": null,
+    "fees": null,
+    "steps": [],
+    "portals": [],
+    "sourceUrls": [
+      "https://www.mea.gov.in/VFFIN.htm"
+    ],
+    "lastVerified": "2026-11-06",
+    "detailLevel": "official-link-only",
+    "conflicts": null
+  },
+  {
+    "slug": "iraq",
+    "name": "Iraq",
+    "iso2": "IQ",
+    "region": "Middle East",
+    "flag": "🇮🇶",
+    "audience": "indian-citizens",
+    "category": "unverified",
+    "categoryNote": null,
+    "summary": [],
+    "visaTypes": [],
+    "documents": [],
+    "processingTime": null,
+    "fees": null,
+    "steps": [],
+    "portals": [],
+    "sourceUrls": [
+      "https://www.mea.gov.in/VFFIN.htm"
+    ],
+    "lastVerified": "2026-11-06",
+    "detailLevel": "official-link-only",
+    "conflicts": null
+  },
+  {
+    "slug": "ireland",
+    "name": "Ireland",
+    "iso2": "IE",
+    "region": "Europe",
+    "flag": "🇮🇪",
+    "audience": "indian-citizens",
+    "category": "unverified",
+    "categoryNote": null,
+    "summary": [],
+    "visaTypes": [],
+    "documents": [],
+    "processingTime": null,
+    "fees": null,
+    "steps": [],
+    "portals": [],
+    "sourceUrls": [
+      "https://www.mea.gov.in/VFFIN.htm"
+    ],
+    "lastVerified": "2026-11-06",
+    "detailLevel": "official-link-only",
+    "conflicts": null
+  },
+  {
+    "slug": "israel",
+    "name": "Israel",
+    "iso2": "IL",
+    "region": "Middle East",
+    "flag": "🇮🇱",
+    "audience": "indian-citizens",
+    "category": "e-visa",
+    "categoryNote": null,
+    "summary": [
+      "India's Ministry of External Affairs lists Israel among places with an e-visa facility for ordinary Indian passports. That row does not state the fee, the stay, or the documents. Use the official portal before you apply."
+    ],
+    "visaTypes": [],
+    "documents": [],
+    "processingTime": null,
+    "fees": null,
+    "steps": [],
+    "portals": [],
+    "sourceUrls": [
+      "https://www.mea.gov.in/VFFIN.htm"
+    ],
+    "lastVerified": "2026-11-06",
+    "detailLevel": "researched",
+    "conflicts": null
+  },
+  {
+    "slug": "italy",
+    "name": "Italy",
+    "iso2": "IT",
+    "region": "Europe",
+    "flag": "🇮🇹",
+    "audience": "indian-citizens",
+    "category": "unverified",
+    "categoryNote": null,
+    "summary": [
+      "Italy is a Schengen state. MEA does not list it as visa-free for ordinary Indian passports. Short stays are decided by that state's visa service. This page does not state a Schengen fee or a processing time. Apply through the official portal of the country that is your main destination."
+    ],
+    "visaTypes": [],
+    "documents": [],
+    "processingTime": null,
+    "fees": null,
+    "steps": [
+      "Open the official visa page linked here for Italy and complete that state's own eligibility check."
+    ],
+    "portals": [
+      {
+        "label": "Italy visa portal",
+        "url": "https://vistoperitalia.esteri.it/"
+      }
+    ],
+    "sourceUrls": [
+      "https://www.mea.gov.in/VFFIN.htm",
+      "https://vistoperitalia.esteri.it/"
+    ],
+    "lastVerified": "2026-11-06",
+    "detailLevel": "researched",
+    "conflicts": null
+  },
+  {
+    "slug": "jamaica",
+    "name": "Jamaica",
+    "iso2": "JM",
+    "region": "Caribbean",
+    "flag": "🇯🇲",
+    "audience": "indian-citizens",
+    "category": "visa-free",
+    "categoryNote": null,
+    "summary": [
+      "India's Ministry of External Affairs lists Jamaica for visa-free entry (30 days) for ordinary Indian passports."
+    ],
+    "visaTypes": [],
+    "documents": [],
+    "processingTime": null,
+    "fees": null,
+    "steps": [],
+    "portals": [],
+    "sourceUrls": [
+      "https://www.mea.gov.in/VFFIN.htm"
+    ],
+    "lastVerified": "2026-11-06",
+    "detailLevel": "researched",
+    "conflicts": null
+  },
+  {
+    "slug": "japan",
+    "name": "Japan",
+    "iso2": "JP",
+    "region": "Asia",
+    "flag": "🇯🇵",
+    "audience": "indian-citizens",
+    "category": "e-visa",
+    "categoryNote": null,
+    "summary": [
+      "India's Ministry of External Affairs lists Japan among places with an e-visa facility for ordinary Indian passports. That row does not state the fee, the stay, or the documents. Use the official portal before you apply.",
+      "Japan's Ministry of Foreign Affairs says the JAPAN eVISA can be used by foreign nationals living in India, except people who are already exempt from a short-term visa. The page we read does not say Indian citizens are exempt."
+    ],
+    "visaTypes": [],
+    "documents": [],
+    "processingTime": null,
+    "fees": null,
+    "steps": [
+      "Start at the MOFA eVISA page and the visa index. The mission that covers where you live is the authority for the application."
+    ],
+    "portals": [
+      {
+        "label": "Japan eVISA, Ministry of Foreign Affairs",
+        "url": "https://www.mofa.go.jp/j_info/visit/visa/visaonline.html"
+      },
+      {
+        "label": "Japan visa index, Ministry of Foreign Affairs",
+        "url": "https://www.mofa.go.jp/j_info/visit/visa/index.html"
+      }
+    ],
+    "sourceUrls": [
+      "https://www.mea.gov.in/VFFIN.htm",
+      "https://www.mofa.go.jp/j_info/visit/visa/visaonline.html",
+      "https://www.mofa.go.jp/j_info/visit/visa/index.html"
+    ],
+    "lastVerified": "2026-11-06",
+    "detailLevel": "researched",
+    "conflicts": null
+  },
+  {
+    "slug": "jordan",
+    "name": "Jordan",
+    "iso2": "JO",
+    "region": "Middle East",
+    "flag": "🇯🇴",
+    "audience": "indian-citizens",
+    "category": "visa-on-arrival",
+    "categoryNote": null,
+    "summary": [
+      "India's Ministry of External Affairs lists Jordan for visa on arrival and does not add a condition in that cell."
+    ],
+    "visaTypes": [],
+    "documents": [],
+    "processingTime": null,
+    "fees": null,
+    "steps": [],
+    "portals": [],
+    "sourceUrls": [
+      "https://www.mea.gov.in/VFFIN.htm"
+    ],
+    "lastVerified": "2026-11-06",
+    "detailLevel": "researched",
+    "conflicts": null
+  },
+  {
+    "slug": "kazakhstan",
+    "name": "Kazakhstan",
+    "iso2": "KZ",
+    "region": "Asia",
+    "flag": "🇰🇿",
+    "audience": "indian-citizens",
+    "category": "visa-free",
+    "categoryNote": null,
+    "summary": [
+      "India's Ministry of External Affairs lists Kazakhstan for visa-free entry (14 days, non-extendable) for ordinary Indian passports."
+    ],
+    "visaTypes": [],
+    "documents": [],
+    "processingTime": null,
+    "fees": null,
+    "steps": [],
+    "portals": [],
+    "sourceUrls": [
+      "https://www.mea.gov.in/VFFIN.htm"
+    ],
+    "lastVerified": "2026-11-06",
+    "detailLevel": "researched",
+    "conflicts": null
+  },
+  {
+    "slug": "kenya",
+    "name": "Kenya",
+    "iso2": "KE",
+    "region": "Africa",
+    "flag": "🇰🇪",
+    "audience": "indian-citizens",
+    "category": "e-visa",
+    "categoryNote": null,
+    "summary": [
+      "India's Ministry of External Affairs lists an e-visa facility. MEA states that since 5 January 2024 Kenya uses an Electronic Travel Authorization instead of an e-visa, and that it must be applied for and paid for before travel."
+    ],
+    "visaTypes": [],
+    "documents": [],
+    "processingTime": null,
+    "fees": null,
+    "steps": [],
+    "portals": [
+      {
+        "label": "Kenya eTA",
+        "url": "https://etakenya.go.ke/"
+      }
+    ],
+    "sourceUrls": [
+      "https://www.mea.gov.in/VFFIN.htm",
+      "https://etakenya.go.ke/"
+    ],
+    "lastVerified": "2026-11-06",
+    "detailLevel": "researched",
+    "conflicts": null
+  },
+  {
+    "slug": "kiribati",
+    "name": "Kiribati",
+    "iso2": "KI",
+    "region": "Oceania",
+    "flag": "🇰🇮",
+    "audience": "indian-citizens",
+    "category": "visa-on-arrival",
+    "categoryNote": null,
+    "summary": [
+      "India's Ministry of External Affairs lists Kiribati for visa on arrival and does not add a condition in that cell."
+    ],
+    "visaTypes": [],
+    "documents": [],
+    "processingTime": null,
+    "fees": null,
+    "steps": [],
+    "portals": [],
+    "sourceUrls": [
+      "https://www.mea.gov.in/VFFIN.htm"
+    ],
+    "lastVerified": "2026-11-06",
+    "detailLevel": "researched",
+    "conflicts": null
+  },
+  {
+    "slug": "kuwait",
+    "name": "Kuwait",
+    "iso2": "KW",
+    "region": "Middle East",
+    "flag": "🇰🇼",
+    "audience": "indian-citizens",
+    "category": "unverified",
+    "categoryNote": null,
+    "summary": [],
+    "visaTypes": [],
+    "documents": [],
+    "processingTime": null,
+    "fees": null,
+    "steps": [],
+    "portals": [],
+    "sourceUrls": [
+      "https://www.mea.gov.in/VFFIN.htm"
+    ],
+    "lastVerified": "2026-11-06",
+    "detailLevel": "official-link-only",
+    "conflicts": null
+  },
+  {
+    "slug": "kyrgyzstan",
+    "name": "Kyrgyzstan",
+    "iso2": "KG",
+    "region": "Asia",
+    "flag": "🇰🇬",
+    "audience": "indian-citizens",
+    "category": "conditional",
+    "categoryNote": "Conditions apply. Read them before you treat this as permission to travel.",
+    "summary": [
+      "India's Ministry of External Affairs lists Kyrgyzstan for visa-free entry (7 days) for ordinary Indian passports.",
+      "MEA states this only for Indians who hold a long-term multiple-entry US, UK, or Schengen visa in the current passport, and only when entering by air through Manas International Airport."
+    ],
+    "visaTypes": [],
+    "documents": [],
+    "processingTime": null,
+    "fees": null,
+    "steps": [],
+    "portals": [],
+    "sourceUrls": [
+      "https://www.mea.gov.in/VFFIN.htm"
+    ],
+    "lastVerified": "2026-11-06",
+    "detailLevel": "researched",
+    "conflicts": null
+  },
+  {
+    "slug": "laos",
+    "name": "Laos",
+    "iso2": "LA",
+    "region": "Asia",
+    "flag": "🇱🇦",
+    "audience": "indian-citizens",
+    "category": "visa-on-arrival",
+    "categoryNote": null,
+    "summary": [
+      "India's Ministry of External Affairs lists Laos for visa on arrival and does not add a condition in that cell."
+    ],
+    "visaTypes": [],
+    "documents": [],
+    "processingTime": null,
+    "fees": null,
+    "steps": [],
+    "portals": [],
+    "sourceUrls": [
+      "https://www.mea.gov.in/VFFIN.htm"
+    ],
+    "lastVerified": "2026-11-06",
+    "detailLevel": "researched",
+    "conflicts": null
+  },
+  {
+    "slug": "latvia",
+    "name": "Latvia",
+    "iso2": "LV",
+    "region": "Europe",
+    "flag": "🇱🇻",
+    "audience": "indian-citizens",
+    "category": "unverified",
+    "categoryNote": null,
+    "summary": [
+      "Latvia is a Schengen state. MEA does not list it as visa-free for ordinary Indian passports. Short stays are decided by that state's visa service. This page does not state a Schengen fee or a processing time. Apply through the official portal of the country that is your main destination."
+    ],
+    "visaTypes": [],
+    "documents": [],
+    "processingTime": null,
+    "fees": null,
+    "steps": [
+      "Open the official visa page linked here for Latvia and complete that state's own eligibility check."
+    ],
+    "portals": [],
+    "sourceUrls": [
+      "https://www.mea.gov.in/VFFIN.htm"
+    ],
+    "lastVerified": "2026-11-06",
+    "detailLevel": "researched",
+    "conflicts": null
+  },
+  {
+    "slug": "lebanon",
+    "name": "Lebanon",
+    "iso2": "LB",
+    "region": "Middle East",
+    "flag": "🇱🇧",
+    "audience": "indian-citizens",
+    "category": "unverified",
+    "categoryNote": null,
+    "summary": [],
+    "visaTypes": [],
+    "documents": [],
+    "processingTime": null,
+    "fees": null,
+    "steps": [],
+    "portals": [],
+    "sourceUrls": [
+      "https://www.mea.gov.in/VFFIN.htm"
+    ],
+    "lastVerified": "2026-11-06",
+    "detailLevel": "official-link-only",
+    "conflicts": null
+  },
+  {
+    "slug": "lesotho",
+    "name": "Lesotho",
+    "iso2": "LS",
+    "region": "Africa",
+    "flag": "🇱🇸",
+    "audience": "indian-citizens",
+    "category": "unverified",
+    "categoryNote": null,
+    "summary": [],
+    "visaTypes": [],
+    "documents": [],
+    "processingTime": null,
+    "fees": null,
+    "steps": [],
+    "portals": [],
+    "sourceUrls": [
+      "https://www.mea.gov.in/VFFIN.htm"
+    ],
+    "lastVerified": "2026-11-06",
+    "detailLevel": "official-link-only",
+    "conflicts": null
+  },
+  {
+    "slug": "liberia",
+    "name": "Liberia",
+    "iso2": "LR",
+    "region": "Africa",
+    "flag": "🇱🇷",
+    "audience": "indian-citizens",
+    "category": "unverified",
+    "categoryNote": null,
+    "summary": [],
+    "visaTypes": [],
+    "documents": [],
+    "processingTime": null,
+    "fees": null,
+    "steps": [],
+    "portals": [],
+    "sourceUrls": [
+      "https://www.mea.gov.in/VFFIN.htm"
+    ],
+    "lastVerified": "2026-11-06",
+    "detailLevel": "official-link-only",
+    "conflicts": null
+  },
+  {
+    "slug": "libya",
+    "name": "Libya",
+    "iso2": "LY",
+    "region": "Africa",
+    "flag": "🇱🇾",
+    "audience": "indian-citizens",
+    "category": "unverified",
+    "categoryNote": null,
+    "summary": [],
+    "visaTypes": [],
+    "documents": [],
+    "processingTime": null,
+    "fees": null,
+    "steps": [],
+    "portals": [],
+    "sourceUrls": [
+      "https://www.mea.gov.in/VFFIN.htm"
+    ],
+    "lastVerified": "2026-11-06",
+    "detailLevel": "official-link-only",
+    "conflicts": null
+  },
+  {
+    "slug": "liechtenstein",
+    "name": "Liechtenstein",
+    "iso2": "LI",
+    "region": "Europe",
+    "flag": "🇱🇮",
+    "audience": "indian-citizens",
+    "category": "unverified",
+    "categoryNote": null,
+    "summary": [
+      "Liechtenstein is a Schengen state. MEA does not list it as visa-free for ordinary Indian passports. Short stays are decided by that state's visa service. This page does not state a Schengen fee or a processing time. Apply through the official portal of the country that is your main destination."
+    ],
+    "visaTypes": [],
+    "documents": [],
+    "processingTime": null,
+    "fees": null,
+    "steps": [
+      "Open the official visa page linked here for Liechtenstein and complete that state's own eligibility check."
+    ],
+    "portals": [],
+    "sourceUrls": [
+      "https://www.mea.gov.in/VFFIN.htm"
+    ],
+    "lastVerified": "2026-11-06",
+    "detailLevel": "researched",
+    "conflicts": null
+  },
+  {
+    "slug": "lithuania",
+    "name": "Lithuania",
+    "iso2": "LT",
+    "region": "Europe",
+    "flag": "🇱🇹",
+    "audience": "indian-citizens",
+    "category": "unverified",
+    "categoryNote": null,
+    "summary": [
+      "Lithuania is a Schengen state. MEA does not list it as visa-free for ordinary Indian passports. Short stays are decided by that state's visa service. This page does not state a Schengen fee or a processing time. Apply through the official portal of the country that is your main destination."
+    ],
+    "visaTypes": [],
+    "documents": [],
+    "processingTime": null,
+    "fees": null,
+    "steps": [
+      "Open the official visa page linked here for Lithuania and complete that state's own eligibility check."
+    ],
+    "portals": [],
+    "sourceUrls": [
+      "https://www.mea.gov.in/VFFIN.htm"
+    ],
+    "lastVerified": "2026-11-06",
+    "detailLevel": "researched",
+    "conflicts": null
+  },
+  {
+    "slug": "luxembourg",
+    "name": "Luxembourg",
+    "iso2": "LU",
+    "region": "Europe",
+    "flag": "🇱🇺",
+    "audience": "indian-citizens",
+    "category": "unverified",
+    "categoryNote": null,
+    "summary": [
+      "Luxembourg is a Schengen state. MEA does not list it as visa-free for ordinary Indian passports. Short stays are decided by that state's visa service. This page does not state a Schengen fee or a processing time. Apply through the official portal of the country that is your main destination."
+    ],
+    "visaTypes": [],
+    "documents": [],
+    "processingTime": null,
+    "fees": null,
+    "steps": [
+      "Open the official visa page linked here for Luxembourg and complete that state's own eligibility check."
+    ],
+    "portals": [],
+    "sourceUrls": [
+      "https://www.mea.gov.in/VFFIN.htm"
+    ],
+    "lastVerified": "2026-11-06",
+    "detailLevel": "researched",
+    "conflicts": null
+  },
+  {
+    "slug": "macau",
+    "name": "Macau",
+    "iso2": "MO",
+    "region": "Asia",
+    "flag": "🇲🇴",
+    "audience": "indian-citizens",
+    "category": "visa-on-arrival",
+    "categoryNote": null,
+    "summary": [
+      "MEA states visa upon arrival at the immigration checkpoint, valid for 30 days."
+    ],
+    "visaTypes": [],
+    "documents": [],
+    "processingTime": null,
+    "fees": null,
+    "steps": [],
+    "portals": [],
+    "sourceUrls": [
+      "https://www.mea.gov.in/VFFIN.htm"
+    ],
+    "lastVerified": "2026-11-06",
+    "detailLevel": "researched",
+    "conflicts": null
+  },
+  {
+    "slug": "madagascar",
+    "name": "Madagascar",
+    "iso2": "MG",
+    "region": "Africa",
+    "flag": "🇲🇬",
+    "audience": "indian-citizens",
+    "category": "visa-on-arrival",
+    "categoryNote": null,
+    "summary": [
+      "MEA states visa on arrival for 60 days, fee 37 US dollars, plus proof of accommodation and a return ticket."
+    ],
+    "visaTypes": [],
+    "documents": [],
+    "processingTime": null,
+    "fees": null,
+    "steps": [],
+    "portals": [],
+    "sourceUrls": [
+      "https://www.mea.gov.in/VFFIN.htm"
+    ],
+    "lastVerified": "2026-11-06",
+    "detailLevel": "researched",
+    "conflicts": null
+  },
+  {
+    "slug": "malawi",
+    "name": "Malawi",
+    "iso2": "MW",
+    "region": "Africa",
+    "flag": "🇲🇼",
+    "audience": "indian-citizens",
+    "category": "e-visa",
+    "categoryNote": null,
+    "summary": [
+      "India's Ministry of External Affairs lists Malawi among places with an e-visa facility for ordinary Indian passports. That row does not state the fee, the stay, or the documents. Use the official portal before you apply."
+    ],
+    "visaTypes": [],
+    "documents": [],
+    "processingTime": null,
+    "fees": null,
+    "steps": [],
+    "portals": [],
+    "sourceUrls": [
+      "https://www.mea.gov.in/VFFIN.htm"
+    ],
+    "lastVerified": "2026-11-06",
+    "detailLevel": "researched",
+    "conflicts": null
+  },
+  {
+    "slug": "malaysia",
+    "name": "Malaysia",
+    "iso2": "MY",
+    "region": "Asia",
+    "flag": "🇲🇾",
+    "audience": "indian-citizens",
+    "category": "visa-free",
+    "categoryNote": null,
+    "summary": [
+      "India's Ministry of External Affairs lists Malaysia for visa-free entry (30 days, until 31 December 2026) for ordinary Indian passports.",
+      "MEA cites the Malaysian High Commission in New Delhi. Malaysia's Immigration Department also marks Indian citizens as visa-exempt until 31 December 2026, while still listing India among countries that otherwise need a visa.",
+      "Malaysia's Immigration Department lists India with a note: visa exempt until 31 December 2026. The same page links eVISA information to https://malaysiavisa.imi.gov.my for cases where a visa is required."
+    ],
+    "visaTypes": [],
+    "documents": [],
+    "processingTime": null,
+    "fees": null,
+    "steps": [],
+    "portals": [
+      {
+        "label": "Immigration Department of Malaysia, visa by country",
+        "url": "https://www.imi.gov.my/index.php/en/main-services/visa/visa-requirement-by-country/"
+      },
+      {
+        "label": "Malaysia eVISA",
+        "url": "https://malaysiavisa.imi.gov.my"
+      }
+    ],
+    "sourceUrls": [
+      "https://www.mea.gov.in/VFFIN.htm",
+      "https://www.imi.gov.my/index.php/en/main-services/visa/visa-requirement-by-country/",
+      "https://malaysiavisa.imi.gov.my"
+    ],
+    "lastVerified": "2026-11-06",
+    "detailLevel": "researched",
+    "conflicts": null
+  },
+  {
+    "slug": "maldives",
+    "name": "Maldives",
+    "iso2": "MV",
+    "region": "Asia",
+    "flag": "🇲🇻",
+    "audience": "indian-citizens",
+    "category": "visa-free",
+    "categoryNote": null,
+    "summary": [
+      "India's Ministry of External Affairs lists Maldives for visa-free entry (90 days) for ordinary Indian passports.",
+      "Maldives Immigration's Imuga page is the official visa service. The page we opened describes online applications and shows a '48h' standard turnaround on that screen. It does not, in the text we captured, set a fee. MEA lists 90 days visa-free. Read Imuga as well, because a visa-free stay and an online visa product are not the same thing."
+    ],
+    "visaTypes": [],
+    "documents": [],
+    "processingTime": "Imuga's visa screen says '48h' as a standard turnaround. That is the site's label, not a promise, and it may refer to an e-visa product rather than the visa-free stay MEA describes.",
+    "fees": null,
+    "steps": [],
+    "portals": [
+      {
+        "label": "Maldives Immigration, Imuga visa",
+        "url": "https://imuga.immigration.gov.mv/visa"
+      }
+    ],
+    "sourceUrls": [
+      "https://www.mea.gov.in/VFFIN.htm",
+      "https://imuga.immigration.gov.mv/visa"
+    ],
+    "lastVerified": "2026-11-06",
+    "detailLevel": "researched",
+    "conflicts": null
+  },
+  {
+    "slug": "mali",
+    "name": "Mali",
+    "iso2": "ML",
+    "region": "Africa",
+    "flag": "🇲🇱",
+    "audience": "indian-citizens",
+    "category": "unverified",
+    "categoryNote": null,
+    "summary": [],
+    "visaTypes": [],
+    "documents": [],
+    "processingTime": null,
+    "fees": null,
+    "steps": [],
+    "portals": [],
+    "sourceUrls": [
+      "https://www.mea.gov.in/VFFIN.htm"
+    ],
+    "lastVerified": "2026-11-06",
+    "detailLevel": "official-link-only",
+    "conflicts": null
+  },
+  {
+    "slug": "malta",
+    "name": "Malta",
+    "iso2": "MT",
+    "region": "Europe",
+    "flag": "🇲🇹",
+    "audience": "indian-citizens",
+    "category": "unverified",
+    "categoryNote": null,
+    "summary": [
+      "Malta is a Schengen state. MEA does not list it as visa-free for ordinary Indian passports. Short stays are decided by that state's visa service. This page does not state a Schengen fee or a processing time. Apply through the official portal of the country that is your main destination."
+    ],
+    "visaTypes": [],
+    "documents": [],
+    "processingTime": null,
+    "fees": null,
+    "steps": [
+      "Open the official visa page linked here for Malta and complete that state's own eligibility check."
+    ],
+    "portals": [],
+    "sourceUrls": [
+      "https://www.mea.gov.in/VFFIN.htm"
+    ],
+    "lastVerified": "2026-11-06",
+    "detailLevel": "researched",
+    "conflicts": null
+  },
+  {
+    "slug": "marshall-islands",
+    "name": "Marshall Islands",
+    "iso2": "MH",
+    "region": "Oceania",
+    "flag": "🇲🇭",
+    "audience": "indian-citizens",
+    "category": "visa-on-arrival",
+    "categoryNote": null,
+    "summary": [
+      "India's Ministry of External Affairs lists Marshall Islands for visa on arrival and does not add a condition in that cell."
+    ],
+    "visaTypes": [],
+    "documents": [],
+    "processingTime": null,
+    "fees": null,
+    "steps": [],
+    "portals": [],
+    "sourceUrls": [
+      "https://www.mea.gov.in/VFFIN.htm"
+    ],
+    "lastVerified": "2026-11-06",
+    "detailLevel": "researched",
+    "conflicts": null
+  },
+  {
+    "slug": "mauritania",
+    "name": "Mauritania",
+    "iso2": "MR",
+    "region": "Africa",
+    "flag": "🇲🇷",
+    "audience": "indian-citizens",
+    "category": "e-visa",
+    "categoryNote": null,
+    "summary": [
+      "India's Ministry of External Affairs lists an e-visa facility. MEA marks the e-visa facility with effect from 5 January 2025 and does not add conditions in that cell."
+    ],
+    "visaTypes": [],
+    "documents": [],
+    "processingTime": null,
+    "fees": null,
+    "steps": [],
+    "portals": [],
+    "sourceUrls": [
+      "https://www.mea.gov.in/VFFIN.htm"
+    ],
+    "lastVerified": "2026-11-06",
+    "detailLevel": "researched",
+    "conflicts": null
+  },
+  {
+    "slug": "mauritius",
+    "name": "Mauritius",
+    "iso2": "MU",
+    "region": "Africa",
+    "flag": "🇲🇺",
+    "audience": "indian-citizens",
+    "category": "visa-on-arrival",
+    "categoryNote": null,
+    "summary": [
+      "India's Ministry of External Affairs lists Mauritius for visa on arrival and does not add a condition in that cell.",
+      "Mauritius is on MEA's visa-on-arrival list with an empty remarks cell. The passport office site is the official place to confirm what that means for an Indian passport. No fee is stated here."
+    ],
+    "visaTypes": [],
+    "documents": [],
+    "processingTime": null,
+    "fees": null,
+    "steps": [],
+    "portals": [
+      {
+        "label": "Mauritius passport and visa services",
+        "url": "https://passport.govmu.org/"
+      }
+    ],
+    "sourceUrls": [
+      "https://www.mea.gov.in/VFFIN.htm",
+      "https://passport.govmu.org/"
+    ],
+    "lastVerified": "2026-11-06",
+    "detailLevel": "researched",
+    "conflicts": null
+  },
+  {
+    "slug": "mexico",
+    "name": "Mexico",
+    "iso2": "MX",
+    "region": "North America",
+    "flag": "🇲🇽",
+    "audience": "indian-citizens",
+    "category": "unverified",
+    "categoryNote": null,
+    "summary": [],
+    "visaTypes": [],
+    "documents": [],
+    "processingTime": null,
+    "fees": null,
+    "steps": [],
+    "portals": [],
+    "sourceUrls": [
+      "https://www.mea.gov.in/VFFIN.htm"
+    ],
+    "lastVerified": "2026-11-06",
+    "detailLevel": "official-link-only",
+    "conflicts": null
+  },
+  {
+    "slug": "micronesia",
+    "name": "Micronesia",
+    "iso2": "FM",
+    "region": "Oceania",
+    "flag": "🇫🇲",
+    "audience": "indian-citizens",
+    "category": "unverified",
+    "categoryNote": null,
+    "summary": [],
+    "visaTypes": [],
+    "documents": [],
+    "processingTime": null,
+    "fees": null,
+    "steps": [],
+    "portals": [],
+    "sourceUrls": [
+      "https://www.mea.gov.in/VFFIN.htm"
+    ],
+    "lastVerified": "2026-11-06",
+    "detailLevel": "official-link-only",
+    "conflicts": null
+  },
+  {
+    "slug": "moldova",
+    "name": "Moldova",
+    "iso2": "MD",
+    "region": "Europe",
+    "flag": "🇲🇩",
+    "audience": "indian-citizens",
+    "category": "e-visa",
+    "categoryNote": null,
+    "summary": [
+      "India's Ministry of External Affairs lists Moldova among places with an e-visa facility for ordinary Indian passports. That row does not state the fee, the stay, or the documents. Use the official portal before you apply."
+    ],
+    "visaTypes": [],
+    "documents": [],
+    "processingTime": null,
+    "fees": null,
+    "steps": [],
+    "portals": [],
+    "sourceUrls": [
+      "https://www.mea.gov.in/VFFIN.htm"
+    ],
+    "lastVerified": "2026-11-06",
+    "detailLevel": "researched",
+    "conflicts": null
+  },
+  {
+    "slug": "monaco",
+    "name": "Monaco",
+    "iso2": "MC",
+    "region": "Europe",
+    "flag": "🇲🇨",
+    "audience": "indian-citizens",
+    "category": "unverified",
+    "categoryNote": null,
+    "summary": [],
+    "visaTypes": [],
+    "documents": [],
+    "processingTime": null,
+    "fees": null,
+    "steps": [],
+    "portals": [],
+    "sourceUrls": [
+      "https://www.mea.gov.in/VFFIN.htm"
+    ],
+    "lastVerified": "2026-11-06",
+    "detailLevel": "official-link-only",
+    "conflicts": null
+  },
+  {
+    "slug": "mongolia",
+    "name": "Mongolia",
+    "iso2": "MN",
+    "region": "Asia",
+    "flag": "🇲🇳",
+    "audience": "indian-citizens",
+    "category": "visa-on-arrival",
+    "categoryNote": null,
+    "summary": [
+      "India's Ministry of External Affairs lists Mongolia for visa on arrival and does not add a condition in that cell."
+    ],
+    "visaTypes": [],
+    "documents": [],
+    "processingTime": null,
+    "fees": null,
+    "steps": [],
+    "portals": [],
+    "sourceUrls": [
+      "https://www.mea.gov.in/VFFIN.htm"
+    ],
+    "lastVerified": "2026-11-06",
+    "detailLevel": "researched",
+    "conflicts": null
+  },
+  {
+    "slug": "montenegro",
+    "name": "Montenegro",
+    "iso2": "ME",
+    "region": "Europe",
+    "flag": "🇲🇪",
+    "audience": "indian-citizens",
+    "category": "unverified",
+    "categoryNote": null,
+    "summary": [],
+    "visaTypes": [],
+    "documents": [],
+    "processingTime": null,
+    "fees": null,
+    "steps": [],
+    "portals": [],
+    "sourceUrls": [
+      "https://www.mea.gov.in/VFFIN.htm"
+    ],
+    "lastVerified": "2026-11-06",
+    "detailLevel": "official-link-only",
+    "conflicts": null
+  },
+  {
+    "slug": "morocco",
+    "name": "Morocco",
+    "iso2": "MA",
+    "region": "Africa",
+    "flag": "🇲🇦",
+    "audience": "indian-citizens",
+    "category": "e-visa",
+    "categoryNote": null,
+    "summary": [
+      "India's Ministry of External Affairs lists Morocco among places with an e-visa facility for ordinary Indian passports. That row does not state the fee, the stay, or the documents. Use the official portal before you apply."
+    ],
+    "visaTypes": [],
+    "documents": [],
+    "processingTime": null,
+    "fees": null,
+    "steps": [],
+    "portals": [],
+    "sourceUrls": [
+      "https://www.mea.gov.in/VFFIN.htm"
+    ],
+    "lastVerified": "2026-11-06",
+    "detailLevel": "researched",
+    "conflicts": null
+  },
+  {
+    "slug": "mozambique",
+    "name": "Mozambique",
+    "iso2": "MZ",
+    "region": "Africa",
+    "flag": "🇲🇿",
+    "audience": "indian-citizens",
+    "category": "e-visa",
+    "categoryNote": null,
+    "summary": [
+      "India's Ministry of External Affairs lists Mozambique among places with an e-visa facility for ordinary Indian passports. That row does not state the fee, the stay, or the documents. Use the official portal before you apply."
+    ],
+    "visaTypes": [],
+    "documents": [],
+    "processingTime": null,
+    "fees": null,
+    "steps": [],
+    "portals": [],
+    "sourceUrls": [
+      "https://www.mea.gov.in/VFFIN.htm"
+    ],
+    "lastVerified": "2026-11-06",
+    "detailLevel": "researched",
+    "conflicts": null
+  },
+  {
+    "slug": "myanmar",
+    "name": "Myanmar",
+    "iso2": "MM",
+    "region": "Asia",
+    "flag": "🇲🇲",
+    "audience": "indian-citizens",
+    "category": "visa-on-arrival",
+    "categoryNote": null,
+    "summary": [
+      "MEA states tourist visa on arrival only, valid up to 29 August 2026."
+    ],
+    "visaTypes": [],
+    "documents": [],
+    "processingTime": null,
+    "fees": null,
+    "steps": [],
+    "portals": [],
+    "sourceUrls": [
+      "https://www.mea.gov.in/VFFIN.htm"
+    ],
+    "lastVerified": "2026-11-06",
+    "detailLevel": "researched",
+    "conflicts": null
+  },
+  {
+    "slug": "namibia",
+    "name": "Namibia",
+    "iso2": "NA",
+    "region": "Africa",
+    "flag": "🇳🇦",
+    "audience": "indian-citizens",
+    "category": "e-visa",
+    "categoryNote": null,
+    "summary": [
+      "India's Ministry of External Affairs lists Namibia among places with an e-visa facility for ordinary Indian passports. That row does not state the fee, the stay, or the documents. Use the official portal before you apply."
+    ],
+    "visaTypes": [],
+    "documents": [],
+    "processingTime": null,
+    "fees": null,
+    "steps": [],
+    "portals": [],
+    "sourceUrls": [
+      "https://www.mea.gov.in/VFFIN.htm"
+    ],
+    "lastVerified": "2026-11-06",
+    "detailLevel": "researched",
+    "conflicts": null
+  },
+  {
+    "slug": "nauru",
+    "name": "Nauru",
+    "iso2": "NR",
+    "region": "Oceania",
+    "flag": "🇳🇷",
+    "audience": "indian-citizens",
+    "category": "unverified",
+    "categoryNote": null,
+    "summary": [],
+    "visaTypes": [],
+    "documents": [],
+    "processingTime": null,
+    "fees": null,
+    "steps": [],
+    "portals": [],
+    "sourceUrls": [
+      "https://www.mea.gov.in/VFFIN.htm"
+    ],
+    "lastVerified": "2026-11-06",
+    "detailLevel": "official-link-only",
+    "conflicts": null
+  },
+  {
+    "slug": "nepal",
+    "name": "Nepal",
+    "iso2": "NP",
+    "region": "Asia",
+    "flag": "🇳🇵",
+    "audience": "indian-citizens",
+    "category": "visa-free",
+    "categoryNote": null,
+    "summary": [
+      "India's Ministry of External Affairs lists Nepal for visa-free entry (No limit stated by MEA) for ordinary Indian passports.",
+      "Nepal's Department of Immigration runs online services that include an ETA and a visa at a diplomatic mission. MEA lists visa-free entry with no limit stated. Use the immigration site to see whether any arrival form is still required."
+    ],
+    "visaTypes": [],
+    "documents": [],
+    "processingTime": null,
+    "fees": null,
+    "steps": [],
+    "portals": [
+      {
+        "label": "Nepal Department of Immigration online services",
+        "url": "https://nepaliport.immigration.gov.np/"
+      },
+      {
+        "label": "Department of Immigration, Nepal",
+        "url": "https://www.immigration.gov.np/"
+      }
+    ],
+    "sourceUrls": [
+      "https://www.mea.gov.in/VFFIN.htm",
+      "https://nepaliport.immigration.gov.np/",
+      "https://www.immigration.gov.np/"
+    ],
+    "lastVerified": "2026-11-06",
+    "detailLevel": "researched",
+    "conflicts": null
+  },
+  {
+    "slug": "netherlands",
+    "name": "Netherlands",
+    "iso2": "NL",
+    "region": "Europe",
+    "flag": "🇳🇱",
+    "audience": "indian-citizens",
+    "category": "unverified",
+    "categoryNote": null,
+    "summary": [
+      "Netherlands is a Schengen state. MEA does not list it as visa-free for ordinary Indian passports. Short stays are decided by that state's visa service. This page does not state a Schengen fee or a processing time. Apply through the official portal of the country that is your main destination."
+    ],
+    "visaTypes": [],
+    "documents": [],
+    "processingTime": null,
+    "fees": null,
+    "steps": [
+      "Open the official visa page linked here for Netherlands and complete that state's own eligibility check."
+    ],
+    "portals": [
+      {
+        "label": "Netherlands Worldwide",
+        "url": "https://www.netherlandsworldwide.nl/visa-the-netherlands"
+      }
+    ],
+    "sourceUrls": [
+      "https://www.mea.gov.in/VFFIN.htm",
+      "https://www.netherlandsworldwide.nl/visa-the-netherlands"
+    ],
+    "lastVerified": "2026-11-06",
+    "detailLevel": "researched",
+    "conflicts": null
+  },
+  {
+    "slug": "new-zealand",
+    "name": "New Zealand",
+    "iso2": "NZ",
+    "region": "Oceania",
+    "flag": "🇳🇿",
+    "audience": "indian-citizens",
+    "category": "e-visa",
+    "categoryNote": null,
+    "summary": [
+      "India's Ministry of External Affairs lists New Zealand among places with an e-visa facility for ordinary Indian passports. That row does not state the fee, the stay, or the documents. Use the official portal before you apply.",
+      "Immigration New Zealand is the official site. MEA lists an e-visa facility without a fee or a document list in that row."
+    ],
+    "visaTypes": [],
+    "documents": [],
+    "processingTime": null,
+    "fees": null,
+    "steps": [],
+    "portals": [
+      {
+        "label": "Immigration New Zealand",
+        "url": "https://www.immigration.govt.nz/new-zealand-visas"
+      }
+    ],
+    "sourceUrls": [
+      "https://www.mea.gov.in/VFFIN.htm",
+      "https://www.immigration.govt.nz/new-zealand-visas"
+    ],
+    "lastVerified": "2026-11-06",
+    "detailLevel": "researched",
+    "conflicts": null
+  },
+  {
+    "slug": "nicaragua",
+    "name": "Nicaragua",
+    "iso2": "NI",
+    "region": "Central America",
+    "flag": "🇳🇮",
+    "audience": "indian-citizens",
+    "category": "unverified",
+    "categoryNote": null,
+    "summary": [],
+    "visaTypes": [],
+    "documents": [],
+    "processingTime": null,
+    "fees": null,
+    "steps": [],
+    "portals": [],
+    "sourceUrls": [
+      "https://www.mea.gov.in/VFFIN.htm"
+    ],
+    "lastVerified": "2026-11-06",
+    "detailLevel": "official-link-only",
+    "conflicts": null
+  },
+  {
+    "slug": "niger",
+    "name": "Niger",
+    "iso2": "NE",
+    "region": "Africa",
+    "flag": "🇳🇪",
+    "audience": "indian-citizens",
+    "category": "unverified",
+    "categoryNote": null,
+    "summary": [],
+    "visaTypes": [],
+    "documents": [],
+    "processingTime": null,
+    "fees": null,
+    "steps": [],
+    "portals": [],
+    "sourceUrls": [
+      "https://www.mea.gov.in/VFFIN.htm"
+    ],
+    "lastVerified": "2026-11-06",
+    "detailLevel": "official-link-only",
+    "conflicts": null
+  },
+  {
+    "slug": "nigeria",
+    "name": "Nigeria",
+    "iso2": "NG",
+    "region": "Africa",
+    "flag": "🇳🇬",
+    "audience": "indian-citizens",
+    "category": "e-visa",
+    "categoryNote": null,
+    "summary": [
+      "India's Ministry of External Affairs lists an e-visa facility. MEA states the e-visa is for short-term visitors. Long-term or work stays use a regular visa."
+    ],
+    "visaTypes": [],
+    "documents": [],
+    "processingTime": null,
+    "fees": null,
+    "steps": [],
+    "portals": [],
+    "sourceUrls": [
+      "https://www.mea.gov.in/VFFIN.htm"
+    ],
+    "lastVerified": "2026-11-06",
+    "detailLevel": "researched",
+    "conflicts": null
+  },
+  {
+    "slug": "north-korea",
+    "name": "North Korea",
+    "iso2": "KP",
+    "region": "Asia",
+    "flag": "🇰🇵",
+    "audience": "indian-citizens",
+    "category": "unverified",
+    "categoryNote": null,
+    "summary": [],
+    "visaTypes": [],
+    "documents": [],
+    "processingTime": null,
+    "fees": null,
+    "steps": [],
+    "portals": [],
+    "sourceUrls": [
+      "https://www.mea.gov.in/VFFIN.htm"
+    ],
+    "lastVerified": "2026-11-06",
+    "detailLevel": "official-link-only",
+    "conflicts": null
+  },
+  {
+    "slug": "north-macedonia",
+    "name": "North Macedonia",
+    "iso2": "MK",
+    "region": "Europe",
+    "flag": "🇲🇰",
+    "audience": "indian-citizens",
+    "category": "unverified",
+    "categoryNote": null,
+    "summary": [],
+    "visaTypes": [],
+    "documents": [],
+    "processingTime": null,
+    "fees": null,
+    "steps": [],
+    "portals": [],
+    "sourceUrls": [
+      "https://www.mea.gov.in/VFFIN.htm"
+    ],
+    "lastVerified": "2026-11-06",
+    "detailLevel": "official-link-only",
+    "conflicts": null
+  },
+  {
+    "slug": "norway",
+    "name": "Norway",
+    "iso2": "NO",
+    "region": "Europe",
+    "flag": "🇳🇴",
+    "audience": "indian-citizens",
+    "category": "unverified",
+    "categoryNote": null,
+    "summary": [
+      "Norway is a Schengen state. MEA does not list it as visa-free for ordinary Indian passports. Short stays are decided by that state's visa service. This page does not state a Schengen fee or a processing time. Apply through the official portal of the country that is your main destination."
+    ],
+    "visaTypes": [],
+    "documents": [],
+    "processingTime": null,
+    "fees": null,
+    "steps": [
+      "Open the official visa page linked here for Norway and complete that state's own eligibility check."
+    ],
+    "portals": [],
+    "sourceUrls": [
+      "https://www.mea.gov.in/VFFIN.htm"
+    ],
+    "lastVerified": "2026-11-06",
+    "detailLevel": "researched",
+    "conflicts": null
+  },
+  {
+    "slug": "oman",
+    "name": "Oman",
+    "iso2": "OM",
+    "region": "Middle East",
+    "flag": "🇴🇲",
+    "audience": "indian-citizens",
+    "category": "conditional",
+    "categoryNote": "Conditions apply. Read them before you treat this as permission to travel.",
+    "summary": [
+      "MEA states visa on arrival for passport holders who have a UK, US, Australia, Japan, or Canada visa, and for GCC nationals.",
+      "India's Ministry of External Affairs lists an e-visa facility. MEA lists, without fees: a 10-day single-entry tourist visit visa (extendable twice, the second time by the DGPCS office); 1-month and 3-month visit visas; employment/investor 2 years; golden visa 10 years for investors; family joining 2 years; business visit 1, 3 or 6 months.",
+      "Oman's Foreign Ministry says visa applications are online through the Royal Oman Police, and that some nationalities are exempt for up to 14 days under published controls. It does not, on the page we read, put India in the exemption text. Use the ROP e-Visa site to see the product offered for an Indian passport. MEA's conditional visa-on-arrival line is separate and is quoted above."
+    ],
+    "visaTypes": [],
+    "documents": [],
+    "processingTime": null,
+    "fees": null,
+    "steps": [],
+    "portals": [
+      {
+        "label": "Oman Foreign Ministry, entry visas",
+        "url": "https://www.fm.gov.om/en/visitors/entry-visas/"
+      },
+      {
+        "label": "Royal Oman Police visa services",
+        "url": "https://www.rop.gov.om/english/visaservices_mainpage.aspx"
+      }
+    ],
+    "sourceUrls": [
+      "https://www.mea.gov.in/VFFIN.htm",
+      "https://www.fm.gov.om/en/visitors/entry-visas/",
+      "https://www.rop.gov.om/english/visaservices_mainpage.aspx"
+    ],
+    "lastVerified": "2026-11-06",
+    "detailLevel": "researched",
+    "conflicts": null
+  },
+  {
+    "slug": "pakistan",
+    "name": "Pakistan",
+    "iso2": "PK",
+    "region": "Asia",
+    "flag": "🇵🇰",
+    "audience": "indian-citizens",
+    "category": "unverified",
+    "categoryNote": null,
+    "summary": [],
+    "visaTypes": [],
+    "documents": [],
+    "processingTime": null,
+    "fees": null,
+    "steps": [],
+    "portals": [],
+    "sourceUrls": [
+      "https://www.mea.gov.in/VFFIN.htm"
+    ],
+    "lastVerified": "2026-11-06",
+    "detailLevel": "official-link-only",
+    "conflicts": null
+  },
+  {
+    "slug": "palau",
+    "name": "Palau",
+    "iso2": "PW",
+    "region": "Oceania",
+    "flag": "🇵🇼",
+    "audience": "indian-citizens",
+    "category": "unverified",
+    "categoryNote": null,
+    "summary": [],
+    "visaTypes": [],
+    "documents": [],
+    "processingTime": null,
+    "fees": null,
+    "steps": [],
+    "portals": [],
+    "sourceUrls": [
+      "https://www.mea.gov.in/VFFIN.htm"
+    ],
+    "lastVerified": "2026-11-06",
+    "detailLevel": "official-link-only",
+    "conflicts": null
+  },
+  {
+    "slug": "palestine",
+    "name": "Palestine",
+    "iso2": "PS",
+    "region": "Middle East",
+    "flag": "🇵🇸",
+    "audience": "indian-citizens",
+    "category": "unverified",
+    "categoryNote": null,
+    "summary": [],
+    "visaTypes": [],
+    "documents": [],
+    "processingTime": null,
+    "fees": null,
+    "steps": [],
+    "portals": [],
+    "sourceUrls": [
+      "https://www.mea.gov.in/VFFIN.htm"
+    ],
+    "lastVerified": "2026-11-06",
+    "detailLevel": "official-link-only",
+    "conflicts": null
+  },
+  {
+    "slug": "panama",
+    "name": "Panama",
+    "iso2": "PA",
+    "region": "Central America",
+    "flag": "🇵🇦",
+    "audience": "indian-citizens",
+    "category": "unverified",
+    "categoryNote": null,
+    "summary": [],
+    "visaTypes": [],
+    "documents": [],
+    "processingTime": null,
+    "fees": null,
+    "steps": [],
+    "portals": [],
+    "sourceUrls": [
+      "https://www.mea.gov.in/VFFIN.htm"
+    ],
+    "lastVerified": "2026-11-06",
+    "detailLevel": "official-link-only",
+    "conflicts": null
+  },
+  {
+    "slug": "papua-new-guinea",
+    "name": "Papua New Guinea",
+    "iso2": "PG",
+    "region": "Oceania",
+    "flag": "🇵🇬",
+    "audience": "indian-citizens",
+    "category": "unverified",
+    "categoryNote": null,
+    "summary": [],
+    "visaTypes": [],
+    "documents": [],
+    "processingTime": null,
+    "fees": null,
+    "steps": [],
+    "portals": [],
+    "sourceUrls": [
+      "https://www.mea.gov.in/VFFIN.htm"
+    ],
+    "lastVerified": "2026-11-06",
+    "detailLevel": "official-link-only",
+    "conflicts": null
+  },
+  {
+    "slug": "paraguay",
+    "name": "Paraguay",
+    "iso2": "PY",
+    "region": "South America",
+    "flag": "🇵🇾",
+    "audience": "indian-citizens",
+    "category": "unverified",
+    "categoryNote": null,
+    "summary": [],
+    "visaTypes": [],
+    "documents": [],
+    "processingTime": null,
+    "fees": null,
+    "steps": [],
+    "portals": [],
+    "sourceUrls": [
+      "https://www.mea.gov.in/VFFIN.htm"
+    ],
+    "lastVerified": "2026-11-06",
+    "detailLevel": "official-link-only",
+    "conflicts": null
+  },
+  {
+    "slug": "peru",
+    "name": "Peru",
+    "iso2": "PE",
+    "region": "South America",
+    "flag": "🇵🇪",
+    "audience": "indian-citizens",
+    "category": "unverified",
+    "categoryNote": null,
+    "summary": [],
+    "visaTypes": [],
+    "documents": [],
+    "processingTime": null,
+    "fees": null,
+    "steps": [],
+    "portals": [],
+    "sourceUrls": [
+      "https://www.mea.gov.in/VFFIN.htm"
+    ],
+    "lastVerified": "2026-11-06",
+    "detailLevel": "official-link-only",
+    "conflicts": null
+  },
+  {
+    "slug": "philippines",
+    "name": "Philippines",
+    "iso2": "PH",
+    "region": "Asia",
+    "flag": "🇵🇭",
+    "audience": "indian-citizens",
+    "category": "visa-free",
+    "categoryNote": null,
+    "summary": [
+      "India's Ministry of External Affairs lists Philippines for visa-free entry (14 days, or 30 days with another visa) for ordinary Indian passports.",
+      "MEA states 14 days for tourism with a passport valid six months beyond the stay, hotel booking, proof of funds, and a return or onward ticket. A separate 30-day tourism entry needs a valid US, Japanese, Australian, Canadian, Schengen, Singapore, or UK visa or residence permit, plus the passport and onward ticket. Neither period is extendable, on MEA's wording.",
+      "India's Ministry of External Affairs lists an e-visa facility. MEA dates an e-visa facility from 28 October 2024."
+    ],
+    "visaTypes": [],
+    "documents": [],
+    "processingTime": null,
+    "fees": null,
+    "steps": [],
+    "portals": [],
+    "sourceUrls": [
+      "https://www.mea.gov.in/VFFIN.htm"
+    ],
+    "lastVerified": "2026-11-06",
+    "detailLevel": "researched",
+    "conflicts": null
+  },
+  {
+    "slug": "poland",
+    "name": "Poland",
+    "iso2": "PL",
+    "region": "Europe",
+    "flag": "🇵🇱",
+    "audience": "indian-citizens",
+    "category": "unverified",
+    "categoryNote": null,
+    "summary": [
+      "Poland is a Schengen state. MEA does not list it as visa-free for ordinary Indian passports. Short stays are decided by that state's visa service. This page does not state a Schengen fee or a processing time. Apply through the official portal of the country that is your main destination."
+    ],
+    "visaTypes": [],
+    "documents": [],
+    "processingTime": null,
+    "fees": null,
+    "steps": [
+      "Open the official visa page linked here for Poland and complete that state's own eligibility check."
+    ],
+    "portals": [],
+    "sourceUrls": [
+      "https://www.mea.gov.in/VFFIN.htm"
+    ],
+    "lastVerified": "2026-11-06",
+    "detailLevel": "researched",
+    "conflicts": null
+  },
+  {
+    "slug": "portugal",
+    "name": "Portugal",
+    "iso2": "PT",
+    "region": "Europe",
+    "flag": "🇵🇹",
+    "audience": "indian-citizens",
+    "category": "unverified",
+    "categoryNote": null,
+    "summary": [
+      "Portugal is a Schengen state. MEA does not list it as visa-free for ordinary Indian passports. Short stays are decided by that state's visa service. This page does not state a Schengen fee or a processing time. Apply through the official portal of the country that is your main destination."
+    ],
+    "visaTypes": [],
+    "documents": [],
+    "processingTime": null,
+    "fees": null,
+    "steps": [
+      "Open the official visa page linked here for Portugal and complete that state's own eligibility check."
+    ],
+    "portals": [],
+    "sourceUrls": [
+      "https://www.mea.gov.in/VFFIN.htm"
+    ],
+    "lastVerified": "2026-11-06",
+    "detailLevel": "researched",
+    "conflicts": null
+  },
+  {
+    "slug": "qatar",
+    "name": "Qatar",
+    "iso2": "QA",
+    "region": "Middle East",
+    "flag": "🇶🇦",
+    "audience": "indian-citizens",
+    "category": "conditional",
+    "categoryNote": "Conditions apply. Read them before you treat this as permission to travel.",
+    "summary": [
+      "MEA states the tourist visa-on-arrival period depends on a hotel booking through the Discover Qatar website, and that the visa fee is gratis.",
+      "Qatar's Ministry of Interior says Hayya is the platform for tourist and other entry permits, and that visas on arrival exist for nationalities on its list. The MEA sentence about Discover Qatar is quoted above. Check both pages. Rules can change without notice, which the Ministry of Interior also says."
+    ],
+    "visaTypes": [],
+    "documents": [],
+    "processingTime": null,
+    "fees": null,
+    "steps": [],
+    "portals": [
+      {
+        "label": "Qatar Ministry of Interior, visit visas",
+        "url": "https://portal.moi.gov.qa/qatarvisas/"
+      },
+      {
+        "label": "Hayya",
+        "url": "https://hayya.qa/"
+      }
+    ],
+    "sourceUrls": [
+      "https://www.mea.gov.in/VFFIN.htm",
+      "https://portal.moi.gov.qa/qatarvisas/",
+      "https://hayya.qa/"
+    ],
+    "lastVerified": "2026-11-06",
+    "detailLevel": "researched",
+    "conflicts": null
+  },
+  {
+    "slug": "romania",
+    "name": "Romania",
+    "iso2": "RO",
+    "region": "Europe",
+    "flag": "🇷🇴",
+    "audience": "indian-citizens",
+    "category": "unverified",
+    "categoryNote": null,
+    "summary": [],
+    "visaTypes": [],
+    "documents": [],
+    "processingTime": null,
+    "fees": null,
+    "steps": [],
+    "portals": [],
+    "sourceUrls": [
+      "https://www.mea.gov.in/VFFIN.htm"
+    ],
+    "lastVerified": "2026-11-06",
+    "detailLevel": "official-link-only",
+    "conflicts": null
+  },
+  {
+    "slug": "russia",
+    "name": "Russia",
+    "iso2": "RU",
+    "region": "Europe",
+    "flag": "🇷🇺",
+    "audience": "indian-citizens",
+    "category": "e-visa",
+    "categoryNote": null,
+    "summary": [
+      "India's Ministry of External Affairs lists an e-visa facility. MEA states the unified e-visa is single entry, stay up to 16 days including arrival and departure, for private or business visits, tourism, or listed events."
+    ],
+    "visaTypes": [],
+    "documents": [],
+    "processingTime": null,
+    "fees": null,
+    "steps": [],
+    "portals": [
+      {
+        "label": "Russian e-visa",
+        "url": "https://electronic-visa.kdmid.ru/index_en.html"
+      }
+    ],
+    "sourceUrls": [
+      "https://www.mea.gov.in/VFFIN.htm",
+      "https://electronic-visa.kdmid.ru/index_en.html"
+    ],
+    "lastVerified": "2026-11-06",
+    "detailLevel": "researched",
+    "conflicts": null
+  },
+  {
+    "slug": "rwanda",
+    "name": "Rwanda",
+    "iso2": "RW",
+    "region": "Africa",
+    "flag": "🇷🇼",
+    "audience": "indian-citizens",
+    "category": "visa-free",
+    "categoryNote": null,
+    "summary": [
+      "India's Ministry of External Affairs lists Rwanda for visa-free entry (30 days) for ordinary Indian passports."
+    ],
+    "visaTypes": [],
+    "documents": [],
+    "processingTime": null,
+    "fees": null,
+    "steps": [],
+    "portals": [],
+    "sourceUrls": [
+      "https://www.mea.gov.in/VFFIN.htm"
+    ],
+    "lastVerified": "2026-11-06",
+    "detailLevel": "researched",
+    "conflicts": null
+  },
+  {
+    "slug": "saint-kitts-and-nevis",
+    "name": "Saint Kitts and Nevis",
+    "iso2": "KN",
+    "region": "Caribbean",
+    "flag": "🇰🇳",
+    "audience": "indian-citizens",
+    "category": "visa-on-arrival",
+    "categoryNote": null,
+    "summary": [
+      "MEA mentions a visitor visa and extension with a reason, without a fee."
+    ],
+    "visaTypes": [],
+    "documents": [],
+    "processingTime": null,
+    "fees": null,
+    "steps": [],
+    "portals": [],
+    "sourceUrls": [
+      "https://www.mea.gov.in/VFFIN.htm"
+    ],
+    "lastVerified": "2026-11-06",
+    "detailLevel": "researched",
+    "conflicts": null
+  },
+  {
+    "slug": "saint-lucia",
+    "name": "Saint Lucia",
+    "iso2": "LC",
+    "region": "Caribbean",
+    "flag": "🇱🇨",
+    "audience": "indian-citizens",
+    "category": "visa-free",
+    "categoryNote": null,
+    "summary": [
+      "India's Ministry of External Affairs lists Saint Lucia for visa-free entry (6 weeks) for ordinary Indian passports."
+    ],
+    "visaTypes": [],
+    "documents": [],
+    "processingTime": null,
+    "fees": null,
+    "steps": [],
+    "portals": [],
+    "sourceUrls": [
+      "https://www.mea.gov.in/VFFIN.htm"
+    ],
+    "lastVerified": "2026-11-06",
+    "detailLevel": "researched",
+    "conflicts": null
+  },
+  {
+    "slug": "saint-vincent-and-the-grenadines",
+    "name": "Saint Vincent and the Grenadines",
+    "iso2": "VC",
+    "region": "Caribbean",
+    "flag": "🇻🇨",
+    "audience": "indian-citizens",
+    "category": "visa-free",
+    "categoryNote": null,
+    "summary": [
+      "India's Ministry of External Affairs lists Saint Vincent and the Grenadines for visa-free entry (30 days) for ordinary Indian passports.",
+      "MEA states tourist and business, passport valid at least six months, proof of accommodation, funds, and a return ticket. No extension in the normal case."
+    ],
+    "visaTypes": [],
+    "documents": [],
+    "processingTime": null,
+    "fees": null,
+    "steps": [],
+    "portals": [],
+    "sourceUrls": [
+      "https://www.mea.gov.in/VFFIN.htm"
+    ],
+    "lastVerified": "2026-11-06",
+    "detailLevel": "researched",
+    "conflicts": null
+  },
+  {
+    "slug": "samoa",
+    "name": "Samoa",
+    "iso2": "WS",
+    "region": "Oceania",
+    "flag": "🇼🇸",
+    "audience": "indian-citizens",
+    "category": "visa-free",
+    "categoryNote": null,
+    "summary": [
+      "India's Ministry of External Affairs lists Samoa for visa-free entry (60 days) for ordinary Indian passports.",
+      "MEA states no entry permit or visa is required for stays under 60 days if Samoa's general conditions are met, and points to Samoa's entry-requirements PDF."
+    ],
+    "visaTypes": [],
+    "documents": [],
+    "processingTime": null,
+    "fees": null,
+    "steps": [],
+    "portals": [
+      {
+        "label": "Samoa entry requirements PDF",
+        "url": "https://www.mfat.gov.ws/wp-content/uploads/2013/10/Entry-requirements-into-Samoa.pdf"
+      }
+    ],
+    "sourceUrls": [
+      "https://www.mea.gov.in/VFFIN.htm",
+      "https://www.mfat.gov.ws/wp-content/uploads/2013/10/Entry-requirements-into-Samoa.pdf"
+    ],
+    "lastVerified": "2026-11-06",
+    "detailLevel": "researched",
+    "conflicts": null
+  },
+  {
+    "slug": "san-marino",
+    "name": "San Marino",
+    "iso2": "SM",
+    "region": "Europe",
+    "flag": "🇸🇲",
+    "audience": "indian-citizens",
+    "category": "unverified",
+    "categoryNote": null,
+    "summary": [],
+    "visaTypes": [],
+    "documents": [],
+    "processingTime": null,
+    "fees": null,
+    "steps": [],
+    "portals": [],
+    "sourceUrls": [
+      "https://www.mea.gov.in/VFFIN.htm"
+    ],
+    "lastVerified": "2026-11-06",
+    "detailLevel": "official-link-only",
+    "conflicts": null
+  },
+  {
+    "slug": "saudi-arabia",
+    "name": "Saudi Arabia",
+    "iso2": "SA",
+    "region": "Middle East",
+    "flag": "🇸🇦",
+    "audience": "indian-citizens",
+    "category": "conditional",
+    "categoryNote": "Conditions apply. Read them before you treat this as permission to travel.",
+    "summary": [
+      "MEA states visa on arrival only for Indian nationals who hold a valid US, Schengen, or UK business or tourist visa, have travelled on it at least once, and whose visa stamp is a visible physical stamp. A digital stamp is not accepted, on that wording.",
+      "The Saudi tourist eVisa site describes an online tourist visa for eligible nationalities. The page we opened did not show India in the excerpt of eligible countries, so this page does not claim Indian citizens can use that eVisa. The conditional visa on arrival is the MEA statement above. Check visa.visitsaudi.com for your passport."
+    ],
+    "visaTypes": [],
+    "documents": [],
+    "processingTime": null,
+    "fees": null,
+    "steps": [],
+    "portals": [
+      {
+        "label": "Saudi tourist eVisa",
+        "url": "https://visa.visitsaudi.com/"
+      }
+    ],
+    "sourceUrls": [
+      "https://www.mea.gov.in/VFFIN.htm",
+      "https://visa.visitsaudi.com/"
+    ],
+    "lastVerified": "2026-11-06",
+    "detailLevel": "researched",
+    "conflicts": null
+  },
+  {
+    "slug": "senegal",
+    "name": "Senegal",
+    "iso2": "SN",
+    "region": "Africa",
+    "flag": "🇸🇳",
+    "audience": "indian-citizens",
+    "category": "visa-free",
+    "categoryNote": null,
+    "summary": [
+      "India's Ministry of External Affairs lists Senegal for visa-free entry (90 days) for ordinary Indian passports."
+    ],
+    "visaTypes": [],
+    "documents": [],
+    "processingTime": null,
+    "fees": null,
+    "steps": [],
+    "portals": [],
+    "sourceUrls": [
+      "https://www.mea.gov.in/VFFIN.htm"
+    ],
+    "lastVerified": "2026-11-06",
+    "detailLevel": "researched",
+    "conflicts": null
+  },
+  {
+    "slug": "serbia",
+    "name": "Serbia",
+    "iso2": "RS",
+    "region": "Europe",
+    "flag": "🇷🇸",
+    "audience": "indian-citizens",
+    "category": "unverified",
+    "categoryNote": null,
+    "summary": [],
+    "visaTypes": [],
+    "documents": [],
+    "processingTime": null,
+    "fees": null,
+    "steps": [],
+    "portals": [],
+    "sourceUrls": [
+      "https://www.mea.gov.in/VFFIN.htm"
+    ],
+    "lastVerified": "2026-11-06",
+    "detailLevel": "official-link-only",
+    "conflicts": null
+  },
+  {
+    "slug": "seychelles",
+    "name": "Seychelles",
+    "iso2": "SC",
+    "region": "Africa",
+    "flag": "🇸🇨",
+    "audience": "indian-citizens",
+    "category": "visa-free",
+    "categoryNote": null,
+    "summary": [
+      "India's Ministry of External Affairs lists Seychelles for visa-free entry (90 days) for ordinary Indian passports.",
+      "MEA states a Seychelles Travel Authorization fee of 10 to 70 euro per person."
+    ],
+    "visaTypes": [],
+    "documents": [],
+    "processingTime": null,
+    "fees": null,
+    "steps": [],
+    "portals": [],
+    "sourceUrls": [
+      "https://www.mea.gov.in/VFFIN.htm"
+    ],
+    "lastVerified": "2026-11-06",
+    "detailLevel": "researched",
+    "conflicts": null
+  },
+  {
+    "slug": "sierra-leone",
+    "name": "Sierra Leone",
+    "iso2": "SL",
+    "region": "Africa",
+    "flag": "🇸🇱",
+    "audience": "indian-citizens",
+    "category": "visa-on-arrival",
+    "categoryNote": null,
+    "summary": [
+      "India's Ministry of External Affairs lists Sierra Leone for visa on arrival and does not add a condition in that cell."
+    ],
+    "visaTypes": [],
+    "documents": [],
+    "processingTime": null,
+    "fees": null,
+    "steps": [],
+    "portals": [],
+    "sourceUrls": [
+      "https://www.mea.gov.in/VFFIN.htm"
+    ],
+    "lastVerified": "2026-11-06",
+    "detailLevel": "researched",
+    "conflicts": null
+  },
+  {
+    "slug": "singapore",
+    "name": "Singapore",
+    "iso2": "SG",
+    "region": "Asia",
+    "flag": "🇸🇬",
+    "audience": "indian-citizens",
+    "category": "visa-required",
+    "categoryNote": null,
+    "summary": [
+      "Singapore's Immigration & Checkpoints Authority, page updated 28 October 2026, lists India among places whose travel documents need a valid Singapore entry visa.",
+      "ICA states a visa is pre-entry permission, not a guarantee of entry. Officers at the checkpoint decide. ICA does not take visa applications at the counter.",
+      "If you do not have a local contact with Singpass or Corppass, ICA says to apply through an authorised visa agent appointed by a Singapore Overseas Mission, or at the mission.",
+      "The SG Arrival Card is not a visa. ICA says you must still submit it within 3 days before arrival, with an email address, because the visit pass is sent by email.",
+      "ICA also describes a Visa Free Transit Facility for Indian nationals. Eligibility is on the same ICA page. It is not a visa waiver for a normal visit."
+    ],
+    "visaTypes": [
+      {
+        "name": "Entry visa",
+        "detail": "Required for a travel document issued by India, on ICA's list. The stay you receive is the e-Pass at the checkpoint, not the visa's validity."
+      },
+      {
+        "name": "Visa Free Transit Facility",
+        "detail": "ICA lists India among nationalities that may qualify. Read the criteria on the ICA page. This is not permission to enter for a holiday."
+      }
+    ],
+    "documents": [
+      "An individually issued passport. ICA says collective travel documents are not accepted, for any age."
+    ],
+    "processingTime": null,
+    "fees": null,
+    "steps": [
+      "Read the ICA visa guidelines and confirm India is still on the visa-required list.",
+      "Apply through a Singapore Overseas Mission or an authorised visa agent. Do not plan to apply at the airport counter.",
+      "Submit the SG Arrival Card within 3 days before arrival and keep the email address you used."
+    ],
+    "portals": [
+      {
+        "label": "ICA visa guidelines",
+        "url": "https://www.ica.gov.sg/information-and-e-services/entry-and-departure/entering-singapore/visa-guidelines"
+      }
+    ],
+    "sourceUrls": [
+      "https://www.mea.gov.in/VFFIN.htm",
+      "https://www.ica.gov.sg/information-and-e-services/entry-and-departure/entering-singapore/visa-guidelines"
+    ],
+    "lastVerified": "2026-11-06",
+    "detailLevel": "researched",
+    "conflicts": null
+  },
+  {
+    "slug": "slovakia",
+    "name": "Slovakia",
+    "iso2": "SK",
+    "region": "Europe",
+    "flag": "🇸🇰",
+    "audience": "indian-citizens",
+    "category": "unverified",
+    "categoryNote": null,
+    "summary": [
+      "Slovakia is a Schengen state. MEA does not list it as visa-free for ordinary Indian passports. Short stays are decided by that state's visa service. This page does not state a Schengen fee or a processing time. Apply through the official portal of the country that is your main destination."
+    ],
+    "visaTypes": [],
+    "documents": [],
+    "processingTime": null,
+    "fees": null,
+    "steps": [
+      "Open the official visa page linked here for Slovakia and complete that state's own eligibility check."
+    ],
+    "portals": [],
+    "sourceUrls": [
+      "https://www.mea.gov.in/VFFIN.htm"
+    ],
+    "lastVerified": "2026-11-06",
+    "detailLevel": "researched",
+    "conflicts": null
+  },
+  {
+    "slug": "slovenia",
+    "name": "Slovenia",
+    "iso2": "SI",
+    "region": "Europe",
+    "flag": "🇸🇮",
+    "audience": "indian-citizens",
+    "category": "unverified",
+    "categoryNote": null,
+    "summary": [
+      "Slovenia is a Schengen state. MEA does not list it as visa-free for ordinary Indian passports. Short stays are decided by that state's visa service. This page does not state a Schengen fee or a processing time. Apply through the official portal of the country that is your main destination."
+    ],
+    "visaTypes": [],
+    "documents": [],
+    "processingTime": null,
+    "fees": null,
+    "steps": [
+      "Open the official visa page linked here for Slovenia and complete that state's own eligibility check."
+    ],
+    "portals": [],
+    "sourceUrls": [
+      "https://www.mea.gov.in/VFFIN.htm"
+    ],
+    "lastVerified": "2026-11-06",
+    "detailLevel": "researched",
+    "conflicts": null
+  },
+  {
+    "slug": "solomon-islands",
+    "name": "Solomon Islands",
+    "iso2": "SB",
+    "region": "Oceania",
+    "flag": "🇸🇧",
+    "audience": "indian-citizens",
+    "category": "unverified",
+    "categoryNote": null,
+    "summary": [],
+    "visaTypes": [],
+    "documents": [],
+    "processingTime": null,
+    "fees": null,
+    "steps": [],
+    "portals": [],
+    "sourceUrls": [
+      "https://www.mea.gov.in/VFFIN.htm"
+    ],
+    "lastVerified": "2026-11-06",
+    "detailLevel": "official-link-only",
+    "conflicts": null
+  },
+  {
+    "slug": "somalia",
+    "name": "Somalia",
+    "iso2": "SO",
+    "region": "Africa",
+    "flag": "🇸🇴",
+    "audience": "indian-citizens",
+    "category": "unverified",
+    "categoryNote": null,
+    "summary": [],
+    "visaTypes": [],
+    "documents": [],
+    "processingTime": null,
+    "fees": null,
+    "steps": [],
+    "portals": [],
+    "sourceUrls": [
+      "https://www.mea.gov.in/VFFIN.htm"
+    ],
+    "lastVerified": "2026-11-06",
+    "detailLevel": "official-link-only",
+    "conflicts": null
+  },
+  {
+    "slug": "south-africa",
+    "name": "South Africa",
+    "iso2": "ZA",
+    "region": "Africa",
+    "flag": "🇿🇦",
+    "audience": "indian-citizens",
+    "category": "e-visa",
+    "categoryNote": null,
+    "summary": [
+      "India's Ministry of External Affairs lists South Africa among places with an e-visa facility for ordinary Indian passports. That row does not state the fee, the stay, or the documents. Use the official portal before you apply.",
+      "South Africa's Department of Home Affairs is the official site. MEA lists an e-visa facility and leaves the remarks blank, so this page does not state a fee or a processing time."
+    ],
+    "visaTypes": [],
+    "documents": [],
+    "processingTime": null,
+    "fees": null,
+    "steps": [],
+    "portals": [
+      {
+        "label": "South Africa Department of Home Affairs",
+        "url": "https://www.dha.gov.za/"
+      }
+    ],
+    "sourceUrls": [
+      "https://www.mea.gov.in/VFFIN.htm",
+      "https://www.dha.gov.za/"
+    ],
+    "lastVerified": "2026-11-06",
+    "detailLevel": "researched",
+    "conflicts": null
+  },
+  {
+    "slug": "south-korea",
+    "name": "South Korea",
+    "iso2": "KR",
+    "region": "Asia",
+    "flag": "🇰🇷",
+    "audience": "indian-citizens",
+    "category": "unverified",
+    "categoryNote": null,
+    "summary": [
+      "South Korea is not in the MEA visa-free table we saved, and it is not named in the e-visa or visa-on-arrival tables we parsed. The Korea Visa Portal is the official place to check. We are not stating that a visa is or is not required."
+    ],
+    "visaTypes": [],
+    "documents": [],
+    "processingTime": null,
+    "fees": null,
+    "steps": [],
+    "portals": [
+      {
+        "label": "Korea Visa Portal",
+        "url": "https://www.visa.go.kr/"
+      }
+    ],
+    "sourceUrls": [
+      "https://www.mea.gov.in/VFFIN.htm",
+      "https://www.visa.go.kr/"
+    ],
+    "lastVerified": "2026-11-06",
+    "detailLevel": "researched",
+    "conflicts": null
+  },
+  {
+    "slug": "south-sudan",
+    "name": "South Sudan",
+    "iso2": "SS",
+    "region": "Africa",
+    "flag": "🇸🇸",
+    "audience": "indian-citizens",
+    "category": "visa-on-arrival",
+    "categoryNote": null,
+    "summary": [
+      "MEA states a one-month visa on arrival for business, entry, employment, and tourism, extendable for 1 to 12 months.",
+      "India's Ministry of External Affairs lists an e-visa facility. MEA states a one-month e-visa for business, entry, employment and tourism, extendable for 1 to 12 months."
+    ],
+    "visaTypes": [],
+    "documents": [],
+    "processingTime": null,
+    "fees": null,
+    "steps": [],
+    "portals": [],
+    "sourceUrls": [
+      "https://www.mea.gov.in/VFFIN.htm"
+    ],
+    "lastVerified": "2026-11-06",
+    "detailLevel": "researched",
+    "conflicts": null
+  },
+  {
+    "slug": "spain",
+    "name": "Spain",
+    "iso2": "ES",
+    "region": "Europe",
+    "flag": "🇪🇸",
+    "audience": "indian-citizens",
+    "category": "unverified",
+    "categoryNote": null,
+    "summary": [
+      "Spain is a Schengen state. MEA does not list it as visa-free for ordinary Indian passports. Short stays are decided by that state's visa service. This page does not state a Schengen fee or a processing time. Apply through the official portal of the country that is your main destination."
+    ],
+    "visaTypes": [],
+    "documents": [],
+    "processingTime": null,
+    "fees": null,
+    "steps": [
+      "Open the official visa page linked here for Spain and complete that state's own eligibility check."
+    ],
+    "portals": [
+      {
+        "label": "Spain Ministry of Foreign Affairs",
+        "url": "https://www.exteriores.gob.es/en/ServiciosAlCiudadano/Paginas/Servicios-consulares.aspx"
+      }
+    ],
+    "sourceUrls": [
+      "https://www.mea.gov.in/VFFIN.htm",
+      "https://www.exteriores.gob.es/en/ServiciosAlCiudadano/Paginas/Servicios-consulares.aspx"
+    ],
+    "lastVerified": "2026-11-06",
+    "detailLevel": "researched",
+    "conflicts": null
+  },
+  {
+    "slug": "sri-lanka",
+    "name": "Sri Lanka",
+    "iso2": "LK",
+    "region": "Asia",
+    "flag": "🇱🇰",
+    "audience": "indian-citizens",
+    "category": "e-visa",
+    "categoryNote": null,
+    "summary": [
+      "MEA's visa-on-arrival row says tourism for 30 days with a return ticket, extendable on payment up to 90 days. Sri Lanka's own ETA site says an ETA is required before arrival.",
+      "India's Ministry of External Affairs lists an e-visa facility. MEA describes a tourist double entry for 30 days with a return ticket, extendable up to 6 months on payment; a business double entry on the same pattern; and transit up to 2 days free of charge.",
+      "Sri Lanka's ETA site says that from 25 May 2026, India is one of 40 countries whose nationals can get a tourist ETA free of charge for 30 days. It still requires the ETA before arrival, including for India. It describes double entry inside that 30-day window. Staying longer is an extension on payment. Transit is a separate MEA note."
+    ],
+    "visaTypes": [],
+    "documents": [],
+    "processingTime": null,
+    "fees": {
+      "text": "Sri Lanka's ETA site says the tourist ETA fee is waived for Indian nationals under the scheme dated 25 May 2026. It also says ETA fees paid before that date are not refunded. MEA still describes extensions as on payment. No INR figure is published on the page we read.",
+      "currencyNote": "No conversion. The waiver is stated by the ETA site."
+    },
+    "steps": [
+      "Apply for the ETA on https://eta.gov.lk/slvisa/ before you fly, even though the tourist fee is waived for India.",
+      "Keep a return ticket. Both MEA and the ETA site refer to the length of the tourist stay together with travel plans."
+    ],
+    "portals": [
+      {
+        "label": "Sri Lanka ETA",
+        "url": "https://eta.gov.lk/slvisa/"
+      }
+    ],
+    "sourceUrls": [
+      "https://www.mea.gov.in/VFFIN.htm",
+      "https://eta.gov.lk/slvisa/"
+    ],
+    "lastVerified": "2026-11-06",
+    "detailLevel": "researched",
+    "conflicts": null
+  },
+  {
+    "slug": "sudan",
+    "name": "Sudan",
+    "iso2": "SD",
+    "region": "Africa",
+    "flag": "🇸🇩",
+    "audience": "indian-citizens",
+    "category": "unverified",
+    "categoryNote": null,
+    "summary": [],
+    "visaTypes": [],
+    "documents": [],
+    "processingTime": null,
+    "fees": null,
+    "steps": [],
+    "portals": [],
+    "sourceUrls": [
+      "https://www.mea.gov.in/VFFIN.htm"
+    ],
+    "lastVerified": "2026-11-06",
+    "detailLevel": "official-link-only",
+    "conflicts": null
+  },
+  {
+    "slug": "suriname",
+    "name": "Suriname",
+    "iso2": "SR",
+    "region": "South America",
+    "flag": "🇸🇷",
+    "audience": "indian-citizens",
+    "category": "e-visa",
+    "categoryNote": null,
+    "summary": [
+      "India's Ministry of External Affairs lists Suriname among places with an e-visa facility for ordinary Indian passports. That row does not state the fee, the stay, or the documents. Use the official portal before you apply."
+    ],
+    "visaTypes": [],
+    "documents": [],
+    "processingTime": null,
+    "fees": null,
+    "steps": [],
+    "portals": [],
+    "sourceUrls": [
+      "https://www.mea.gov.in/VFFIN.htm"
+    ],
+    "lastVerified": "2026-11-06",
+    "detailLevel": "researched",
+    "conflicts": null
+  },
+  {
+    "slug": "sweden",
+    "name": "Sweden",
+    "iso2": "SE",
+    "region": "Europe",
+    "flag": "🇸🇪",
+    "audience": "indian-citizens",
+    "category": "unverified",
+    "categoryNote": null,
+    "summary": [
+      "Sweden is a Schengen state. MEA does not list it as visa-free for ordinary Indian passports. Short stays are decided by that state's visa service. This page does not state a Schengen fee or a processing time. Apply through the official portal of the country that is your main destination."
+    ],
+    "visaTypes": [],
+    "documents": [],
+    "processingTime": null,
+    "fees": null,
+    "steps": [
+      "Open the official visa page linked here for Sweden and complete that state's own eligibility check."
+    ],
+    "portals": [],
+    "sourceUrls": [
+      "https://www.mea.gov.in/VFFIN.htm"
+    ],
+    "lastVerified": "2026-11-06",
+    "detailLevel": "researched",
+    "conflicts": null
+  },
+  {
+    "slug": "switzerland",
+    "name": "Switzerland",
+    "iso2": "CH",
+    "region": "Europe",
+    "flag": "🇨🇭",
+    "audience": "indian-citizens",
+    "category": "unverified",
+    "categoryNote": null,
+    "summary": [
+      "Switzerland is a Schengen state. MEA does not list it as visa-free for ordinary Indian passports. Short stays are decided by that state's visa service. This page does not state a Schengen fee or a processing time. Apply through the official portal of the country that is your main destination."
+    ],
+    "visaTypes": [],
+    "documents": [],
+    "processingTime": null,
+    "fees": null,
+    "steps": [
+      "Open the official visa page linked here for Switzerland and complete that state's own eligibility check."
+    ],
+    "portals": [
+      {
+        "label": "Switzerland State Secretariat for Migration",
+        "url": "https://www.sem.admin.ch/sem/en/home/themen/einreise.html"
+      }
+    ],
+    "sourceUrls": [
+      "https://www.mea.gov.in/VFFIN.htm",
+      "https://www.sem.admin.ch/sem/en/home/themen/einreise.html"
+    ],
+    "lastVerified": "2026-11-06",
+    "detailLevel": "researched",
+    "conflicts": null
+  },
+  {
+    "slug": "syria",
+    "name": "Syria",
+    "iso2": "SY",
+    "region": "Middle East",
+    "flag": "🇸🇾",
+    "audience": "indian-citizens",
+    "category": "e-visa",
+    "categoryNote": null,
+    "summary": [
+      "India's Ministry of External Affairs lists Syria among places with an e-visa facility for ordinary Indian passports. That row does not state the fee, the stay, or the documents. Use the official portal before you apply."
+    ],
+    "visaTypes": [],
+    "documents": [],
+    "processingTime": null,
+    "fees": null,
+    "steps": [],
+    "portals": [],
+    "sourceUrls": [
+      "https://www.mea.gov.in/VFFIN.htm"
+    ],
+    "lastVerified": "2026-11-06",
+    "detailLevel": "researched",
+    "conflicts": null
+  },
+  {
+    "slug": "sao-tome-and-principe",
+    "name": "São Tomé and Príncipe",
+    "iso2": "ST",
+    "region": "Africa",
+    "flag": "🇸🇹",
+    "audience": "indian-citizens",
+    "category": "e-visa",
+    "categoryNote": null,
+    "summary": [
+      "India's Ministry of External Affairs lists an e-visa facility. MEA states 30 days. Tourist and business single-entry fees are each given as 20 euro. Longer stays need a residence permit."
+    ],
+    "visaTypes": [],
+    "documents": [],
+    "processingTime": null,
+    "fees": null,
+    "steps": [],
+    "portals": [],
+    "sourceUrls": [
+      "https://www.mea.gov.in/VFFIN.htm"
+    ],
+    "lastVerified": "2026-11-06",
+    "detailLevel": "researched",
+    "conflicts": null
+  },
+  {
+    "slug": "taiwan",
+    "name": "Taiwan",
+    "iso2": "TW",
+    "region": "Asia",
+    "flag": "🇹🇼",
+    "audience": "indian-citizens",
+    "category": "e-visa",
+    "categoryNote": null,
+    "summary": [
+      "India's Ministry of External Affairs lists an e-visa facility. MEA states an e-visa only in two cases: high-end group tours with designated agencies, or business with a recommendation from a Taiwan External Trade Development Council office."
+    ],
+    "visaTypes": [],
+    "documents": [],
+    "processingTime": null,
+    "fees": null,
+    "steps": [],
+    "portals": [],
+    "sourceUrls": [
+      "https://www.mea.gov.in/VFFIN.htm"
+    ],
+    "lastVerified": "2026-11-06",
+    "detailLevel": "researched",
+    "conflicts": null
+  },
+  {
+    "slug": "tajikistan",
+    "name": "Tajikistan",
+    "iso2": "TJ",
+    "region": "Asia",
+    "flag": "🇹🇯",
+    "audience": "indian-citizens",
+    "category": "visa-on-arrival",
+    "categoryNote": null,
+    "summary": [
+      "India's Ministry of External Affairs lists Tajikistan for visa on arrival and does not add a condition in that cell."
+    ],
+    "visaTypes": [],
+    "documents": [],
+    "processingTime": null,
+    "fees": null,
+    "steps": [],
+    "portals": [],
+    "sourceUrls": [
+      "https://www.mea.gov.in/VFFIN.htm"
+    ],
+    "lastVerified": "2026-11-06",
+    "detailLevel": "researched",
+    "conflicts": null
+  },
+  {
+    "slug": "tanzania",
+    "name": "Tanzania",
+    "iso2": "TZ",
+    "region": "Africa",
+    "flag": "🇹🇿",
+    "audience": "indian-citizens",
+    "category": "visa-on-arrival",
+    "categoryNote": null,
+    "summary": [
+      "India's Ministry of External Affairs lists Tanzania for visa on arrival and does not add a condition in that cell."
+    ],
+    "visaTypes": [],
+    "documents": [],
+    "processingTime": null,
+    "fees": null,
+    "steps": [],
+    "portals": [],
+    "sourceUrls": [
+      "https://www.mea.gov.in/VFFIN.htm"
+    ],
+    "lastVerified": "2026-11-06",
+    "detailLevel": "researched",
+    "conflicts": null
+  },
+  {
+    "slug": "thailand",
+    "name": "Thailand",
+    "iso2": "TH",
+    "region": "Asia",
+    "flag": "🇹🇭",
+    "audience": "indian-citizens",
+    "category": "visa-free",
+    "categoryNote": null,
+    "summary": [
+      "India's Ministry of External Affairs lists Thailand for visa-free entry (See the conflict note) for ordinary Indian passports.",
+      "MEA's visa-free table says 60 days for tourism and short business, and mandatory registration on the Thailand Digital Arrival Card. The Royal Thai Embassy in New Delhi, updated 2 November 2026, says a 30-day tourism exemption for Indian ordinary passports applies from 15 September 2026 until further announcement. Use the embassy page and thaievisa.go.th if those two official texts disagree.",
+      "India's Ministry of External Affairs lists an e-visa facility. MEA says every nationality must register on https://tdac.immigration.go.th, preferably 3 days before arrival."
+    ],
+    "visaTypes": [
+      {
+        "name": "Tourist (TR), if you need a visa",
+        "detail": "Embassy table: single entry, visa valid 3 months, stay 60 days, fee 3,000 INR. Multiple entry, visa valid 6 months, stay 60 days, fee 13,500 INR."
+      },
+      {
+        "name": "Medical (MT)",
+        "detail": "Listed for medical treatment under 60 days. The published single-entry fee on the same tourist row is 3,000 INR."
+      },
+      {
+        "name": "Transit (TS)",
+        "detail": "Single entry, stay 30 days, fee 2,500 INR. Double entry fee 5,000 INR."
+      },
+      {
+        "name": "Non-immigrant B, ED, O and others",
+        "detail": "The embassy table lists business, study, and other non-immigrant categories. Single-entry fee shown as 7,000 INR for several of them. Read the row before you rely on it."
+      }
+    ],
+    "documents": [],
+    "processingTime": null,
+    "fees": {
+      "text": "The Royal Thai Embassy in New Delhi publishes these fees in INR on its visa page (page updated 2 November 2026). They apply when you need a visa, not necessarily during a visa exemption.",
+      "currencyNote": "Already stated in INR by the embassy. No conversion applied."
+    },
+    "steps": [
+      "Read the embassy exemption note. It is not the same length of stay as the MEA table.",
+      "If you need a visa, apply only on https://www.thaievisa.go.th. The embassy says the e-Visa system has been required since 1 January 2025.",
+      "Register on the Thailand Digital Arrival Card, preferably 3 days before arrival."
+    ],
+    "portals": [
+      {
+        "label": "Royal Thai Embassy, New Delhi",
+        "url": "https://newdelhi.thaiembassy.org/en/page/visa"
+      },
+      {
+        "label": "Thai e-Visa",
+        "url": "https://www.thaievisa.go.th"
+      },
+      {
+        "label": "Thailand Digital Arrival Card",
+        "url": "https://tdac.immigration.go.th"
+      }
+    ],
+    "sourceUrls": [
+      "https://www.mea.gov.in/VFFIN.htm",
+      "https://newdelhi.thaiembassy.org/en/page/visa",
+      "https://www.thaievisa.go.th",
+      "https://tdac.immigration.go.th"
+    ],
+    "lastVerified": "2026-11-06",
+    "detailLevel": "researched",
+    "conflicts": "MEA's visa-free table says 60 days. The Royal Thai Embassy in New Delhi, updated 2 November 2026, says 30 days for tourism from 15 September 2026 until further notice. Both are official. Check the embassy page again before you fly."
+  },
+  {
+    "slug": "timor-leste",
+    "name": "Timor-Leste",
+    "iso2": "TL",
+    "region": "Asia",
+    "flag": "🇹🇱",
+    "audience": "indian-citizens",
+    "category": "visa-on-arrival",
+    "categoryNote": null,
+    "summary": [
+      "MEA states a one-month single-entry tourism visa on arrival, fee 30 US dollars, extendable once for the same period."
+    ],
+    "visaTypes": [],
+    "documents": [],
+    "processingTime": null,
+    "fees": null,
+    "steps": [],
+    "portals": [],
+    "sourceUrls": [
+      "https://www.mea.gov.in/VFFIN.htm"
+    ],
+    "lastVerified": "2026-11-06",
+    "detailLevel": "researched",
+    "conflicts": null
+  },
+  {
+    "slug": "togo",
+    "name": "Togo",
+    "iso2": "TG",
+    "region": "Africa",
+    "flag": "🇹🇬",
+    "audience": "indian-citizens",
+    "category": "e-visa",
+    "categoryNote": null,
+    "summary": [
+      "India's Ministry of External Affairs lists an e-visa facility. MEA states registration on https://voyage.gouv.tg, preferably five days before arrival."
+    ],
+    "visaTypes": [],
+    "documents": [],
+    "processingTime": null,
+    "fees": null,
+    "steps": [],
+    "portals": [
+      {
+        "label": "Togo voyage portal",
+        "url": "https://voyage.gouv.tg/"
+      }
+    ],
+    "sourceUrls": [
+      "https://www.mea.gov.in/VFFIN.htm",
+      "https://voyage.gouv.tg/"
+    ],
+    "lastVerified": "2026-11-06",
+    "detailLevel": "researched",
+    "conflicts": null
+  },
+  {
+    "slug": "tonga",
+    "name": "Tonga",
+    "iso2": "TO",
+    "region": "Oceania",
+    "flag": "🇹🇴",
+    "audience": "indian-citizens",
+    "category": "unverified",
+    "categoryNote": null,
+    "summary": [],
+    "visaTypes": [],
+    "documents": [],
+    "processingTime": null,
+    "fees": null,
+    "steps": [],
+    "portals": [],
+    "sourceUrls": [
+      "https://www.mea.gov.in/VFFIN.htm"
+    ],
+    "lastVerified": "2026-11-06",
+    "detailLevel": "official-link-only",
+    "conflicts": null
+  },
+  {
+    "slug": "trinidad-and-tobago",
+    "name": "Trinidad and Tobago",
+    "iso2": "TT",
+    "region": "Caribbean",
+    "flag": "🇹🇹",
+    "audience": "indian-citizens",
+    "category": "visa-free",
+    "categoryNote": null,
+    "summary": [
+      "India's Ministry of External Affairs lists Trinidad and Tobago for visa-free entry (90 days) for ordinary Indian passports.",
+      "India's Ministry of External Affairs lists an e-visa facility. MEA limits this e-visa row to employment and education."
+    ],
+    "visaTypes": [],
+    "documents": [],
+    "processingTime": null,
+    "fees": null,
+    "steps": [],
+    "portals": [],
+    "sourceUrls": [
+      "https://www.mea.gov.in/VFFIN.htm"
+    ],
+    "lastVerified": "2026-11-06",
+    "detailLevel": "researched",
+    "conflicts": null
+  },
+  {
+    "slug": "tunisia",
+    "name": "Tunisia",
+    "iso2": "TN",
+    "region": "Africa",
+    "flag": "🇹🇳",
+    "audience": "indian-citizens",
+    "category": "unverified",
+    "categoryNote": null,
+    "summary": [],
+    "visaTypes": [],
+    "documents": [],
+    "processingTime": null,
+    "fees": null,
+    "steps": [],
+    "portals": [],
+    "sourceUrls": [
+      "https://www.mea.gov.in/VFFIN.htm"
+    ],
+    "lastVerified": "2026-11-06",
+    "detailLevel": "official-link-only",
+    "conflicts": null
+  },
+  {
+    "slug": "turkey",
+    "name": "Turkey",
+    "iso2": "TR",
+    "region": "Europe",
+    "flag": "🇹🇷",
+    "audience": "indian-citizens",
+    "category": "e-visa",
+    "categoryNote": null,
+    "summary": [
+      "India's Ministry of External Affairs lists an e-visa facility. MEA states the Turkish e-visa is offered to Indian ordinary passport holders who have a valid visa or residence permit from a Schengen country, the USA, the UK, or Ireland. It states validity of 180 days and that the stay cannot exceed 30 days."
+    ],
+    "visaTypes": [],
+    "documents": [],
+    "processingTime": null,
+    "fees": null,
+    "steps": [],
+    "portals": [
+      {
+        "label": "Turkey e-Visa",
+        "url": "https://www.evisa.gov.tr/en/"
+      }
+    ],
+    "sourceUrls": [
+      "https://www.mea.gov.in/VFFIN.htm",
+      "https://www.evisa.gov.tr/en/"
+    ],
+    "lastVerified": "2026-11-06",
+    "detailLevel": "researched",
+    "conflicts": null
+  },
+  {
+    "slug": "turkmenistan",
+    "name": "Turkmenistan",
+    "iso2": "TM",
+    "region": "Asia",
+    "flag": "🇹🇲",
+    "audience": "indian-citizens",
+    "category": "unverified",
+    "categoryNote": null,
+    "summary": [],
+    "visaTypes": [],
+    "documents": [],
+    "processingTime": null,
+    "fees": null,
+    "steps": [],
+    "portals": [],
+    "sourceUrls": [
+      "https://www.mea.gov.in/VFFIN.htm"
+    ],
+    "lastVerified": "2026-11-06",
+    "detailLevel": "official-link-only",
+    "conflicts": null
+  },
+  {
+    "slug": "tuvalu",
+    "name": "Tuvalu",
+    "iso2": "TV",
+    "region": "Oceania",
+    "flag": "🇹🇻",
+    "audience": "indian-citizens",
+    "category": "visa-on-arrival",
+    "categoryNote": null,
+    "summary": [
+      "India's Ministry of External Affairs lists Tuvalu for visa on arrival and does not add a condition in that cell."
+    ],
+    "visaTypes": [],
+    "documents": [],
+    "processingTime": null,
+    "fees": null,
+    "steps": [],
+    "portals": [],
+    "sourceUrls": [
+      "https://www.mea.gov.in/VFFIN.htm"
+    ],
+    "lastVerified": "2026-11-06",
+    "detailLevel": "researched",
+    "conflicts": null
+  },
+  {
+    "slug": "uganda",
+    "name": "Uganda",
+    "iso2": "UG",
+    "region": "Africa",
+    "flag": "🇺🇬",
+    "audience": "indian-citizens",
+    "category": "e-visa",
+    "categoryNote": null,
+    "summary": [
+      "India's Ministry of External Affairs lists Uganda among places with an e-visa facility for ordinary Indian passports. That row does not state the fee, the stay, or the documents. Use the official portal before you apply."
+    ],
+    "visaTypes": [],
+    "documents": [],
+    "processingTime": null,
+    "fees": null,
+    "steps": [],
+    "portals": [],
+    "sourceUrls": [
+      "https://www.mea.gov.in/VFFIN.htm"
+    ],
+    "lastVerified": "2026-11-06",
+    "detailLevel": "researched",
+    "conflicts": null
+  },
+  {
+    "slug": "ukraine",
+    "name": "Ukraine",
+    "iso2": "UA",
+    "region": "Europe",
+    "flag": "🇺🇦",
+    "audience": "indian-citizens",
+    "category": "e-visa",
+    "categoryNote": null,
+    "summary": [
+      "India's Ministry of External Affairs lists Ukraine among places with an e-visa facility for ordinary Indian passports. That row does not state the fee, the stay, or the documents. Use the official portal before you apply."
+    ],
+    "visaTypes": [],
+    "documents": [],
+    "processingTime": null,
+    "fees": null,
+    "steps": [],
+    "portals": [],
+    "sourceUrls": [
+      "https://www.mea.gov.in/VFFIN.htm"
+    ],
+    "lastVerified": "2026-11-06",
+    "detailLevel": "researched",
+    "conflicts": null
+  },
+  {
+    "slug": "united-arab-emirates",
+    "name": "United Arab Emirates",
+    "iso2": "AE",
+    "region": "Middle East",
+    "flag": "🇦🇪",
+    "audience": "indian-citizens",
+    "category": "conditional",
+    "categoryNote": "Conditions apply. Read them before you treat this as permission to travel.",
+    "summary": [
+      "MEA states visa on arrival at UAE airports and official entry points only if the Indian passport holder has a valid, unexpired visa or residence permit from the United States, the United Kingdom, the EU/Schengen area, Canada, Australia, New Zealand, Japan, Singapore, or South Korea, and a passport with at least six months' validity.",
+      "The UAE government portal says GCC citizens do not need a visa, some other nationalities can get a visa on arrival, and others must apply in advance. It says those lists change and tells you to check with the UAE embassy. It requires a passport valid at least six months from entry.",
+      "For a tourist visa, the same portal says UAE embassies do not issue tourist visas. It says you apply online through the Federal Authority for Identity, Citizenship, Customs and Port Security (ICP) or GDRFA Dubai, or through a UAE airline, a licensed travel agent, or a hotel.",
+      "The portal separately describes a 5-year multiple-entry tourist visa for all nationalities, with a bank balance of 4,000 US dollars or equivalent over the last six months, health insurance valid 180 days in the UAE, and a continuing or return ticket. Stay described as 90 days a visit, extendable by 90 days."
+    ],
+    "visaTypes": [
+      {
+        "name": "Conditional visa on arrival",
+        "detail": "Only with the other visa or residence permit named by MEA, and six months of passport validity."
+      },
+      {
+        "name": "Tourist visa",
+        "detail": "For people who are not eligible for visa on arrival or visa-free entry. Applied via ICP, GDRFA Dubai, an airline, a licensed agent, or a hotel. Embassies do not issue it."
+      },
+      {
+        "name": "5-year multiple-entry tourist visa",
+        "detail": "Described on u.ae as open to all nationalities if the bank-balance, insurance, and ticket conditions are met."
+      }
+    ],
+    "documents": [
+      "Passport valid at least six months from the date of entry, on the UAE government portal."
+    ],
+    "processingTime": null,
+    "fees": null,
+    "steps": [
+      "Read the UAE 'do you need a visa' page. Do not assume visa on arrival unless you hold the visa or residence permit MEA names.",
+      "If you need a tourist visa, use ICP or GDRFA Dubai, or a UAE airline, licensed agent, or hotel. Do not expect the embassy to issue a tourist visa."
+    ],
+    "portals": [
+      {
+        "label": "UAE government: do you need a visa?",
+        "url": "https://u.ae/en/information-and-services/visa-and-emirates-id/Visa-information/do-you-need-an-entry-permit-or-a-visa-to-enter-the-UAE"
+      },
+      {
+        "label": "UAE government: tourist visa",
+        "url": "https://u.ae/en/information-and-services/visa-and-emirates-id/types-of-visas/tourist-visa"
+      }
+    ],
+    "sourceUrls": [
+      "https://www.mea.gov.in/VFFIN.htm",
+      "https://u.ae/en/information-and-services/visa-and-emirates-id/Visa-information/do-you-need-an-entry-permit-or-a-visa-to-enter-the-UAE",
+      "https://u.ae/en/information-and-services/visa-and-emirates-id/types-of-visas/tourist-visa"
+    ],
+    "lastVerified": "2026-11-06",
+    "detailLevel": "researched",
+    "conflicts": null
+  },
+  {
+    "slug": "united-kingdom",
+    "name": "United Kingdom",
+    "iso2": "GB",
+    "region": "Europe",
+    "flag": "🇬🇧",
+    "audience": "indian-citizens",
+    "category": "unverified",
+    "categoryNote": null,
+    "summary": [
+      "Use the UK government's own 'check if you need a UK visa' tool. We are not stating a fee or a processing time. MEA does not list the UK as visa-free for ordinary Indian passports."
+    ],
+    "visaTypes": [],
+    "documents": [],
+    "processingTime": null,
+    "fees": null,
+    "steps": [
+      "Open https://www.gov.uk/check-uk-visa and answer it for an Indian passport."
+    ],
+    "portals": [
+      {
+        "label": "UK government, check if you need a visa",
+        "url": "https://www.gov.uk/check-uk-visa"
+      }
+    ],
+    "sourceUrls": [
+      "https://www.mea.gov.in/VFFIN.htm",
+      "https://www.gov.uk/check-uk-visa"
+    ],
+    "lastVerified": "2026-11-06",
+    "detailLevel": "researched",
+    "conflicts": null
+  },
+  {
+    "slug": "united-states",
+    "name": "United States",
+    "iso2": "US",
+    "region": "North America",
+    "flag": "🇺🇸",
+    "audience": "indian-citizens",
+    "category": "unverified",
+    "categoryNote": null,
+    "summary": [
+      "The US Department of State visitor-visa page is the official starting point for a B-1/B-2 visit. MEA does not list the United States as visa-free for ordinary Indian passports. We are not stating a fee or an interview wait time."
+    ],
+    "visaTypes": [],
+    "documents": [],
+    "processingTime": null,
+    "fees": null,
+    "steps": [
+      "Read the visitor-visa page on travel.state.gov before you book a non-refundable ticket."
+    ],
+    "portals": [
+      {
+        "label": "US Department of State, visitor visa",
+        "url": "https://travel.state.gov/content/travel/en/us-visas/tourism-visit/visitor.html"
+      }
+    ],
+    "sourceUrls": [
+      "https://www.mea.gov.in/VFFIN.htm",
+      "https://travel.state.gov/content/travel/en/us-visas/tourism-visit/visitor.html"
+    ],
+    "lastVerified": "2026-11-06",
+    "detailLevel": "researched",
+    "conflicts": null
+  },
+  {
+    "slug": "uruguay",
+    "name": "Uruguay",
+    "iso2": "UY",
+    "region": "South America",
+    "flag": "🇺🇾",
+    "audience": "indian-citizens",
+    "category": "unverified",
+    "categoryNote": null,
+    "summary": [],
+    "visaTypes": [],
+    "documents": [],
+    "processingTime": null,
+    "fees": null,
+    "steps": [],
+    "portals": [],
+    "sourceUrls": [
+      "https://www.mea.gov.in/VFFIN.htm"
+    ],
+    "lastVerified": "2026-11-06",
+    "detailLevel": "official-link-only",
+    "conflicts": null
+  },
+  {
+    "slug": "uzbekistan",
+    "name": "Uzbekistan",
+    "iso2": "UZ",
+    "region": "Asia",
+    "flag": "🇺🇿",
+    "audience": "indian-citizens",
+    "category": "e-visa",
+    "categoryNote": null,
+    "summary": [
+      "India's Ministry of External Affairs lists Uzbekistan among places with an e-visa facility for ordinary Indian passports. That row does not state the fee, the stay, or the documents. Use the official portal before you apply."
+    ],
+    "visaTypes": [],
+    "documents": [],
+    "processingTime": null,
+    "fees": null,
+    "steps": [],
+    "portals": [],
+    "sourceUrls": [
+      "https://www.mea.gov.in/VFFIN.htm"
+    ],
+    "lastVerified": "2026-11-06",
+    "detailLevel": "researched",
+    "conflicts": null
+  },
+  {
+    "slug": "vanuatu",
+    "name": "Vanuatu",
+    "iso2": "VU",
+    "region": "Oceania",
+    "flag": "🇻🇺",
+    "audience": "indian-citizens",
+    "category": "visa-free",
+    "categoryNote": null,
+    "summary": [
+      "India's Ministry of External Affairs lists Vanuatu for visa-free entry (30 days on MEA's visitor wording) for ordinary Indian passports.",
+      "MEA says India is on Vanuatu's visa-exempt list if general conditions are met, and separately mentions a maximum stay of 120 days on a tourist visa with no further extension, and 30 days on a visitor visa. Read immigration.gov.vu before travel."
+    ],
+    "visaTypes": [],
+    "documents": [],
+    "processingTime": null,
+    "fees": null,
+    "steps": [],
+    "portals": [
+      {
+        "label": "Vanuatu visa-exempt countries",
+        "url": "https://immigration.gov.vu/visa-exempted-countries"
+      }
+    ],
+    "sourceUrls": [
+      "https://www.mea.gov.in/VFFIN.htm",
+      "https://immigration.gov.vu/visa-exempted-countries"
+    ],
+    "lastVerified": "2026-11-06",
+    "detailLevel": "researched",
+    "conflicts": null
+  },
+  {
+    "slug": "vatican-city",
+    "name": "Vatican City",
+    "iso2": "VA",
+    "region": "Europe",
+    "flag": "🇻🇦",
+    "audience": "indian-citizens",
+    "category": "unverified",
+    "categoryNote": null,
+    "summary": [],
+    "visaTypes": [],
+    "documents": [],
+    "processingTime": null,
+    "fees": null,
+    "steps": [],
+    "portals": [],
+    "sourceUrls": [
+      "https://www.mea.gov.in/VFFIN.htm"
+    ],
+    "lastVerified": "2026-11-06",
+    "detailLevel": "official-link-only",
+    "conflicts": null
+  },
+  {
+    "slug": "venezuela",
+    "name": "Venezuela",
+    "iso2": "VE",
+    "region": "South America",
+    "flag": "🇻🇪",
+    "audience": "indian-citizens",
+    "category": "unverified",
+    "categoryNote": null,
+    "summary": [],
+    "visaTypes": [],
+    "documents": [],
+    "processingTime": null,
+    "fees": null,
+    "steps": [],
+    "portals": [],
+    "sourceUrls": [
+      "https://www.mea.gov.in/VFFIN.htm"
+    ],
+    "lastVerified": "2026-11-06",
+    "detailLevel": "official-link-only",
+    "conflicts": null
+  },
+  {
+    "slug": "vietnam",
+    "name": "Vietnam",
+    "iso2": "VN",
+    "region": "Asia",
+    "flag": "🇻🇳",
+    "audience": "indian-citizens",
+    "category": "e-visa",
+    "categoryNote": null,
+    "summary": [
+      "India's Ministry of External Affairs lists Vietnam among places with an e-visa facility for ordinary Indian passports. That row does not state the fee, the stay, or the documents. Use the official portal before you apply.",
+      "Vietnam's official e-visa site is https://evisa.gov.vn/. MEA lists an e-visa facility and does not add a fee or a stay in that row."
+    ],
+    "visaTypes": [],
+    "documents": [],
+    "processingTime": null,
+    "fees": null,
+    "steps": [],
+    "portals": [
+      {
+        "label": "Vietnam e-Visa",
+        "url": "https://evisa.gov.vn/"
+      },
+      {
+        "label": "Vietnam immigration e-visa",
+        "url": "https://evisa.xuatnhapcanh.gov.vn/web/guest/trang-chu-ttdt"
+      }
+    ],
+    "sourceUrls": [
+      "https://www.mea.gov.in/VFFIN.htm",
+      "https://evisa.gov.vn/",
+      "https://evisa.xuatnhapcanh.gov.vn/web/guest/trang-chu-ttdt"
+    ],
+    "lastVerified": "2026-11-06",
+    "detailLevel": "researched",
+    "conflicts": null
+  },
+  {
+    "slug": "yemen",
+    "name": "Yemen",
+    "iso2": "YE",
+    "region": "Middle East",
+    "flag": "🇾🇪",
+    "audience": "indian-citizens",
+    "category": "unverified",
+    "categoryNote": null,
+    "summary": [],
+    "visaTypes": [],
+    "documents": [],
+    "processingTime": null,
+    "fees": null,
+    "steps": [],
+    "portals": [],
+    "sourceUrls": [
+      "https://www.mea.gov.in/VFFIN.htm"
+    ],
+    "lastVerified": "2026-11-06",
+    "detailLevel": "official-link-only",
+    "conflicts": null
+  },
+  {
+    "slug": "zambia",
+    "name": "Zambia",
+    "iso2": "ZM",
+    "region": "Africa",
+    "flag": "🇿🇲",
+    "audience": "indian-citizens",
+    "category": "e-visa",
+    "categoryNote": null,
+    "summary": [
+      "India's Ministry of External Affairs lists an e-visa facility. MEA states people under 16 cannot apply for an e-visa themselves and must be added to an adult's application."
+    ],
+    "visaTypes": [],
+    "documents": [],
+    "processingTime": null,
+    "fees": null,
+    "steps": [],
+    "portals": [],
+    "sourceUrls": [
+      "https://www.mea.gov.in/VFFIN.htm"
+    ],
+    "lastVerified": "2026-11-06",
+    "detailLevel": "researched",
+    "conflicts": null
+  },
+  {
+    "slug": "zimbabwe",
+    "name": "Zimbabwe",
+    "iso2": "ZW",
+    "region": "Africa",
+    "flag": "🇿🇼",
+    "audience": "indian-citizens",
+    "category": "visa-on-arrival",
+    "categoryNote": null,
+    "summary": [
+      "India's Ministry of External Affairs lists Zimbabwe for visa on arrival and does not add a condition in that cell."
+    ],
+    "visaTypes": [],
+    "documents": [],
+    "processingTime": null,
+    "fees": null,
+    "steps": [],
+    "portals": [],
+    "sourceUrls": [
+      "https://www.mea.gov.in/VFFIN.htm"
+    ],
+    "lastVerified": "2026-11-06",
+    "detailLevel": "researched",
+    "conflicts": null
+  }
+]

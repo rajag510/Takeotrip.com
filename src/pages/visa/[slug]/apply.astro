@@ -1,0 +1,115 @@
+---
+import Base from '../../../layouts/Base.astro';
+import { applicationOptions, visaCountries } from '../../../lib/visa';
+import { visaPayments, visaPricing } from '../../../data/visa/pricing';
+import { visaApplySeo } from '../../../lib/seo';
+
+export function getStaticPaths() {
+  return visaCountries.filter((country) => applicationOptions(country).length > 0).map((country) => ({
+    params: { slug: country.slug },
+    props: { country },
+  }));
+}
+const { country } = Astro.props;
+const options = applicationOptions(country);
+const exempt = country.visaTypes.filter((item) => item.needsApplication === false);
+const today = new Date().toISOString().slice(0, 10);
+const turnstile = process.env.PUBLIC_TURNSTILE_SITE_KEY || '';
+const seo = visaApplySeo(country.name);
+---
+<Base
+  title={seo.title}
+  description={seo.description}
+  path={`/visa/${country.slug}/apply`}
+  noindex
+  allowThirdPartyMonetization={false}
+>
+  <section class="section">
+    <div class="wrap" id="visa-apply" data-slug={country.slug}>
+      <p class="note"><a href={`/visa/${country.slug}`}>{country.flag} {country.name} requirements</a></p>
+      <h1>{seo.h1}</h1>
+      <p class="disclaimer-banner">You are applying to Takeotrip, not to a government site. We prepare and file with the official channel on your behalf. Takeotrip is not affiliated with any government. Official source links stay on the country page as citations.</p>
+      <p data-progress class="note">Step 1 of 4</p>
+
+      <div data-step>
+        <h2>Requirements</h2>
+        <p>{country.summary[0] || 'Verify the latest rule on the country page. We have not stored a summary.'}</p>
+        <h3>Documents named in our notes</h3>
+        {country.documents.length ? <ul>{country.documents.map((item) => <li>{item}</li>)}</ul> : <p>None stored. The form may still ask for a passport scan and a photo.</p>}
+        <p><strong>Photo specifications:</strong> {country.documents.some((item) => /photo/i.test(item)) ? 'See the document note above.' : 'Not stated in the sourced notes. Do not assume a size. We only check that your file is a JPG or PNG, at least 100 pixels on each side, and 5MB or smaller.'}</p>
+        <p><strong>Passport validity:</strong> {country.summary.find((line) => /six months/i.test(line)) || country.documents.find((line) => /six months/i.test(line)) || 'Not stated as a single rule in the notes we saved. Enter the expiry date printed in the passport.'}</p>
+        <p><strong>Processing time:</strong> {country.processingTime || 'Not stored from an official source. We will not invent one.'}</p>
+        <p><strong>Government fee:</strong> {country.fees ? `${country.fees.text} ${country.fees.currencyNote}` : 'Not stored from an official source.'}</p>
+        <p><strong>Takeotrip service fee:</strong> {visaPricing.serviceFeeInr > 0 ? `₹${visaPricing.serviceFeeInr.toLocaleString('en-IN')} (set in src/data/visa/pricing.ts, paid to Takeotrip, not the government).` : 'Not published yet.'}</p>
+        {exempt.length > 0 && <p><strong>No filing for:</strong> {exempt.map((item) => item.name).join('; ')}.</p>}
+        <ul>{options.map((item) => <li><strong>{item.name}.</strong> {item.stay || ''} {item.fee || ''}</li>)}</ul>
+        {visaPayments.enabled ? <p>Online payment is switched on.</p> : <p class="note">Online payment is off. The fee is not collected on this form.</p>}
+        <button class="btn btn-navy" type="button" data-next>Continue</button>
+      </div>
+
+      <div data-step hidden>
+        <h2>Your details</h2>
+        <div class="form-grid">
+          <div class="field"><label for="full-name">Full name</label><input id="full-name" name="fullName" autocomplete="name" required /></div>
+          <div class="field"><label for="nationality">Nationality</label><input id="nationality" name="nationality" value="Indian" required /></div>
+          <div class="field"><label for="passport-number">Passport number</label><input id="passport-number" name="passportNumber" autocomplete="off" required /></div>
+          <div class="field"><label for="passport-expiry">Passport expiry</label><input id="passport-expiry" name="passportExpiry" type="date" required min={today} /></div>
+          <div class="field"><label for="depart">Departure</label><input id="depart" name="depart" type="date" required min={today} /></div>
+          <div class="field"><label for="return">Return</label><input id="return" name="ret" type="date" min={today} /></div>
+          <div class="field">
+            <label for="visa-option">Visa to file</label>
+            <select id="visa-option" name="visaOption">
+              {options.map((item) => <option value={item.name}>{item.name}</option>)}
+            </select>
+          </div>
+          <div class="field">
+            <label for="purpose">Purpose</label>
+            <select id="purpose" name="purpose">
+              <option value="tourist">Tourist</option>
+              <option value="business">Business</option>
+              <option value="student">Student</option>
+              <option value="transit">Transit</option>
+            </select>
+          </div>
+          <div class="field"><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" required /></div>
+          <div class="field"><label for="whatsapp">WhatsApp (optional)</label><input id="whatsapp" name="whatsapp" inputmode="numeric" placeholder="9198…" /></div>
+        </div>
+        <p class="hp"><label>Leave this blank<input name="website" tabindex="-1" autocomplete="off" /></label></p>
+        <p data-error class="form-error" role="alert"></p>
+        <button class="btn" type="button" data-back>Back</button>
+        <button class="btn btn-navy" type="button" data-next>Continue</button>
+      </div>
+
+      <div data-step hidden>
+        <h2>Documents</h2>
+        <div class="field"><label for="passport-file">Passport scan (PDF, JPG, or PNG, max 5MB)</label><input id="passport-file" name="passport" type="file" accept="application/pdf,image/jpeg,image/png" required /></div>
+        <div class="field"><label for="photo-file">Recent photo (JPG or PNG, max 5MB)</label><input id="photo-file" name="photo" type="file" accept="image/jpeg,image/png" required /></div>
+        <p data-error class="form-error" role="alert"></p>
+        <button class="btn" type="button" data-back>Back</button>
+        <button class="btn btn-navy" type="button" data-next>Continue</button>
+      </div>
+
+      <div data-step hidden>
+        <h2>Consent</h2>
+        <label class="check"><input type="checkbox" name="consent" /> I authorise Takeotrip to use these details and files only to file this visa with the official channel, and I have read the <a href="/privacy">privacy policy</a> and <a href="/terms">terms</a>.</label>
+        {turnstile && <div class="cf-turnstile" data-sitekey={turnstile}></div>}
+        <p data-error class="form-error" role="alert"></p>
+        <button class="btn" type="button" data-back>Back</button>
+        <button class="btn btn-navy" type="button" data-submit>Submit application</button>
+      </div>
+
+      <div data-done hidden>
+        <h2>Application received</h2>
+        <p>Reference <strong data-ref></strong>. Save this tracking link. It is the only copy of the secret. We email it as well when email is configured.</p>
+        <p><a data-track href="/visa">Tracking link</a></p>
+        <p class="note">Takeotrip will file with the official channel. We are not a government agency.</p>
+      </div>
+    </div>
+  </section>
+  {turnstile && <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async></script>}
+  <script>
+    import { bootVisaApply } from '../../../scripts/visa-apply';
+    const slug = document.querySelector<HTMLElement>('#visa-apply')?.dataset.slug || '';
+    bootVisaApply(slug);
+  </script>
+</Base>

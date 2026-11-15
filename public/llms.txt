@@ -1,0 +1,18 @@
+# Takeotrip.com
+
+Takeotrip.com is a travel search and affiliate platform for flights, hotels, holidays, and visa services from India. The content is English (en-IN).
+
+Flight and hotel results are affiliate searches. The traveller pays the airline, Aviasales, or Hotellook. Holiday pages are enquiries, not priced bookings. Visa help is in-house for selected countries: the traveller applies on Takeotrip, and Takeotrip files with the official channel. Takeotrip is not a government agency and cannot approve a visa. Prices can change before payment.
+
+- https://takeotrip.com/ — Search and book flights. Cached fares, then book with the airline or Aviasales.
+- https://takeotrip.com/flights — Online flight tickets and route guides. The fare on the card can change.
+- https://takeotrip.com/hotels — Hotel search handed to Hotellook, plus area guides. Takeotrip does not set room rates.
+- https://takeotrip.com/holidays — Holiday enquiries. Four cards show labelled illustrative prices that are not quotes.
+- https://takeotrip.com/guides/baggage-web-check-in — Links to official baggage and web check-in pages for five Indian airlines. Allowance figures are only those checked on 11 November 2026.
+- https://takeotrip.com/flight-status — Opens the official status page for Air India, IndiGo, Air India Express, Akasa Air, SpiceJet, or AirAsia. A flight number is added to the link only where that airline's page reads it. Takeotrip does not check the status itself.
+- https://takeotrip.com/currency-converter — European Central Bank reference rates via Frankfurter, once each business day. Not a bank buying rate. The dirham card applies the Central Bank of the UAE published rate of 3.6725 dirhams per US dollar to the ECB dollar rate.
+- https://takeotrip.com/visa — Visa notes for Indian passports, and in-house filing only where an application is required.
+- https://takeotrip.com/visa-map — Indian-passport visa categories. Uncertain countries stay as check the official source. Filing is open for seven countries only.
+- https://takeotrip.com/trip-budget-calculator — Cached or sample flight fare plus illustrative hotel, food, and local amounts you can edit. Not a quote.
+- https://takeotrip.com/deals — Cached round trips from an Indian city, and Friday to Sunday or Saturday to Monday trips for the next four weekends. Empty when the fare token is unset. No sample fares and no discounts.
+- https://takeotrip.com/blog — Takeotrip Blog: travel tips and route guides. It does not invent fare averages.

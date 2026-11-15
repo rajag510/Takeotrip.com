@@ -1,0 +1,21 @@
+---
+import { popularRouteSlugs, routes } from '../data/routes';
+const cards = popularRouteSlugs.map((slug) => routes.find((route) => route.slug === slug)).filter((route) => route !== undefined);
+---
+<section class="section" style="padding-top:2rem">
+  <div class="wrap">
+    <h2>Popular routes</h2>
+    <p class="lead">Open a route page for the cached fare on that city pair. The price there can change.</p>
+    <div class="deals">
+      {cards.map((route) => (
+        <a class="deal" href={`/flights/${route.slug}`}>
+          <div class="deal-body">
+            <p class="note">{route.kicker}</p>
+            <h3>{route.title.replace(' flights', '')}</h3>
+            <p class="note">Cached fare on the route page. Not a live price.</p>
+          </div>
+        </a>
+      ))}
+    </div>
+  </div>
+</section>

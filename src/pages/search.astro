@@ -1,0 +1,17 @@
+---
+import Base from '../layouts/Base.astro';
+import SearchPanel from '../components/SearchPanel.astro';
+---
+<Base title="Search fares" description="Search cached flight fares. Results load from the Takeotrip fare proxy." path="/search" noindex>
+  <section class="section">
+    <div class="wrap">
+      <h1 id="results-title">Search fares</h1>
+      <SearchPanel />
+      <div id="fare-results" aria-live="polite" style="margin-top:1.2rem"></div>
+    </div>
+  </section>
+</Base>
+<script>
+  import { bootResults } from '../scripts/results';
+  bootResults();
+</script>

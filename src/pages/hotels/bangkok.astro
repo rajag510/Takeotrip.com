@@ -1,0 +1,23 @@
+---
+import Base from '../../layouts/Base.astro';
+import Enquiry from '../../components/Enquiry.astro';
+---
+<Base title="Best hotels in Bangkok" description="Best hotels in Bangkok, by area. Sukhumvit, riverside, and the old city. No fake ranking and no invented rate." path="/hotels/bangkok">
+  <section class="section">
+    <div class="wrap prose">
+      <p class="note"><a href="/hotels">Search hotels</a></p>
+      <h1>Best hotels in Bangkok</h1>
+      <p>“Best” here means the area that matches the trip, not a paid ranking. Takeotrip does not score hotels and does not publish a nightly rate.</p>
+      <h2>Areas that work for a first trip</h2>
+      <ul>
+        <li><strong>Sukhumvit.</strong> The BTS line, food, and a practical base if you will go to several neighbourhoods. Asok and Phrom Phong are the usual stops.</li>
+        <li><strong>Silom and Sathorn.</strong> Quieter at night than the main Sukhumvit strip, still on the BTS, and close to the river boats.</li>
+        <li><strong>Old city and Khao San.</strong> Temples nearby. Louder, and a longer ride from Suvarnabhumi. Fine for a short stay if you want to walk to the palace.</li>
+        <li><strong>Riverside.</strong> The view is the point. Check the boat or taxi back at night before you treat it as central.</li>
+      </ul>
+      <h2>Airport and visa</h2>
+      <p>Suvarnabhumi (BKK) is the main long-haul airport. Don Mueang (DMK) is the other one. A hotel that is perfect for one can be a long ride from the other. Read the <a href="/visa/thailand">Thailand visa from India</a> note before a non-refundable booking. Search rooms from the <a href="/#search">homepage hotel tab</a>.</p>
+    </div>
+  </section>
+  <Enquiry level="h2" form="bangkok-hotel-enquiry" title="Ask which Bangkok area fits" intro="Send the month and which airport you land at. We will not invent a hotel rate." />
+</Base>

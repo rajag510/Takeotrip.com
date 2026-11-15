@@ -1,0 +1,26 @@
+<svg class="sky" viewBox="0 0 1440 720" preserveAspectRatio="xMidYMid slice" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+        <defs>
+            <linearGradient id="planeBody" x2="0" y2="1"><stop stop-color="#ffffff"/><stop offset=".28" stop-color="#f5f8ff"/><stop offset=".62" stop-color="#c6d5f2"/><stop offset="1" stop-color="#718bbd"/></linearGradient>
+          <linearGradient id="wingVolume" x2="0" y2="1"><stop stop-color="#f9fbff"/><stop offset=".42" stop-color="#c8d8f4"/><stop offset="1" stop-color="#7592c7"/></linearGradient>
+          <linearGradient id="tailVolume" x2="0" y2="1"><stop stop-color="#4e79d3"/><stop offset=".55" stop-color="#1a4fbf"/><stop offset="1" stop-color="#142d77"/></linearGradient>
+          <linearGradient id="engineVolume" x2="0" y2="1"><stop stop-color="#f7faff"/><stop offset=".48" stop-color="#b8c9e8"/><stop offset="1" stop-color="#607bad"/></linearGradient>
+          <radialGradient id="glow"><stop stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+        </defs>
+        <g opacity=".72" aria-hidden="true"><rect x="88" y="471" width="355" height="16" rx="8" fill="#121652"/><path d="M105 479h24m16 0h24m16 0h24m16 0h24m16 0h24m16 0h24m16 0h24m16 0h24" stroke="#fff" stroke-width="2" stroke-linecap="round"/></g>
+        <path id="flightPath" d="M145 442 C255 442 350 442 410 435 C470 425 475 350 555 285 S900 90 1375 30" fill="none" stroke="none"/>
+        <g class="animated-plane">
+          <g transform="scale(1.12)">
+            <path d="M-8-4-29-27q-3-4 1-5L12-8 30-5 8 1z" fill="url(#wingVolume)" stroke="#1a4fbf" stroke-width="1.1" stroke-linejoin="round"/>
+            <path d="M-8 3-28 27q-3 4 1 5L15 9 35 5 9-1z" fill="url(#wingVolume)" stroke="#1a4fbf" stroke-width="1.1" stroke-linejoin="round"/>
+            <path d="M-45-4-57-12l4-1 20 7M-44 4-56 11l4 1 18-6z" fill="url(#tailVolume)" stroke="#121652" stroke-width=".9" stroke-linejoin="round"/>
+            <path d="M-44-4-34-27q2-4 7-3l11 2-15 25z" fill="url(#tailVolume)" stroke="#121652" stroke-width="1.1" stroke-linejoin="round"/>
+            <path d="M-5 7c-5 2-7 8-4 12 2 3 8 4 13 3l8-2c5-2 6-7 3-11-2-3-6-4-10-3z" fill="url(#engineVolume)" stroke="#1a1f71" stroke-width="1.2"/>
+            <path d="M-2 10c-3 1-4 5-2 8 2 2 5 2 8 1" fill="none" stroke="#1a4fbf" stroke-width="1.4"/><path d="M9 12q4 2 2 6" fill="none" stroke="#fff" stroke-width="1.4" stroke-linecap="round"/>
+            <path d="M-58 1Q-49-2-40-4L-22-6 27-6Q48-5 63-1Q69 0 63 2 48 6 27 6L-22 6Q-43 5-58 1Z" fill="url(#planeBody)" stroke="#121652" stroke-width="1.5" stroke-linejoin="round"/>
+            <path d="M-48-2Q-10-7 30-5 49-4 61-1" fill="none" stroke="#fff" stroke-width="1.4" stroke-linecap="round" opacity=".9"/><path d="M-38 3Q-5 5 28 3 48 2 62 0" fill="none" stroke="#1a4fbf" stroke-width="2.2" stroke-linecap="round"/>
+            <path d="M-28-2h2M-21-2h2M-14-2h2M-7-2h2M0-2h2M7-2h2M14-2h2M21-2h2M28-2h2M35-2h2M42-2h2" stroke="#1a4fbf" stroke-width="1.4" stroke-linecap="round"/>
+            <path d="M48-3q7 0 12 2-5 2-12 2z" fill="#121652"/>
+            <g class="landing-gear" fill="none" stroke="#121652" stroke-width="1.5" stroke-linecap="round"><path d="M-27 5v8m0 0-4 4m4-4 4 4M18 5v8m0 0-4 4m4-4 4 4"/><circle cx="-31" cy="18" r="2" fill="#fff"/><circle cx="-23" cy="18" r="2" fill="#fff"/><circle cx="-15" cy="14" r="2" fill="#fff"/><circle cx="14" cy="18" r="2" fill="#fff"/><circle cx="22" cy="18" r="2" fill="#fff"/><animate attributeName="opacity" dur="12s" repeatCount="indefinite" keyTimes="0;.56;.64;1" values="1;1;0;0"/></g>
+          </g>
+        </g>
+      </svg>

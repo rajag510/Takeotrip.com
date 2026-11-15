@@ -1,0 +1,122 @@
+---
+import Base from '../../layouts/Base.astro';
+import { applicationOptions, categoryLabel, visaBySlug, visaCountries } from '../../lib/visa';
+import Enquiry from '../../components/Enquiry.astro';
+import { siteOrigin } from '../../lib/env';
+import { visaPageSeo } from '../../lib/seo';
+import Faq from '../../components/Faq.astro';
+import { countryFaqs, faqPageLd } from '../../lib/faq';
+
+export function getStaticPaths() {
+  return visaCountries.map((country) => ({ params: { slug: country.slug }, props: { country } }));
+}
+const { country } = Astro.props;
+if (!country) throw new Error('Missing visa country');
+const found = visaBySlug(country.slug) || country;
+const origin = siteOrigin(Astro.site);
+const url = `${origin}/visa/${found.slug}`;
+const who = found.audience === 'foreign-visitors-to-india'
+  ? 'Foreign visitors to India'
+  : 'Indian passport holders';
+const seo = visaPageSeo(found);
+const jsonLd = [
+  {
+    '@type': 'WebPage',
+    name: `${found.name} visa information for ${who.toLowerCase()}`,
+    url,
+    dateModified: found.lastVerified,
+  },
+  {
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: origin },
+      { '@type': 'ListItem', position: 2, name: 'Visa services', item: `${origin}/visa` },
+      { '@type': 'ListItem', position: 3, name: found.name, item: url },
+    ],
+  },
+  ];
+const filable = applicationOptions(found);
+const exempt = found.visaTypes.filter((item) => item.needsApplication === false);
+const faqs = countryFaqs[found.slug] || [];
+if (faqs.length) jsonLd.push(faqPageLd(faqs));
+---
+<Base title={seo.title} description={seo.description} path={`/visa/${found.slug}`} jsonLd={jsonLd}>
+  <article class="section">
+    <div class="wrap visa-detail">
+      <p class="note"><a href="/visa">Visa services</a> · {who} · Checked {found.lastVerified}</p>
+      <h1><span aria-hidden="true">{found.flag}</span> {seo.h1}</h1>
+      <p><span class:list={['badge', found.category]}>{categoryLabel[found.category]}</span></p>
+      {found.audience !== 'indian-citizens' && (
+        <p class="note">This note is for foreign visitors to India. Takeotrip does not file that visa. Use the official portal cited below.</p>
+      )}
+      {found.service === 'live' && exempt.length > 0 && (
+        <div class="disclaimer-banner">
+          <p><strong>No application for:</strong> {exempt.map((item) => item.name).join('; ')}. Takeotrip does not sell a filing for a stay that needs no visa.</p>
+        </div>
+      )}
+      {found.service === 'live' && filable.length > 0 && (
+        <>
+          <p><a class="btn btn-navy" href={`/visa/${found.slug}/apply`}>Apply for a visa that needs filing</a></p>
+          <p class="note">You apply on Takeotrip. We file with the official channel. Government sites stay as citations below, not as the button.</p>
+        </>
+      )}
+      {found.service === 'soon' && (
+        <p><span class="badge soon">Coming soon</span> Filing is not open for {found.name} yet. The note below is what we have already sourced. Use the enquiry if you want to be told when filing opens. Do not put a passport number in it.</p>
+      )}
+      {found.categoryNote && <p>{found.categoryNote}</p>}
+      <div class="disclaimer-banner">
+        <p>Rules change. Confirm this on the official site before you apply. Takeotrip.com is not a government agency and is not affiliated with {found.name}'s embassy or visa centre.</p>
+      </div>
+      {found.conflicts && <p class="notice"><strong>Official pages disagree.</strong> {found.conflicts}</p>}
+      {found.summary.length === 0 && <p>Verify with official source. We have not copied requirements, fees, or processing times for this country.</p>}
+      {found.summary.map((paragraph) => <p>{paragraph}</p>)}
+      {found.detailLevel === 'official-link-only' && (
+        <p><strong>Verify with official source.</strong> Requirements, documents, fees, and processing times are intentionally blank.</p>
+      )}
+      {found.visaTypes.length > 0 && (
+        <section>
+          <h2>Visa types we could source</h2>
+          <ul>{found.visaTypes.map((type) => <li><strong>{type.name}.</strong> {type.stay ? `Stay: ${type.stay} ` : ''}{type.fee ? `Fee: ${type.fee} ` : ''}{type.detail} {type.needsApplication === false ? 'No Takeotrip application.' : type.needsApplication ? 'Takeotrip can file this.' : ''}</li>)}</ul>
+        </section>
+      )}
+      {found.documents.length > 0 && (
+        <section>
+          <h2>Documents named by the official source</h2>
+          <ul>{found.documents.map((item) => <li>{item}</li>)}</ul>
+        </section>
+      )}
+      {found.processingTime && (
+        <section>
+          <h2>Processing time</h2>
+          <p>{found.processingTime}</p>
+        </section>
+      )}
+      {found.fees && (
+        <section>
+          <h2>Fees</h2>
+          <p>{found.fees.text}</p>
+          <p class="note">{found.fees.currencyNote}</p>
+        </section>
+      )}
+      {found.steps.length > 0 && (
+        <section>
+          <h2>How to apply</h2>
+          <ol>{found.steps.map((step) => <li>{step}</li>)}</ol>
+        </section>
+      )}
+      <section>
+        <h2>Official links</h2>
+        {found.portals.length === 0 && <p>We do not yet have a checked government URL for this country. Use India's Ministry of External Affairs list of foreign missions, then the mission's own site.</p>}
+        <ul>
+          {found.portals.map((portal) => <li><a href={portal.url} rel="noopener noreferrer">{portal.label}</a></li>)}
+          <li><a href="https://www.mea.gov.in/VFFIN.htm" rel="noopener noreferrer">MEA: visa facility for Indian ordinary passports</a></li>
+        </ul>
+        <p class="note">Sources recorded for this page: {found.sourceUrls.join(' · ')}</p>
+      </section>
+    </div>
+  </article>
+  {faqs.length > 0 && <Faq heading={`${found.name} visa for Indians: FAQs`} items={faqs} />}
+  {found.service === 'soon' && (
+    <Enquiry level="h2" form="visa-soon" country={found.name} title="Coming soon — enquire" intro={`Filing for ${found.name} is not open. This form is a question, not a visa application. Do not include a passport number.`} />
+  )}
+</Base>

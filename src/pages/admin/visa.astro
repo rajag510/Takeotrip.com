@@ -1,0 +1,44 @@
+---
+import Base from '../../layouts/Base.astro';
+---
+<Base title="Visa applications" description="Owner-only visa desk." path="/admin/visa" noindex
+  allowThirdPartyMonetization={false}>
+  <section class="section">
+    <div class="wrap" id="visa-admin">
+      <h1>Visa desk</h1>
+      <form id="visa-login" class="form-grid">
+        <div class="field"><label for="admin-email">Email</label><input id="admin-email" name="email" type="email" autocomplete="username" required /></div>
+        <div class="field"><label for="admin-password">Password</label><input id="admin-password" name="password" type="password" autocomplete="current-password" required /></div>
+        <div class="field"><label for="admin-totp">Authenticator code</label><input id="admin-totp" name="totp" inputmode="numeric" autocomplete="one-time-code" required /></div>
+        <p class="hp"><label>Leave blank<input name="website" tabindex="-1" autocomplete="off" /></label></p>
+        <button class="btn btn-navy" type="submit">Sign in</button>
+        <p data-login-error class="form-error" role="alert"></p>
+      </form>
+      <div id="visa-desk" hidden>
+        <p class="note">Signed in as <span data-email></span>. <button type="button" data-logout>Sign out</button></p>
+        <div class="form-grid">
+          <div class="field"><label for="filter-status">Status</label>
+            <select id="filter-status">
+              <option value="">All</option>
+              <option>submitted</option>
+              <option>under_review</option>
+              <option>documents_needed</option>
+              <option>applied_to_embassy</option>
+              <option>processing</option>
+              <option>approved</option>
+              <option>rejected</option>
+              <option>completed</option>
+            </select>
+          </div>
+          <div class="field"><label for="filter-q">Search</label><input id="filter-q" placeholder="Reference or email" /></div>
+        </div>
+        <div data-list></div>
+        <article data-detail hidden class="visa-detail"></article>
+      </div>
+    </div>
+  </section>
+  <script>
+    import { bootVisaAdmin } from '../../scripts/visa-admin';
+    bootVisaAdmin();
+  </script>
+</Base>

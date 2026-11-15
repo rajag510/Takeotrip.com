@@ -1,0 +1,22 @@
+---
+import Base from '../../layouts/Base.astro';
+import Enquiry from '../../components/Enquiry.astro';
+---
+<Base title="Thailand tour package" description="A Bangkok and beach outline you can enquire about. No package price is published. Visa rules sit on the Thailand page." path="/holidays/thailand-tour-package">
+  <section class="section">
+    <div class="wrap prose">
+      <p class="note"><a href="/holidays">Plan a holiday</a></p>
+      <h1>Thailand tour package</h1>
+      <p>Takeotrip does not sell a priced package on this page. The outline below is the shape people ask for. Flights, hotels, and the visa are separate decisions, and each price belongs to the airline, the hotel, or the government.</p>
+      <h2>A usual first trip</h2>
+      <ol>
+        <li>Fly into Bangkok. Two or three nights in Sukhumvit or by the river is enough for the palace and one market.</li>
+        <li>Add a beach if the holiday is a week. Phuket and Krabi are the names people use. The transfer is a flight or a long road day. Say which you will accept.</li>
+        <li>Read <a href="/visa/thailand">Thailand visa from India</a> before you lock non-refundable hotels. A 30-day tourism stay may need no visa. A longer stay does.</li>
+      </ol>
+      <h2>What to send</h2>
+      <p>City of departure, month, number of travellers, and whether you want only Bangkok or a beach as well. We reply with questions, not a fake “starting from” fare.</p>
+    </div>
+  </section>
+  <Enquiry level="h2" form="thailand-package-enquiry" country="Thailand" title="Enquire about a Thailand tour" intro="This is a request for a quote later, not a booking. Leave out passport numbers." />
+</Base>

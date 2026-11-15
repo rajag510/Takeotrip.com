@@ -1,0 +1,262 @@
+---
+import '../styles/global.css';
+import '../styles/motion.css';
+import '../styles/tools.css';
+import '../styles/chrome.css';
+import Logo from '../components/Logo.astro';
+import { contact, payments } from '../data/site';
+import { visibleSocials } from '../data/social';
+import SocialIcons from '../components/SocialIcons.astro';
+import { contactEmail, siteOrigin } from '../lib/env';
+import { brandTitle, breadcrumbList, driveAllowed } from '../lib/seo';
+import Icon from '../components/Icon.astro';
+
+interface Props {
+  title: string;
+  description: string;
+  path?: string;
+  noindex?: boolean;
+  image?: string;
+  jsonLd?: Record<string, unknown>[];
+  preloadHero?: boolean;
+  /** Travelpayouts Drive. Off on admin, visa apply, and the status tracker. */
+  allowThirdPartyMonetization?: boolean;
+  /** motion matches the homepage preview. tools matches the travel-tools preview. */
+  chrome?: 'site' | 'motion' | 'tools';
+}
+const { title, description, path = Astro.url.pathname, noindex = false, image = '/og.png', jsonLd = [], preloadHero = false, allowThirdPartyMonetization = true, chrome = 'site' } = Astro.props;
+const showDrive = driveAllowed(path, allowThirdPartyMonetization);
+const helpDigits = (process.env.WHATSAPP_NUMBER || '').replace(/\D/g, '');
+const phoneDigits = (process.env.WHATSAPP_NUMBER || process.env.CONTACT_PHONE || '').replace(/\D/g, '');
+const showPhone = phoneDigits.length >= 8;
+const showHelp = helpDigits.length >= 8 && driveAllowed(path, true);
+const helpHref = `https://wa.me/${helpDigits}?text=${encodeURIComponent('Hello, I have a question about a trip on Takeotrip.')}`;
+const origin = siteOrigin(Astro.site);
+const canonical = new URL(path, `${origin}/`).toString();
+const fullTitle = brandTitle(title);
+const publishedEmail = contactEmail();
+const organization: Record<string, unknown> = {
+  '@type': 'Organization',
+  '@id': `${origin}/#organization`,
+  name: 'Takeotrip.com',
+  url: origin,
+  logo: `${origin}/brand/logo-color.png`,
+  founder: { '@type': 'Person', name: 'Raja' },
+};
+if (publishedEmail) organization.email = publishedEmail;
+const alreadyHasCrumbs = jsonLd.some((node) => node['@type'] === 'BreadcrumbList');
+const crumbs = path !== '/' && !alreadyHasCrumbs ? breadcrumbList(path, origin, title) : null;
+const graph = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    organization,
+    {
+      '@type': 'WebSite',
+      '@id': `${origin}/#website`,
+      name: 'Takeotrip.com',
+      url: origin,
+      publisher: { '@id': `${origin}/#organization` },
+      inLanguage: 'en-IN',
+    },
+    ...jsonLd,
+    ...(crumbs ? [crumbs] : []),
+  ],
+};
+const json = JSON.stringify(graph).replace(/</g, '\\u003c');
+const inbox = contactEmail();
+const here = path.split('?')[0].replace(/\/$/, '') || '/';
+function navCurrent(href: string): 'page' | undefined {
+  if (href.includes('#')) return undefined;
+  const target = href.replace(/\/$/, '') || '/';
+  if (target === '/') return here === '/' ? 'page' : undefined;
+  return here === target || here.startsWith(`${target}/`) ? 'page' : undefined;
+}
+const links = [
+  ['Flights', '/flights'],
+  ['Hotels', '/hotels'],
+  ['Holidays', '/holidays'],
+  ['Visa', '/visa'],
+];
+const previewLinks = [
+  ['Flights', '/flights'],
+  ['Hotels', '/hotels'],
+  ['Visa', '/visa'],
+  ['Travel tools', '/currency-converter'],
+];
+const toolPaths = ['/currency-converter', '/trip-budget-calculator', '/flight-' + 'status', '/tracker', '/visa-map', '/flights/dates'];
+function linkActive(href: string): boolean {
+  if (href === '/flights') return (here === '/' || here === '/flights' || here.startsWith('/flights/')) && !toolPaths.includes(here);
+  if (href === '/currency-converter') return toolPaths.some((item) => here === item || here.startsWith('/tools/'));
+  return here === href || here.startsWith(`${href}/`);
+}
+---
+<!doctype html>
+<html lang="en-IN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    {chrome === 'site' ? (
+      <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Manrope:wght@600;700&display=swap" />
+    ) : (
+      <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Manrope:wght@500;600;700;800&display=swap" />
+    )}
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {noindex && <meta name="robots" content="noindex, follow" />}
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={new URL(image, origin).toString()} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={fullTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={new URL(image, origin).toString()} />
+    <meta name="theme-color" content="#1A1F71" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/brand/favicon-32.png" />
+    <link rel="apple-touch-icon" href="/brand/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    {preloadHero && <link rel="preload" as="image" href="/images/hero-768.avif" type="image/avif" media="(max-width: 800px)" fetchpriority="high" />}
+    <slot name="head" />
+    <script type="application/ld+json" set:html={json} />
+  </head>
+  <body class={chrome === 'site' ? undefined : `chrome-${chrome}`}>
+    <a class="skip" href="#main">Skip to content</a>
+    <div class={chrome === 'site' ? 'topbar' : 'dtop'}>
+      <div class={chrome === 'site' ? 'wrap topbar-inner' : 'dtopin'}>
+        {chrome !== 'site' && <span>Travel planning made easier</span>}
+        {chrome !== 'site' && <span>{showPhone ? `+${phoneDigits}` : 'Fares are cached and can change'}</span>}
+        <div class="top-contact" hidden={chrome !== 'site'}>
+          {contact.placeholder ? (
+            <span class="placeholder-tag" title="Placeholder. Edit src/data/site.ts">{contact.email}</span>
+          ) : (
+            <a href={`mailto:${contact.email}`}>{contact.email}</a>
+          )}
+          {showPhone && <a href={`tel:+${phoneDigits}`}>{`+${phoneDigits}`}</a>}
+          {inbox && <a href={`mailto:${inbox}`}>{inbox}</a>}
+        </div>
+        <div class="top-contact" hidden={chrome !== 'site'}>
+          {visibleSocials().map((item) => <a href={item.href}>{item.name}</a>)}
+        </div>
+      </div>
+    </div>
+    {chrome === 'site' ? (
+      <header class="site-header">
+        <div class="wrap header-inner">
+          <a class="brand-link" href="/"><Logo height={32} /></a>
+          <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+          <nav id="site-nav" class="nav" aria-label="Primary">
+            {links.map(([label, href]) => <a href={href} aria-current={navCurrent(href)}>{label}</a>)}
+          </nav>
+        </div>
+      </header>
+    ) : (
+      <header class={chrome === 'tools' ? 'dhead' : 'dnav'}>
+        <div class="dnavin">
+          <a class="dbrand" href="/">takeotrip<span>.com</span></a>
+          <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+          <nav id="site-nav" class="dlinks" aria-label="Primary">
+            {previewLinks.map(([label, href]) => <a href={href} class={linkActive(href) ? 'active' : undefined}>{label}</a>)}
+          </nav>
+        </div>
+      </header>
+    )}
+    <main id="main">
+      <slot />
+    </main>
+    <footer class="site-footer">
+      <div class="wrap footer-grid">
+        <div>
+          <a class="footer-logo" href="/"><Logo variant="white" height={28} loading="lazy" /></a>
+          <p>Smart flight search, transparent fares. Booking happens on Aviasales or the airline.</p>
+          <SocialIcons />
+        </div>
+        <div>
+          <h2>Company</h2>
+          <ul>
+            <li><a href="/about">About</a></li>
+            <li><a href="/blog">Blog</a></li>
+            <li><a href="/corporate">Corporate travel</a></li>
+            <li><a href="/resources">Content guide</a></li>
+            <li><a href="/privacy">Privacy</a></li>
+            <li><a href="/terms">Terms</a></li>
+            <li><a href="/disclosure">Affiliate disclosure</a></li>
+            <li><a href="/flight-status">Check flight status</a></li>
+            <li><a href="/currency-converter">Currency converter</a></li>
+            <li><a href="/visa-map">Visa map</a></li>
+            <li><a href="/trip-budget-calculator">Trip budget</a></li>
+            <li><a href="/guides/baggage-web-check-in">Baggage and check-in</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Top destinations</h2>
+          <ul>
+            <li><a href="/flights/delhi-to-dubai">Delhi to Dubai</a></li>
+            <li><a href="/flights/mumbai-to-london">Mumbai to London</a></li>
+            <li><a href="/flights/delhi-to-new-york">Delhi to New York</a></li>
+            <li><a href="/flights/bengaluru-to-singapore">Bengaluru to Singapore</a></li>
+            <li><a href="/flights/delhi-to-goa">Delhi to Goa</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Updates</h2>
+          <form name="newsletter" method="POST" data-netlify="true" netlify-honeypot="bot-field">
+            <input type="hidden" name="form-name" value="newsletter" />
+            <p class="hp"><label>Leave blank<input name="bot-field" /></label></p>
+            <label for="news-email">Fare notes by email</label>
+            <input id="news-email" name="email" type="email" required autocomplete="email" />
+            <button class="btn btn-white" type="submit">Join</button>
+          </form>
+        </div>
+      </div>
+      {payments.enabled && (
+        <div class="wrap">
+          <p>{payments.label}: {payments.marks.join(' · ')}</p>
+        </div>
+      )}
+      <div class="wrap legal">
+        <p>Airline, hotel, and payment names are trademarks of their owners. Takeotrip.com is not affiliated with them unless a partnership is stated here. Fares are cached and can change. <a href="/disclosure">Affiliate disclosure</a>.</p>
+        <p>Photos are credited in IMAGE_CREDITS.md.</p>
+      </div>
+    </footer>
+    <div class="dialog" id="alert-dialog" hidden>
+      <div class="dialog-card" role="dialog" aria-modal="true" aria-labelledby="alert-title">
+        <h2 id="alert-title">Fare alerts</h2>
+        <p id="alert-intro">A cached fare check for one route. Not a live price, and not a booking.</p>
+        <form id="alert-form">
+          <p class="hp"><label>Leave blank<input name="website" tabindex="-1" autocomplete="off" /></label></p>
+          <div class="field"><label for="alert-from">From</label><input id="alert-from" name="origin" required placeholder="DEL" maxlength="40" /></div>
+          <div class="field"><label for="alert-to">To</label><input id="alert-to" name="destination" required placeholder="DXB" maxlength="40" /></div>
+          <div class="field"><label for="alert-month">Month, optional</label><input id="alert-month" name="month" placeholder="2026-12" maxlength="7" /></div>
+          <div class="field"><label for="alert-price">Target price in INR, optional</label><input id="alert-price" name="targetPrice" inputmode="numeric" maxlength="6" /></div>
+          <div class="field"><label for="alert-email">Email</label><input id="alert-email" name="email" type="email" required maxlength="120" autocomplete="email" /></div>
+          <button class="btn btn-blue" type="submit">Email me a confirm link</button>
+          <button class="btn" type="button" id="alert-close">Not now</button>
+          <p id="alert-status" class="note"></p>
+        </form>
+      </div>
+    </div>
+    <script>
+      import { bootUi } from '../scripts/ui';
+      import { bootAlerts } from '../scripts/alerts';
+      import { bootMotion } from '../scripts/boot';
+      bootUi();
+      bootAlerts();
+      bootMotion();
+    </script>
+    {showHelp && <a class="help-wa" href={helpHref} target="_blank" rel="noopener noreferrer">WhatsApp help</a>}
+    {showDrive && <script is:inline nowprocket data-noptimize="1" data-cfasync="false" data-wpfc-render="false" seraph-accel-crit="1" data-no-defer="1" data-cmp-ab="2">
+  (function () {
+      var script = document.createElement("script");
+      script.async = 1;
+      script.setAttribute("data-cmp-ab","2");
+      script.src = 'https://tpembars.com/Mzc3NjYy.js?t=377662';
+      document.head.appendChild(script);
+  })();
+</script>}
+  </body>
+</html>

@@ -1,0 +1,15 @@
+---
+import Base from '../../layouts/Base.astro';
+---
+<Base title="Currency tool moved" description="The currency converter now lives on its own page. This address only forwards you there." path="/tools/currency" noindex>
+  <meta slot="head" http-equiv="refresh" content="0;url=/currency-converter" />
+  <section class="section">
+    <div class="wrap">
+      <h1>Currency converter has moved</h1>
+      <p><a href="/currency-converter">Open the currency converter</a>. Rates still come from the European Central Bank via Frankfurter.</p>
+    </div>
+  </section>
+</Base>
+<script is:inline>
+  location.replace('/currency-converter');
+</script>

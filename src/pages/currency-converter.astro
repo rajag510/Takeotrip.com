@@ -1,0 +1,227 @@
+---
+import Base from '../layouts/Base.astro';
+import Faq from '../components/Faq.astro';
+import { currencyFaqs, faqPageLd } from '../lib/faq';
+import { dispatch } from '../lib/handlers';
+
+const fx = await dispatch('/api/fx');
+const fxBody = fx.status === 200 && fx.body && typeof fx.body === 'object' ? fx.body as { ratesPerInr?: Record<string, number> } : {};
+const rates = fxBody.ratesPerInr;
+const usdPerInr = rates?.USD;
+const opening = typeof usdPerInr === 'number' && usdPerInr > 0
+  ? `₹10,000 ≈ $${new Intl.NumberFormat('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(10000 * usdPerInr)}`
+  : 'Reference rates are unavailable right now.';
+const pairLine = typeof usdPerInr === 'number' && usdPerInr > 0
+  ? `1 INR = ${usdPerInr.toFixed(4)} USD · 1 USD = ₹${(1 / usdPerInr).toFixed(2)}`
+  : '';
+---
+<Base title="INR currency converter" description="Convert rupees with European Central Bank reference rates. Updated on business days, not a bank buying rate." path="/currency-converter" chrome="tools" jsonLd={[faqPageLd(currencyFaqs)]}>
+  <div class="tools-view">
+    <section class="hero">
+      <div class="wrap">
+        <span class="eyebrow">TRAVEL TOOLS</span>
+        <h1>Plan the details. Enjoy the trip.</h1>
+        <p>A calmer place to check travel money, destination weather and flight updates. Reference rates come from the European Central Bank through Frankfurter, once each business day. They are not a bank buying rate.</p>
+      </div>
+    </section>
+    <div class="wrap">
+      <div class="layout" id="tools">
+        <form class="card" id="page-fx">
+          <div class="card-head">
+            <div>
+              <span class="mini-label">CURRENCY CONVERTER</span>
+              <h2>Know what your money could cover</h2>
+              <p class="sub">A quick estimate before you travel.</p>
+            </div>
+            <span class="preview-tag"><i class="dot" data-fx-dot></i><span data-fx-fresh-text>{typeof usdPerInr === 'number' ? 'Latest available' : 'Rates unavailable'}</span></span>
+          </div>
+          <div class="fields">
+            <div class="field">
+              <label for="fx-amount">YOU SEND</label>
+              <input class="input amount" id="fx-amount" name="amount" type="number" inputmode="decimal" min="0" step="any" value="10000" required />
+            </div>
+            <div class="field fx-picker" data-fx-picker="from">
+              <label id="fx-from-label">FROM</label>
+              <button class="input fx-picker-btn" type="button" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="fx-from-label">
+                <span data-fx-flag aria-hidden="true">🇮🇳</span>
+                <span><strong data-fx-code>INR</strong><small data-fx-name>Indian rupee</small></span>
+              </button>
+              <div class="fx-picker-pop" hidden>
+                <input id="fx-from-search" type="search" placeholder="Search currency" aria-label="Search from currency" />
+                <ul role="listbox" aria-label="From currency"></ul>
+              </div>
+              <input type="hidden" name="from" value="INR" />
+            </div>
+            <button class="swap" type="button" data-fx-swap aria-label="Swap currencies">⇄</button>
+            <div class="field fx-picker" data-fx-picker="to">
+              <label id="fx-to-label">TO</label>
+              <button class="input fx-picker-btn" type="button" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="fx-to-label">
+                <span data-fx-flag aria-hidden="true">🇺🇸</span>
+                <span><strong data-fx-code>USD</strong><small data-fx-name>US dollar</small></span>
+              </button>
+              <div class="fx-picker-pop" hidden>
+                <input id="fx-to-search" type="search" placeholder="Search currency" aria-label="Search to currency" />
+                <ul role="listbox" aria-label="To currency"></ul>
+              </div>
+              <input type="hidden" name="to" value="USD" />
+            </div>
+          </div>
+          <div class="result">
+            <div>
+              <small>ESTIMATED CONVERSION · ECB REFERENCE</small>
+              <strong data-fx-result>{opening}</strong>
+            </div>
+            <button class="copy" type="button" id="fx-copy">Copy result</button>
+          </div>
+          <p class="pair"><span data-fx-pair>{pairLine}</span> <span data-fx-forward></span> <span data-fx-back></span></p>
+          <div class="quick">
+            <button type="button" data-pair="USD,INR">USD → INR</button>
+            <button type="button" data-pair="EUR,INR">EUR → INR</button>
+            <button type="button" data-pair="GBP,INR">GBP → INR</button>
+            <button type="button" data-pair="AED,INR">AED → INR</button>
+          </div>
+          <p class="note" data-fx-meta>Reference rates for planning. Your bank or card may use a different rate.</p>
+          <p class="status-error" data-fx-error role="alert"></p>
+        </form>
+        <div class="side">
+          <section class="card" aria-label="Destination weather">
+            <div class="card-head">
+              <div><span class="mini-label">DESTINATION WEATHER</span><h2>Pack for the forecast</h2></div>
+              <span class="preview-tag"><i class="dot"></i>Open-Meteo</span>
+            </div>
+            <form id="weather-form">
+              <div class="lookup">
+                <input class="input" id="weather-place" name="place" value="Tokyo" aria-label="City for the forecast" />
+                <button class="btn" type="submit">Look up</button>
+              </div>
+            </form>
+            <div id="weather-out" aria-live="polite"><p class="note">Loading the forecast…</p></div>
+            <p class="note">Forecast data by <a href="https://open-meteo.com/">Open-Meteo</a>. If the service does not respond, no weather is shown.</p>
+          </section>
+          <section class="card" aria-label="Flight status">
+            <div class="card-head">
+              <div><span class="mini-label">FLIGHT STATUS</span><h2>Check before you leave</h2></div>
+              <span class="preview-tag"><i class="dot"></i>Airline site</span>
+            </div>
+            <form id="tools-status">
+              <div class="lookup">
+                <input class="input" id="tools-flight" name="flight" placeholder="Flight number · e.g. 6E 203" aria-label="Flight number" required />
+                <button class="btn" type="submit">Check</button>
+              </div>
+              <input type="date" id="tools-date" name="date" required />
+            </form>
+            <div id="tools-status-out" aria-live="polite"></div>
+            <p class="note">Takeotrip opens the airline's official status page. It does not report a gate or an on-time label of its own. <a href="/flight-status">Full flight status form</a>.</p>
+          </section>
+        </div>
+      </div>
+      <section class="two">
+        <article class="card status-card">
+          <span class="mini-label">CAR RENTAL</span>
+          <h2>Keep the page useful if a widget is blocked</h2>
+          <p class="sub">The rental search lives on the homepage. The booking partner handles availability and payment.</p>
+          <div class="fallback">
+            <strong style="color:var(--navy)">Need a car at your destination?</strong>
+            <p>Compare available rental cars from the homepage search. Takeotrip does not hold cars.</p>
+            <a class="btn" href="/?panel=cars#search">Browse car rentals</a>
+          </div>
+        </article>
+        <article class="card routes">
+          <div class="section-title">
+            <div><span class="mini-label">POPULAR ROUTES</span><h2>Useful shortcuts, not a long list</h2></div>
+            <span class="sub">No fare on this card</span>
+          </div>
+          <div class="route-row">
+            <a class="route" href="/flights/delhi-to-dubai"><strong>Delhi → Dubai</strong><span>See the route page</span></a>
+            <a class="route" href="/flights/mumbai-to-london"><strong>Mumbai → London</strong><span>See the route page</span></a>
+            <a class="route" href="/flights/bengaluru-to-singapore"><strong>Bengaluru → Singapore</strong><span>See the route page</span></a>
+            <a class="route" href="/flights/delhi-to-bangkok"><strong>Delhi → Bangkok</strong><span>See the route page</span></a>
+          </div>
+          <p class="note">Fares are on the route page, labelled sample or cached. This list does not invent a price.</p>
+        </article>
+      </section>
+    </div>
+  </div>
+  <section class="section">
+    <div class="wrap">
+      <h2>Ten currencies against the rupee</h2>
+      <p class="lead">Dollar, euro, pound, Singapore dollar, baht, ringgit, Australian dollar, Canadian dollar, and yen come from the ECB set. The dirham is derived from the Central Bank of the UAE rate of 3.6725 dirhams per dollar. Click a card to load it.</p>
+      <div class="fx-board" data-fx-board>
+        {Array.from({ length: 10 }, () => (
+          <article class="fx-card fx-skeleton" aria-hidden="true">
+            <span class="fx-skel"></span>
+            <span class="fx-skel fx-skel-lg"></span>
+          </article>
+        ))}
+      </div>
+      <p class="note">A change is the move in rupees for one unit, versus the previous ECB date in the same response. If that date is missing, no change is shown. The dirham has no ECB row, so its card does not show a change.</p>
+    </div>
+  </section>
+  <Faq heading="Currency converter questions" items={currencyFaqs} />
+</Base>
+<script>
+  import { bootFx } from '../scripts/fx-ui';
+  import { buildStatusSearch, localIso } from '../lib/flight-status';
+  bootFx();
+  const date = document.querySelector<HTMLInputElement>('#tools-date');
+  if (date) date.value = localIso();
+  document.querySelector('#fx-copy')?.addEventListener('click', async () => {
+    const text = document.querySelector('[data-fx-result]')?.textContent || '';
+    if (!text || text === 'Loading…') return;
+    try { await navigator.clipboard.writeText(text); } catch { /* clipboard can be blocked */ }
+  });
+  document.querySelectorAll<HTMLButtonElement>('[data-pair]').forEach((button) => {
+    button.addEventListener('click', () => {
+      const [from, to] = (button.dataset.pair || '').split(',');
+      const form = document.querySelector<HTMLFormElement>('#page-fx');
+      const fromInput = form?.querySelector<HTMLInputElement>('input[name="from"]');
+      const toInput = form?.querySelector<HTMLInputElement>('input[name="to"]');
+      const amount = form?.querySelector<HTMLInputElement>('input[name="amount"]');
+      if (!fromInput || !toInput || !amount) return;
+      fromInput.value = from;
+      toInput.value = to;
+      amount.dispatchEvent(new Event('input', { bubbles: true }));
+    });
+  });
+  const weatherCodes: Record<number, string> = { 0: 'Clear', 1: 'Mainly clear', 2: 'Partly cloudy', 3: 'Overcast', 45: 'Fog', 48: 'Fog', 51: 'Drizzle', 61: 'Rain', 63: 'Rain', 65: 'Heavy rain', 71: 'Snow', 80: 'Showers', 95: 'Thunderstorm' };
+  async function loadWeather(name: string) {
+    const out = document.querySelector('#weather-out');
+    if (!out) return;
+    out.textContent = 'Loading the forecast…';
+    try {
+      const geo = await fetch(`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(name)}&count=1`);
+      const found = await geo.json() as { results?: { name: string; country?: string; latitude: number; longitude: number }[] };
+      const place = found.results?.[0];
+      if (!place) { out.textContent = 'No forecast is shown. That place was not found.'; return; }
+      const forecast = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${place.latitude}&longitude=${place.longitude}&daily=weather_code,temperature_2m_max,temperature_2m_min&timezone=auto&forecast_days=3`);
+      const data = await forecast.json() as { daily?: { time: string[]; weather_code: number[]; temperature_2m_max: number[]; temperature_2m_min: number[] } };
+      const daily = data.daily;
+      if (!daily?.time?.length) { out.textContent = 'No forecast is shown. The weather service did not return a daily forecast.'; return; }
+      const summary = weatherCodes[daily.weather_code[0]] || 'Forecast';
+      const days = daily.time.map((day, index) => {
+        const label = index === 0 ? 'TODAY' : new Date(`${day}T00:00:00`).toLocaleDateString('en-IN', { weekday: 'short' }).toUpperCase();
+        return `<div class="day">${label}<strong>${Math.round(daily.temperature_2m_max[index])}° / ${Math.round(daily.temperature_2m_min[index])}°</strong></div>`;
+      }).join('');
+      out.innerHTML = `<div class="weather-top"><div><div class="place">${place.name.toUpperCase()}${place.country ? ` · ${place.country.toUpperCase()}` : ''}</div><div class="temp">${Math.round(daily.temperature_2m_max[0])}°</div><div class="sub">${summary}</div></div></div><div class="forecast">${days}</div>`;
+    } catch {
+      out.textContent = 'No forecast is shown. The weather service did not respond.';
+    }
+  }
+  const weatherForm = document.querySelector<HTMLFormElement>('#weather-form');
+  weatherForm?.addEventListener('submit', (event) => {
+    event.preventDefault();
+    const name = new FormData(weatherForm).get('place');
+    if (typeof name === 'string' && name.trim()) void loadWeather(name.trim());
+  });
+  void loadWeather('Tokyo');
+  document.querySelector<HTMLFormElement>('#tools-status')?.addEventListener('submit', (event) => {
+    event.preventDefault();
+    const flight = document.querySelector<HTMLInputElement>('#tools-flight')?.value || '';
+    const when = document.querySelector<HTMLInputElement>('#tools-date')?.value || localIso();
+    const out = document.querySelector('#tools-status-out');
+    const result = buildStatusSearch({ airline: '', flight, date: when, today: localIso() });
+    if (!out) return;
+    if (!result.ok) { out.textContent = result.message; return; }
+    out.innerHTML = `<div class="flight"><div><strong>${result.plan.link.name} ${result.plan.link.flight}</strong><small>Opens the airline's official status page. Not a Takeotrip status.</small></div><a class="btn" href="${result.plan.link.href}" target="_blank" rel="noopener">Open</a></div>`;
+  });
+</script>

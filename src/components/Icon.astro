@@ -1,0 +1,10 @@
+---
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+interface Props { name: string; }
+const { name } = Astro.props;
+const allowed = new Set(['radar', 'arrow-left-right', 'shield-check', 'book-open', 'id-card', 'plane']);
+const file = allowed.has(name) ? name : 'plane';
+const svg = readFileSync(join(process.cwd(), 'public/icons', `${file}.svg`), 'utf8');
+---
+<span class="icon" set:html={svg} />

@@ -1,0 +1,99 @@
+---
+import Base from '../layouts/Base.astro';
+import Faq from '../components/Faq.astro';
+import worldMap from '../data/visa/world-map.svg?raw';
+import { categoryLabel, visaCountries, type VisaCategory } from '../lib/visa';
+import { faqPageLd, visaMapFaqs } from '../lib/faq';
+
+const indian = visaCountries
+  .filter((country) => country.audience === 'indian-citizens')
+  .sort((a, b) => a.name.localeCompare(b.name));
+const byIso = new Map(indian.map((country) => [country.iso2, country]));
+let svg = worldMap;
+svg = svg.replace(/<path data-iso="([A-Z]{2})"/g, (_match, iso: string) => {
+  const category = byIso.get(iso)?.category || 'unverified';
+  return `<path data-iso="${iso}" class="map-${category}"`;
+});
+const legend: { id: VisaCategory; label: string; hint: string }[] = [
+  { id: 'visa-free', label: 'Visa-free', hint: 'No visa for the stay in the source note' },
+  { id: 'visa-on-arrival', label: 'Visa on arrival', hint: 'Issued at entry, when the source says so' },
+  { id: 'e-visa', label: 'e-Visa', hint: 'Apply online before travel' },
+  { id: 'visa-required', label: 'Visa required', hint: 'A visa is required before travel' },
+  { id: 'conditional', label: 'Conditional', hint: 'The rule depends on another visa or purpose' },
+  { id: 'unverified', label: 'Check official source', hint: 'We did not assign a category' },
+];
+const counts = Object.fromEntries(legend.map((item) => [item.id, indian.filter((country) => country.category === item.id).length]));
+---
+<Base title="Indian passport visa map" description="Visa-free, visa on arrival, e-visa, and visa required for Indian passports, plus rows we did not guess. Confirm the official source." path="/visa-map" jsonLd={[faqPageLd(visaMapFaqs)]}>
+  <section class="finder">
+    <div class="wrap">
+      <h1>Visa map for Indian passports</h1>
+      <p class="lead">Ordinary Indian passports. Rules change. Confirm with the embassy or immigration site before you travel. Takeotrip is not a government agency.</p>
+      <ul class="map-legend">
+        {legend.map((item) => (
+          <li><span class={`swatch map-${item.id}`}></span><strong>{item.label}</strong> <span class="note">{counts[item.id]} · {item.hint}</span></li>
+        ))}
+      </ul>
+      <div class="world-map" set:html={svg}></div>
+      <p class="note">The map uses the same categories as the list. Countries too small to draw still appear in the list. Grey means we did not guess.</p>
+    </div>
+  </section>
+  <section class="section">
+    <div class="wrap">
+      <h2>Every country in the list</h2>
+      <form class="status-row" id="visa-map-filter">
+        <div class="field"><label for="visa-q">Search</label><input id="visa-q" name="q" type="search" placeholder="Thailand" /></div>
+        <div class="field">
+          <label for="visa-cat">Category</label>
+          <select id="visa-cat" name="category">
+            <option value="">All categories</option>
+            {legend.map((item) => <option value={item.id}>{item.label}</option>)}
+          </select>
+        </div>
+      </form>
+      <p id="visa-map-count" class="note" aria-live="polite">{indian.length} countries</p>
+      <ul class="visa-map-list">
+        {indian.map((country) => (
+          <li id={`iso-${country.iso2}`} data-name={country.name.toLowerCase()} data-cat={country.category}>
+            <a href={`/visa/${country.slug}`}>{country.name}</a>
+            <span class={`pill map-${country.category}`}>{categoryLabel[country.category]}</span>
+            {country.service === 'live' && <span class="note">Filing open</span>}
+            <span class="note">Checked {country.lastVerified}</span>
+            {country.sourceUrls[0] && <a href={country.sourceUrls[0]}>Source</a>}
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+  <Faq heading="Visa map questions" items={visaMapFaqs} />
+</Base>
+<script>
+  const form = document.querySelector<HTMLFormElement>('#visa-map-filter');
+  const rows = [...document.querySelectorAll<HTMLElement>('.visa-map-list li')];
+  const count = document.querySelector('#visa-map-count');
+  const apply = () => {
+    const data = new FormData(form!);
+    const q = String(data.get('q') || '').trim().toLowerCase();
+    const cat = String(data.get('category') || '');
+    let shown = 0;
+    for (const row of rows) {
+      const ok = (!q || (row.dataset.name || '').includes(q)) && (!cat || row.dataset.cat === cat);
+      row.hidden = !ok;
+      if (ok) shown += 1;
+    }
+    if (count) count.textContent = `${shown} countries`;
+    document.querySelectorAll('.world-map path').forEach((path) => {
+      const iso = path.getAttribute('data-iso') || '';
+      const row = document.querySelector(`#iso-${iso}`);
+      path.classList.toggle('map-dim', !!row && (row as HTMLElement).hidden);
+    });
+  };
+  form?.addEventListener('input', apply);
+  form?.addEventListener('change', apply);
+  document.querySelectorAll('.world-map path').forEach((path) => {
+    path.addEventListener('click', () => {
+      const iso = path.getAttribute('data-iso');
+      document.querySelector(`#iso-${iso}`)?.scrollIntoView({ block: 'center' });
+    });
+  });
+</script>

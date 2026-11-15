@@ -1,0 +1,126 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base title="Travel eSIMs" description="Find travel eSIM data plans for Thailand and stay connected abroad. Compare plans and complete purchase with the provider." path="/esim">
+  <section class="esim-hero">
+    <div class="wrap esim-hero-grid">
+      <div>
+        <p class="esim-kicker">Travel eSIMs · Takeotrip</p>
+        <h1>Land connected. Explore freely.</h1>
+        <p>Find a travel data plan before you fly. Search eSIM options for Thailand, check that your phone is compatible, then complete purchase with the provider.</p>
+        <p><a class="btn btn-white" href="#esim-search">Find an eSIM</a> <a class="btn btn-ghost" href="#data-planner">Plan your data</a></p>
+        <p>Plans, coverage, activation and payment are provided by the eSIM seller. Takeotrip does not issue eSIMs.</p>
+      </div>
+      <div>
+        <p class="esim-kicker">Connected abroad</p>
+        <p>Maps, messages, memories.</p>
+      </div>
+    </div>
+  </section>
+  <section class="section" id="esim-search">
+    <div class="wrap">
+      <p class="esim-kicker">Start here</p>
+      <h2>Find a plan for your trip</h2>
+      <p class="lead">Search Thailand eSIM offers, compare the plan details, and follow the provider's instructions to buy and activate.</p>
+      <ol class="esim-steps">
+        <li>Check the countries covered by the plan.</li>
+        <li>Compare data allowance and validity with your itinerary.</li>
+        <li>Confirm your phone model supports eSIM before paying.</li>
+      </ol>
+      <div class="search-card">
+        <p class="note">eSIM Thailand data plans. Choose a plan with the seller.</p>
+        <script is:inline async src="https://tpwdgt.com/content?trs=377662&shmarker=596373.takeotrip&locale=en&country=Thailand&powered_by=true&color_button=%23000263&color_focused=%23000263&secondary=%23FFFFFF&dark=%2311100f&light=%23FFFFFF&special=%23C4C4C4&border_radius=5&plain=true&no_labels=true&promo_id=8588&campaign_id=541" charset="utf-8"></script>
+        <noscript><p>Enable JavaScript to search eSIM plans.</p></noscript>
+        <p class="note">The seller sets plan availability, price, coverage and refund terms. Review these before checkout. Takeotrip may earn a commission; see our <a href="/disclosure">affiliate disclosure</a>.</p>
+      </div>
+    </div>
+  </section>
+  <section class="section" id="data-planner" style="padding-top:0">
+    <div class="wrap">
+      <p class="esim-kicker">A quick trip tool</p>
+      <h2>Estimate how much data to look for</h2>
+      <p class="lead">This is a rough planning estimate, not a plan quote. Your actual use can vary, especially with video, maps and hotspot sharing.</p>
+      <form class="search-card" id="esim-planner">
+        <div class="form-grid form-grid-flight">
+          <div class="field">
+            <label for="esim-days">How many days?</label>
+            <select id="esim-days">
+              <option value="1">1 day</option>
+              <option value="3">3 days</option>
+              <option value="5">5 days</option>
+              <option value="7" selected>7 days</option>
+              <option value="10">10 days</option>
+              <option value="14">14 days</option>
+              <option value="21">21 days</option>
+              <option value="30">30 days</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="esim-usage">How will you use your phone?</label>
+            <select id="esim-usage">
+              <option value="0.5">Light · messages, maps and browsing</option>
+              <option value="1.5" selected>Typical · social apps and regular browsing</option>
+              <option value="3">Heavy · frequent video or hotspot use</option>
+            </select>
+          </div>
+        </div>
+        <div class="esim-estimate" aria-live="polite">
+          <span>Suggested data to compare</span>
+          <strong id="esim-data-result">11 GB</strong>
+          <small>Estimate only. Compare the seller's plan details.</small>
+        </div>
+        <p class="note">The estimate uses a simple daily-use allowance and rounds up to the next whole GB. It does not measure your device's actual usage.</p>
+      </form>
+    </div>
+  </section>
+  <section class="section" style="padding-top:0">
+    <div class="wrap esim-before-grid">
+      <div>
+        <p class="esim-kicker">Before checkout</p>
+        <h2>Three checks before you buy</h2>
+        <ol class="esim-steps">
+          <li><strong>Check your exact phone model.</strong> eSIM support can vary by device version and country.</li>
+          <li><strong>Check network lock status.</strong> Confirm your phone can use another provider's plan.</li>
+          <li><strong>Read the plan terms.</strong> Verify coverage, data, validity, activation steps and refund rules with the seller.</li>
+        </ol>
+        <p><a href="#esim-search">Compare Thailand plans</a></p>
+      </div>
+      <div class="search-card">
+        <h2>One less thing to figure out after landing.</h2>
+        <h3>eSIM travel checklist</h3>
+        <p><strong>When should I install it?</strong> Follow the seller's instructions. Many travel eSIMs can be installed before departure and activated when you arrive; check the plan's start and validity rules.</p>
+        <p><strong>Will my current number still work?</strong> That depends on your phone and carrier settings. Check whether your device supports using your home SIM and travel eSIM together, and review roaming charges with your carrier.</p>
+        <p><strong>Where do I pay?</strong> Checkout, payment, plan support and refunds are handled by the eSIM provider. Takeotrip links you to available offers.</p>
+      </div>
+    </div>
+  </section>
+</Base>
+<style is:global>
+  .esim-hero {
+    background: radial-gradient(circle at 85% 15%, rgba(80, 137, 255, 0.28), transparent 32%), linear-gradient(130deg, #121652 0%, #1a1f71 58%, #263f9b 100%);
+    color: #fff;
+    padding: clamp(3.5rem, 8vw, 6.5rem) 0;
+  }
+  .esim-hero h1, .esim-hero p { color: #fff; }
+  .esim-hero-grid, .esim-before-grid { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: clamp(1.5rem, 4vw, 3.5rem); align-items: center; }
+  .esim-kicker { color: #1a4fbf; letter-spacing: 0.12em; font-size: 0.78rem; font-weight: 700; }
+  .esim-hero .esim-kicker { color: #e5ebff; }
+  .esim-estimate { display: grid; gap: 0.25rem; padding: 1.2rem; border-radius: 20px; background: #fff; }
+  .esim-estimate strong { font-size: 2rem; color: #1a1f71; }
+  .esim-steps { display: grid; gap: 0.8rem; padding-left: 1.1rem; }
+  @media (max-width: 980px) {
+    .esim-hero-grid, .esim-before-grid { grid-template-columns: 1fr; }
+  }
+</style>
+<script>
+  const days = document.querySelector<HTMLSelectElement>('#esim-days');
+  const usage = document.querySelector<HTMLSelectElement>('#esim-usage');
+  const result = document.querySelector('#esim-data-result');
+  const update = () => {
+    if (!days || !usage || !result) return;
+    result.textContent = `${Math.ceil(Number(days.value) * Number(usage.value))} GB`;
+  };
+  days?.addEventListener('change', update);
+  usage?.addEventListener('change', update);
+  update();
+</script>

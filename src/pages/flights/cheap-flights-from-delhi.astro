@@ -1,0 +1,21 @@
+---
+import Base from '../../layouts/Base.astro';
+import { routes } from '../../data/routes';
+const fromDelhi = routes.filter((route) => route.lang === 'en' && route.origin === 'DEL');
+---
+<Base title="Cheap flights from Delhi" description="Cheap flights from Delhi, shown as cached fares in rupees. Compare Dubai, Goa and New York, then buy the ticket on Aviasales." path="/flights/cheap-flights-from-delhi">
+  <section class="section">
+    <div class="wrap prose">
+      <p class="note"><a href="/flights">Online flight tickets</a></p>
+      <h1>Cheap flights from Delhi</h1>
+      <p>Delhi (DEL) is the usual start for a cheap flight out of north India. Takeotrip shows a cached fare for the date on the card. It is not a promise that the same number is still at checkout. A sample badge means the live token is off.</p>
+      <h2>Routes we already cover</h2>
+      <ul>
+        {fromDelhi.map((route) => <li><a href={`/flights/${route.slug}`}>{route.title}</a></li>)}
+      </ul>
+      <h2>How to look</h2>
+      <p>Search your real dates on the <a href="/#search">flight booking form</a>. Midweek departures are often quieter than Friday night, but that is a habit of the market, not a discount we can guarantee. Check baggage before you treat a low fare as the cheapest trip.</p>
+      <p>If the trip is international, read the <a href="/visa">visa for Indians</a> note for that country before you pay for a non-refundable ticket.</p>
+    </div>
+  </section>
+</Base>

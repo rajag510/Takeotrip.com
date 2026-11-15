@@ -1,0 +1,29 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Faq from '../../components/Faq.astro';
+import { readingMinutes } from '../../lib/format';
+import { blogFaqs, faqPageLd } from '../../lib/faq';
+const posts = (await getCollection('blog')).filter((post) => !post.data.draft).sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+---
+<Base title="Takeotrip Blog: Travel tips and route guides" description="Takeotrip Blog: travel tips and route guides in English. No invented fare averages." path="/blog"
+  jsonLd={[faqPageLd(blogFaqs)]}
+>
+  <section class="section">
+    <div class="wrap">
+      <h1>Takeotrip Blog: Travel tips and route guides</h1>
+      <p class="lead">Travel tips and route guides in English. No invented fare averages.</p>
+      <div class="deals">
+        {posts.map((post) => (
+          <a class="post-card" href={`/blog/${post.id}`} style="padding:1rem;text-decoration:none;color:inherit">
+            <p class="note">{post.data.category}</p>
+            <h2>{post.data.title}</h2>
+            <p>{post.data.description}</p>
+            <p class="note">{readingMinutes(post.body || '')} min · {post.data.author}</p>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+  <Faq heading="Takeotrip Blog: FAQs" items={blogFaqs} />
+</Base>

@@ -1,0 +1,146 @@
+---
+import Base from '../layouts/Base.astro';
+import Faq from '../components/Faq.astro';
+import { budgetFaqs, faqPageLd } from '../lib/faq';
+import { addDays, defaultDepart } from '../lib/format';
+const depart = defaultDepart();
+const back = addDays(depart, 4);
+---
+<Base title="Plan a trip budget" description="Add a cached flight fare to hotel, food, and local amounts you can edit. Illustrative defaults are not quotes." path="/trip-budget-calculator" jsonLd={[faqPageLd(budgetFaqs)]}>
+  <section class="finder">
+    <div class="wrap">
+      <h1>Trip budget calculator</h1>
+      <p class="lead">The flight line is a cached Travelpayouts fare when the server has a token, or a labelled sample when it does not. Hotel, food, and local transport start as illustrative amounts you can change. This is not a quote.</p>
+      <form class="search-card" id="budget-form">
+        <div class="form-grid form-grid-flight">
+          <div class="field" data-autocomplete><label for="bud-from">From</label><input id="bud-from" name="origin" required value="Delhi (DEL)" autocomplete="off" /><ul role="listbox" hidden></ul></div>
+          <div class="field" data-autocomplete><label for="bud-to">To</label><input id="bud-to" name="destination" required value="Dubai (DXB)" autocomplete="off" /><ul role="listbox" hidden></ul></div>
+          <div class="field"><label for="bud-depart">Depart</label><input id="bud-depart" name="depart" type="date" required value={depart} /></div>
+          <div class="field"><label for="bud-return">Return</label><input id="bud-return" name="return" type="date" required value={back} /></div>
+        </div>
+        <div class="form-grid form-grid-hotel">
+          <div class="field"><label for="bud-people">Travellers</label><input id="bud-people" name="travellers" type="number" min="1" max="9" value="2" required /></div>
+          <div class="field"><label for="bud-rooms">Rooms</label><input id="bud-rooms" name="rooms" type="number" min="1" max="9" value="1" required /></div>
+          <div class="field">
+            <label for="bud-style">Travel style</label>
+            <select id="bud-style" name="style">
+              <option value="budget">Budget</option>
+              <option value="mid" selected>Mid</option>
+              <option value="premium">Premium</option>
+            </select>
+          </div>
+          <button class="btn btn-blue" type="submit">Estimate</button>
+        </div>
+        <p class="note">Style fills the three illustrative boxes. Change them after if you want. They are not city prices.</p>
+        <div class="form-grid form-grid-hotel">
+          <div class="field"><label for="bud-fare">Flight per adult, INR</label><input id="bud-fare" name="fare" type="number" min="0" value="0" /></div>
+          <div class="field"><label for="bud-hotel">Hotel per room per night, INR</label><input id="bud-hotel" name="hotel" type="number" min="0" value="6000" /></div>
+          <div class="field"><label for="bud-food">Food per person per night, INR</label><input id="bud-food" name="food" type="number" min="0" value="1800" /></div>
+          <div class="field"><label for="bud-local">Local transport per person per night, INR</label><input id="bud-local" name="local" type="number" min="0" value="800" /></div>
+        </div>
+        <p class="status-error" id="bud-error" role="alert"></p>
+        <div id="bud-out" aria-live="polite"></div>
+      </form>
+    </div>
+  </section>
+  <Faq heading="Trip budget questions" items={budgetFaqs} />
+</Base>
+<script>
+  import { initPlaces } from '../scripts/places-ui';
+  import { parsePlaceCode, placeByCode } from '../lib/places';
+  import { STYLE_DEFAULTS, budgetInInr, nightsBetween, roomsFor, toCurrency, COUNTRY_CURRENCY, type TravelStyle } from '../lib/budget';
+  import { formatMoney } from '../lib/format';
+  initPlaces(document);
+  const form = document.querySelector<HTMLFormElement>('#budget-form');
+  const error = document.querySelector<HTMLElement>('#bud-error');
+  const out = document.querySelector<HTMLElement>('#bud-out');
+  const style = document.querySelector<HTMLSelectElement>('#bud-style');
+  const rooms = document.querySelector<HTMLInputElement>('#bud-rooms');
+  const people = document.querySelector<HTMLInputElement>('#bud-people');
+  function applyStyle() {
+    const key = (style?.value || 'mid') as TravelStyle;
+    const defaults = STYLE_DEFAULTS[key] || STYLE_DEFAULTS.mid;
+    const hotel = form?.querySelector<HTMLInputElement>('[name="hotel"]');
+    const food = form?.querySelector<HTMLInputElement>('[name="food"]');
+    const local = form?.querySelector<HTMLInputElement>('[name="local"]');
+    if (hotel) hotel.value = String(defaults.hotelPerRoom);
+    if (food) food.value = String(defaults.foodPerPerson);
+    if (local) local.value = String(defaults.localPerPerson);
+    if (rooms && people) rooms.value = String(roomsFor(Number(people.value || 1)));
+  }
+  style?.addEventListener('change', applyStyle);
+  people?.addEventListener('change', () => { if (rooms) rooms.value = String(roomsFor(Number(people.value || 1))); });
+  form?.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    if (!form || !out || !error) return;
+    error.textContent = '';
+    out.replaceChildren();
+    const data = new FormData(form);
+    const origin = parsePlaceCode(String(data.get('origin') || ''));
+    const destination = parsePlaceCode(String(data.get('destination') || ''));
+    const depart = String(data.get('depart') || '');
+    const ret = String(data.get('return') || '');
+    const travellers = Number(data.get('travellers') || 1);
+    const nightCount = nightsBetween(depart, ret);
+    if (!origin || !destination || origin === destination || nightCount === null) {
+      error.textContent = 'Choose two different cities and a return date after departure.';
+      return;
+    }
+    out.textContent = 'Looking up a cached fare…';
+    const params = new URLSearchParams({ origin, destination, depart, return: ret, adults: '1', currency: 'INR', trip: 'round', subid: 'takeotrip-budget' });
+    const response = await fetch(`/api/flights?${params}`);
+    const body = await response.json() as { source?: string; results?: { price?: number }[]; disclaimer?: string; message?: string };
+    const fareInput = form.querySelector<HTMLInputElement>('[name="fare"]');
+    const price = body.results?.[0]?.price;
+    if (fareInput && typeof price === 'number') fareInput.value = String(price);
+    const total = budgetInInr({
+      farePerAdult: Number(fareInput?.value || 0),
+      travellers,
+      nights: nightCount,
+      hotelPerRoom: Number(data.get('hotel') || 0),
+      foodPerPerson: Number(data.get('food') || 0),
+      localPerPerson: Number(data.get('local') || 0),
+      rooms: Number(data.get('rooms') || 1),
+    });
+    out.replaceChildren();
+    if (total === null) {
+      error.textContent = 'Check the amounts. Nights must be between 1 and 60.';
+      return;
+    }
+    const fareLabel = body.source === 'live' ? 'Cached fare' : body.source === 'sample' ? 'Sample fare, not a cached price' : 'No fare returned';
+    const lines = document.createElement('div');
+    lines.className = 'notice';
+    const fare = document.createElement('p');
+    fare.textContent = `${fareLabel}: ${formatMoney(Number(fareInput?.value || 0), 'INR')} per adult × ${travellers}. ${body.disclaimer || ''}`;
+    const stay = document.createElement('p');
+    stay.textContent = `Illustrative hotel, food, and local transport are included at the amounts in the boxes, for ${nightCount} nights. They are not quotes.`;
+    const rupee = document.createElement('p');
+    rupee.className = 'fx-result';
+    rupee.textContent = `Total ${formatMoney(total, 'INR')}`;
+    lines.append(fare, stay, rupee);
+    const place = placeByCode(destination);
+    const code = place ? COUNTRY_CURRENCY[place.countryCode] : undefined;
+    if (code && code !== 'INR') {
+      const fx = await fetch('/api/fx').then((item) => item.json()).catch(() => null) as { ok?: boolean; ratesPerInr?: Record<string, number> } | null;
+      const converted = fx?.ok && fx.ratesPerInr ? toCurrency(total, code, fx.ratesPerInr) : null;
+      const other = document.createElement('p');
+      other.textContent = converted === null
+        ? `${code} is not in the ECB reference set loaded here, so only the rupee total is shown.`
+        : `About ${formatMoney(converted, code)} at the ECB reference rate. Not a bank rate.`;
+      lines.append(other);
+    }
+    const actions = document.createElement('p');
+    const flights = document.createElement('a');
+    const search = new URLSearchParams(params);
+    search.set('adults', String(travellers));
+    flights.href = `/search?${search}`;
+    flights.textContent = 'Search these flights';
+    const hotels = document.createElement('a');
+    const city = place?.city || destination;
+    hotels.href = `/api/hotels?destination=${encodeURIComponent(city)}&checkIn=${depart}&checkOut=${ret}&adults=${travellers}&subid=takeotrip-budget`;
+    hotels.textContent = 'Search hotels';
+    actions.append(flights, document.createTextNode(' · '), hotels);
+    lines.append(actions);
+    out.append(lines);
+  });
+</script>
