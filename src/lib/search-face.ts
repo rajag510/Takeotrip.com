@@ -1,4 +1,4 @@
-import type { Place } from './places';
+import type { Place } from './places.js';
 
 export type DateFace = { weekday: string; day: string; month: string };
 

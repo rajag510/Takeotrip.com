@@ -1,4 +1,4 @@
-import metrics from './brand.metrics.json';
+import metrics from './brand.metrics.json' with { type: 'json' };
 
 /** Single swap point for the wordmarks. Replace the source PNGs and run `npm run brand`. */
 export const brand = {

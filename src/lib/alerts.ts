@@ -1,5 +1,5 @@
 import { createHash, randomBytes } from 'node:crypto';
-import { parsePlaceCode } from './places';
+import { parsePlaceCode } from './places.js';
 
 export type AlertDraft = {
   email: string;

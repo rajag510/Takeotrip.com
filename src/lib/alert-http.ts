@@ -1,6 +1,6 @@
-import { alertsReady, hashAlertToken, newAlertToken, parseAlertDraft } from './alerts';
-import { siteOrigin } from './env';
-import { createNotifier } from './visa/notify';
+import { alertsReady, hashAlertToken, newAlertToken, parseAlertDraft } from './alerts.js';
+import { siteOrigin } from './env.js';
+import { createNotifier } from './visa/notify.js';
 
 type Row = {
   id: string;

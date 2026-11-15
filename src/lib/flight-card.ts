@@ -1,8 +1,8 @@
-import { airlineLogo } from './airlines';
-import { brand, logoBox } from '../data/brand';
-import { clock, esc, formatDay, formatDuration, formatMoney, stopsLabel } from './format';
-import { placeLabel } from './places';
-import type { FlightOffer, SearchResponse } from './types';
+import { airlineLogo } from './airlines.js';
+import { brand, logoBox } from '../data/brand.js';
+import { clock, esc, formatDay, formatDuration, formatMoney, stopsLabel } from './format.js';
+import { placeLabel } from './places.js';
+import type { FlightOffer, SearchResponse } from './types.js';
 
 function logo(height: number): string {
   const box = logoBox(height);

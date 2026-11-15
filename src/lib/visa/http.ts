@@ -1,16 +1,16 @@
-import { applicationOptions, visaCountries } from '../visa';
-import { visaPricing } from '../../data/visa/pricing';
-import { decryptString, encryptString, hashSecret, parseEncryptionKey, randomToken, secretsMatch, verifyPassword } from './crypto';
-import { inspectUpload } from './files';
-import { createNotifier, whatsappChatLink, type Notifier } from './notify';
-import { retainApplications } from './retain';
-import { FileRepository, MemoryRepository, SupabaseRepository, sessionHash, VISA_STATUSES, type VisaRecord, type VisaRepository, type VisaStatus } from './repository';
-import { fileSigningKey, signFileToken, verifyFileToken } from './signed-url';
-import { verifyTotp } from './totp';
-import { HttpError, listAsAdmin, viewAsAdmin, viewAsApplicant } from './access';
-import { allowedOrigin } from '../cors';
-import { allow } from '../limit';
-import { cronAuthorized, hostedRuntime } from '../runtime';
+import { applicationOptions, visaCountries } from '../visa.js';
+import { visaPricing } from '../../data/visa/pricing.js';
+import { decryptString, encryptString, hashSecret, parseEncryptionKey, randomToken, secretsMatch, verifyPassword } from './crypto.js';
+import { inspectUpload } from './files.js';
+import { createNotifier, whatsappChatLink, type Notifier } from './notify.js';
+import { retainApplications } from './retain.js';
+import { FileRepository, MemoryRepository, SupabaseRepository, sessionHash, VISA_STATUSES, type VisaRecord, type VisaRepository, type VisaStatus } from './repository.js';
+import { fileSigningKey, signFileToken, verifyFileToken } from './signed-url.js';
+import { verifyTotp } from './totp.js';
+import { HttpError, listAsAdmin, viewAsAdmin, viewAsApplicant } from './access.js';
+import { allowedOrigin } from '../cors.js';
+import { allow } from '../limit.js';
+import { cronAuthorized, hostedRuntime } from '../runtime.js';
 
 export type VisaRequest = {
   method: string;

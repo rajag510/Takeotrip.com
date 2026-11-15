@@ -1,4 +1,4 @@
-import { handleApi } from '../../src/lib/api';
+import { handleApi } from '../../src/lib/api.js';
 
 interface PagesContext {
   request: Request;

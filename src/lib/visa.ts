@@ -1,5 +1,5 @@
-import countries from '../data/visa/countries.json';
-import { launchCountries } from '../data/visa/launch';
+import countries from '../data/visa/countries.json' with { type: 'json' };
+import { launchCountries } from '../data/visa/launch.js';
 
 export type VisaCategory = 'visa-free' | 'visa-on-arrival' | 'e-visa' | 'visa-required' | 'conditional' | 'unverified';
 

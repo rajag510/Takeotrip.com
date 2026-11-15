@@ -2,7 +2,7 @@
 
 Vercel is the default host. Cloudflare Pages runs the same static build. Both call `src/lib/api.ts` for `/api/*`. Do not merge this branch to `main` from this file, and do not put secret values in git.
 
-`npm run build` is the Vercel build. `npm run build:cloudflare` writes the same `dist` directory. Node 22.
+`npm run build` is the Vercel build. `npm run build:cloudflare` writes the same `dist` directory. `engines.node` is `22.x`. An open range such as `>=22` makes Vercel select the newest Node major.
 
 `scripts/sync-platform-config.mjs` writes `vercel.json`, `public/_headers`, and `public/_redirects` from one list. Both build scripts run it.
 
@@ -11,7 +11,7 @@ The `artifacts/` directory is private. Publish `dist` only. `wrangler.toml` sets
 ## Vercel
 
 1. Import the GitHub repository. Production branch is `main` when you choose to ship. Preview deploys can track `redesign-2026`.
-2. Framework preset: Astro. Build command: `npm run build`. Output directory: `dist`. Root `api/index.ts` is the function. `vercel.json` rewrites `/api/:path*` to it, so `/api/visa/*` stays on that function.
+2. Framework preset: Astro. Build command: `npm run build`. Output directory: `dist`. `api/index.ts` is the function. Vercel compiles it, and the files it imports, to JavaScript and runs them as Node ESM. Those imports use a `.js` extension, and the visa country file uses a JSON import attribute, because Node will not resolve an extensionless path. `vercel.json` rewrites `/api/:path*` to that function and includes `src/lib/**` plus `src/data/visa/**` on it. `/api/visa/*` stays on that function. Cloudflare Pages still bundles `functions/api/[[path]].ts`.
 3. Add the environment variable names below. `VERCEL=1` is set by Vercel. Do not set it yourself in local `.env`.
 4. Cron in `vercel.json`: `GET /api/visa/retain` at 03:00 UTC, `GET /api/alerts-check` at 04:00 UTC. Set `CRON_SECRET`. Vercel sends `Authorization: Bearer` with that value. A manual call can send `x-cron-secret` instead.
 5. Request bodies on Vercel are limited to about 4.5 MB. Visa uploads are checked at 5 MB in code, so a file near that cap can fail at the platform before the checker runs.

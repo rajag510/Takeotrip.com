@@ -113,6 +113,14 @@ const vercel = {
     { path: '/api/visa/retain', schedule: '0 3 * * *' },
     { path: '/api/alerts-check', schedule: '0 4 * * *' },
   ],
+  // Node is selected by package.json engines.node (22.x). This runtime field is a
+  // builder version, not a Node version, so it is not set here.
+  // includeFiles copies the handler sources in if file tracing misses one.
+  functions: {
+    'api/index.ts': {
+      includeFiles: '{src/lib/**,src/data/visa/**}',
+    },
+  },
 };
 
 const headersFile = `${groups.map((group) => {

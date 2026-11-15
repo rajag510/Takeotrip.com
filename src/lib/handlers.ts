@@ -1,15 +1,15 @@
-import { handleAlerts } from './alert-http';
-import { lowestByDay } from './calendar';
-import { hotellookUrl, sanitizeSubid } from './affiliate';
-import { mapStates, positionAccess } from './positions';
-import { corsHeaders } from './cors';
-import { env } from './env';
-import { allow, clientIp } from './limit';
-import { AED_PEG_LABEL, AED_PEG_URL, CURRENCY_NAMES, FX_DISCLAIMER, currencyFace, formatIst, observations, parseEcbRows, popularCards } from './fx';
-import { searchFlights, cachedCityFares } from './flight-search';
-import { acceptLiveOffer, cardFromOffer, isDealOrigin, istDay, weekendQueries, type DealCard } from './deals';
-import { filterPlaces, mergePlaces, parsePlaceCode, placeLabel, type Place } from './places';
-import type { SearchQuery, SearchResponse } from './types';
+import { handleAlerts } from './alert-http.js';
+import { lowestByDay } from './calendar.js';
+import { hotellookUrl, sanitizeSubid } from './affiliate.js';
+import { mapStates, positionAccess } from './positions.js';
+import { corsHeaders } from './cors.js';
+import { env } from './env.js';
+import { allow, clientIp } from './limit.js';
+import { AED_PEG_LABEL, AED_PEG_URL, CURRENCY_NAMES, FX_DISCLAIMER, currencyFace, formatIst, observations, parseEcbRows, popularCards } from './fx.js';
+import { searchFlights, cachedCityFares } from './flight-search.js';
+import { acceptLiveOffer, cardFromOffer, isDealOrigin, istDay, weekendQueries, type DealCard } from './deals.js';
+import { filterPlaces, mergePlaces, parsePlaceCode, placeLabel, type Place } from './places.js';
+import type { SearchQuery, SearchResponse } from './types.js';
 
 const CURRENCIES = ['INR', 'USD', 'EUR', 'AED', 'GBP'];
 const placesCache = new Map<string, { at: number; body: unknown }>();

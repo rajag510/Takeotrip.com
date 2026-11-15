@@ -143,6 +143,9 @@ test('cron routes and host config stay off Netlify', async () => {
   assert.throws(() => readFileSync('netlify.toml', 'utf8'));
   const vercel = readFileSync('vercel.json', 'utf8');
   const headers = readFileSync('public/_headers', 'utf8');
+  const pkg = JSON.parse(readFileSync('package.json', 'utf8'));
+  assert.equal(pkg.engines.node, '22.x');
+  assert.equal(JSON.parse(vercel).functions['api/index.ts'].includeFiles, '{src/lib/**,src/data/visa/**}');
   assert.equal(vercel.includes('Content-Security-Policy'), true);
   assert.equal(headers.includes("default-src 'self'"), true);
   assert.equal(readFileSync('public/_redirects', 'utf8').includes('/tools/currency /currency-converter 301'), true);

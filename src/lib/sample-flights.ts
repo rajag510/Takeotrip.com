@@ -1,7 +1,7 @@
-import { buildBookUrl, buildSearchPath, type TripType } from './affiliate';
-import { airlineName } from './airlines';
-import { haul } from './places';
-import type { FlightOffer, SearchQuery, SearchResponse } from './types';
+import { buildBookUrl, buildSearchPath, type TripType } from './affiliate.js';
+import { airlineName } from './airlines.js';
+import { haul } from './places.js';
+import type { FlightOffer, SearchQuery, SearchResponse } from './types.js';
 
 const CARRIERS: Record<string, string[]> = {
   domestic: ['6E', 'AI', 'QP'],

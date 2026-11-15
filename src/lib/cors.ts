@@ -6,7 +6,7 @@
  * Localhost is allowed only when VERCEL and CF_PAGES are unset.
  */
 
-import { hostedRuntime } from './runtime';
+import { hostedRuntime } from './runtime.js';
 
 export function allowedOrigin(origin: string | undefined): string | null {
   if (!origin) return null;

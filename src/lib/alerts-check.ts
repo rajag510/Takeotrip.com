@@ -1,8 +1,8 @@
-import { dueAlerts } from './alert-http';
-import { alertsReady } from './alerts';
-import { siteOrigin } from './env';
-import { searchFlights } from './flight-search';
-import { createNotifier } from './visa/notify';
+import { dueAlerts } from './alert-http.js';
+import { alertsReady } from './alerts.js';
+import { siteOrigin } from './env.js';
+import { searchFlights } from './flight-search.js';
+import { createNotifier } from './visa/notify.js';
 
 function departFor(month: string | null): string {
   const now = new Date();

@@ -1,4 +1,4 @@
-import type { StatusLink } from './flight-status';
+import type { StatusLink } from './flight-status.js';
 
 /** Shape a later paid feed can return. The official airline link stays the fallback. */
 export type InPageStatus = {

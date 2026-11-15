@@ -1,8 +1,8 @@
-import { runAlertsCheck } from './alerts-check';
-import { dispatch, type HandlerResult } from './handlers';
-import { clientIp } from './limit';
-import { cronAuthorized } from './runtime';
-import { handleVisa, type VisaResponse } from './visa/http';
+import { runAlertsCheck } from './alerts-check.js';
+import { dispatch, type HandlerResult } from './handlers.js';
+import { clientIp } from './limit.js';
+import { cronAuthorized } from './runtime.js';
+import { handleVisa, type VisaResponse } from './visa/http.js';
 
 const PATH_PARAM = '__takeotrip_path';
 

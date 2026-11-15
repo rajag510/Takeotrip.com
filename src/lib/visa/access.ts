@@ -1,5 +1,5 @@
-import { secretsMatch } from './crypto';
-import type { SessionRow, VisaRecord, VisaRepository } from './repository';
+import { secretsMatch } from './crypto.js';
+import type { SessionRow, VisaRecord, VisaRepository } from './repository.js';
 
 export class HttpError extends Error {
   constructor(public status: number, message: string) {

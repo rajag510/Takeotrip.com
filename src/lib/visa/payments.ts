@@ -1,4 +1,4 @@
-import { visaPayments } from '../../data/visa/pricing';
+import { visaPayments } from '../../data/visa/pricing.js';
 
 /**
  * Payment hook. Disabled unless visaPayments.enabled is true in config.

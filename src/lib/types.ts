@@ -1,4 +1,4 @@
-import type { TripType } from './affiliate';
+import type { TripType } from './affiliate.js';
 
 export type { TripType };
 

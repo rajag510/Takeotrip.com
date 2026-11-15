@@ -2,9 +2,9 @@
  * Cheap-fare and weekend windows. Dates and links only — no prices are invented here.
  * A card is built from a live cached offer by the server handler.
  */
-import { addDays } from './format';
-import { placeLabel } from './places';
-import type { FlightOffer } from './types';
+import { addDays } from './format.js';
+import { placeLabel } from './places.js';
+import type { FlightOffer } from './types.js';
 
 export const DEAL_ORIGIN_CODES = ['DEL', 'BOM', 'BLR', 'HYD', 'MAA', 'CCU', 'COK', 'AMD', 'GOI', 'PNQ', 'JAI'] as const;
 

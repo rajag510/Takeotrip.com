@@ -1,4 +1,4 @@
-import type { VisaRecord, VisaRepository } from './repository';
+import type { VisaRecord, VisaRepository } from './repository.js';
 
 const CLOSED = new Set(['completed', 'rejected']);
 

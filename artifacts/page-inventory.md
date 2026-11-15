@@ -9,8 +9,8 @@ This file is a route inventory. It is not a security report.
 - Astro 7.4.7, static output, `trailingSlash: never`
 - Build: `npm run build` (`astro build`, then SEO and private-report checks)
 - Output directory: `dist`
-- Node: `>=22`
-- Server routes: `src/lib/api.ts`, called from `api/index.ts` on Vercel and `functions/api/[[path]].ts` on Cloudflare Pages. `astro dev` uses the same handler.
+- Node: `22.x` (`engines.node`). Vercel does not use an open range such as `>=22`.
+- Server routes: `src/lib/api.ts`, called from `api/index.ts` on Vercel and `functions/api/[[path]].ts` on Cloudflare Pages. Relative imports in that server graph use `.js` so Node ESM can load the compiled function. `astro dev` uses the same handler.
 - Host update after the inventory: Netlify files are removed. Redirects and CSP are in `vercel.json` and `public/_redirects` / `public/_headers`, written by `scripts/sync-platform-config.mjs`. Vercel rewrites `/api/:path*` to that one function. Cloudflare Pages routes `/api/*` with the catch-all function.
 
 ## Redirect URLs (not separate content pages)

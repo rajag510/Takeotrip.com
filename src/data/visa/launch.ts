@@ -1,4 +1,4 @@
-import type { VisaCountry } from '../../lib/visa';
+import type { VisaCountry } from '../../lib/visa.js';
 
 /**
  * Launch set for Indian ordinary passports. Facts below were read from the

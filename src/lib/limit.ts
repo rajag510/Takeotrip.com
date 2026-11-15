@@ -1,4 +1,4 @@
-import { hostedRuntime, onCloudflare, onVercel } from './runtime';
+import { hostedRuntime, onCloudflare, onVercel } from './runtime.js';
 
 /**
  * Rate limits.

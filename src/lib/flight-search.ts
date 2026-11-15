@@ -3,11 +3,11 @@
  * TRAVELPAYOUTS_TOKEN is read here and sent only as the X-Access-Token header.
  * Never import this module from a client script.
  */
-import { buildBookUrl, buildSearchPath } from './affiliate';
-import { airlineName } from './airlines';
-import { env } from './env';
-import { sampleSearch } from './sample-flights';
-import type { FlightOffer, SearchQuery, SearchResponse } from './types';
+import { buildBookUrl, buildSearchPath } from './affiliate.js';
+import { airlineName } from './airlines.js';
+import { env } from './env.js';
+import { sampleSearch } from './sample-flights.js';
+import type { FlightOffer, SearchQuery, SearchResponse } from './types.js';
 
 const cache = new Map<string, { at: number; ttl: number; body: SearchResponse }>();
 
