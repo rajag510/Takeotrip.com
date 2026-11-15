@@ -67,7 +67,7 @@
   margin:0 0 10px;
 }
 .motion-home .hero h1{
-  margin:0 0 18px;
+  margin:0 0 14px;
 }
 .motion-home .hero .hero-copy{
   margin:0;
@@ -76,7 +76,7 @@
 }
 .motion-home .hero .cta{
   display:inline-flex;
-  margin:22px 0 0;
+  margin:18px 0 0;
 }
 .motion-home .cta,
 .motion-home .promo-cta{
@@ -138,10 +138,13 @@
   margin-bottom:0;
   padding-bottom:14px;
 }
-.motion-home [data-home-panel]{
+.motion-home [data-home-panel]:not([hidden]){
   display:flex;
   flex-direction:column;
-  gap:16px;
+  gap:18px;
+}
+.motion-home [data-home-panel][hidden]{
+  display:none !important;
 }
 .motion-home [data-home-panel="flights"] .trip-types{
   margin:0;
@@ -164,16 +167,16 @@
     padding-bottom:198px;
   }
   .motion-home .hero h1{
-    margin:0 0 14px;
+    margin:0 0 12px;
   }
   .motion-home .hero .cta{
-    margin-top:18px;
+    margin-top:16px;
   }
   .motion-home .search{
     gap:16px;
     padding:16px;
   }
-  .motion-home [data-home-panel]{
-    gap:14px;
+  .motion-home [data-home-panel]:not([hidden]){
+    gap:16px;
   }
 }
