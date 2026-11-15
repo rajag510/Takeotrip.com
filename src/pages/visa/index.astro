@@ -99,6 +99,9 @@ const categories: VisaCategory[] = ['visa-free', 'visa-on-arrival', 'e-visa', 'v
     }
     if (count) count.textContent = `${shown} shown`;
   };
+  const fromSearch = new URLSearchParams(location.search).get('q');
+  if (fromSearch && q) q.value = fromSearch;
+  apply();
   q?.addEventListener('input', apply);
   region?.addEventListener('change', apply);
   category?.addEventListener('change', apply);

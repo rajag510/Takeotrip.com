@@ -4,11 +4,11 @@ import Faq from '../../components/Faq.astro';
 import SearchPanel from '../../components/SearchPanel.astro';
 import PopularRoutes from '../../components/PopularRoutes.astro';
 import { routes } from '../../data/routes';
-import { faqPageLd, flightFaqs } from '../../lib/faq';
+import { faqPageLd, homeFaqs } from '../../lib/faq';
 const english = routes;
 ---
 <Base title="Search and book flights" description="Search and book flights from cached fares, with a route guide. You pay on Aviasales. A Sample badge means the token is not set." path="/flights"
-  jsonLd={[faqPageLd(flightFaqs)]}
+  jsonLd={[faqPageLd(homeFaqs)]}
 >
   <section class="finder">
     <div class="wrap">
@@ -16,6 +16,7 @@ const english = routes;
       <p class="lead">Search a cached fare, then buy the ticket on Aviasales. Type a city or a 3-letter code. The form still works if suggestions do not load.</p>
       <SearchPanel subid="takeotrip-flights" />
     </div>
+    <Faq heading="Book flights: FAQs" items={homeFaqs} />
   </section>
   <PopularRoutes />
   <section class="section">
@@ -32,5 +33,4 @@ const english = routes;
       </ul>
     </div>
   </section>
-  <Faq heading="Search and book flights: FAQs" items={flightFaqs} />
 </Base>

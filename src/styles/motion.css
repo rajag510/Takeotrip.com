@@ -21,5 +21,40 @@
 .motion-home .form-error{margin:0;min-height:0}
 .motion-home .form-error:empty{display:none}
 @media(prefers-reduced-motion:reduce){
-  .motion-home .animated-plane{animation:none;offset-distance:22%}
+  .motion-home .animated-plane{animation:none;offset-path:none}
+}
+.motion-home .animated-plane{offset-path:none;animation:none}
+.dbrand-logo{display:inline-flex;align-items:center}
+.dbrand-logo img{height:36px;width:auto;display:block}
+.motion-home .search{gap:16px}
+.motion-home .flight-row{gap:12px}
+.motion-home .style-section-top{padding:32px 0 42px}
+.motion-home .style-strip{gap:18px}
+.motion-home .style-card{height:248px;border-radius:22px}
+.motion-home .style-label{left:16px;bottom:16px;gap:10px;font-size:17px}
+.motion-home .journal-head h2 a,.motion-home .journal-head p a{color:inherit}
+.motion-home .journal-head h2 a{text-decoration:underline;text-underline-offset:3px}
+.motion-home .date-native{position:absolute;width:1px;height:1px;margin:0;padding:0;opacity:0;pointer-events:none;overflow:hidden}
+.motion-home .date-face{cursor:pointer}
+.date-pop{position:fixed;z-index:40;width:292px;padding:12px;border:1px solid #dce2ef;border-radius:16px;background:#fff;box-shadow:0 16px 36px #1216522e}
+.date-pop-bar{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;color:#1a1f71;font:800 14px Manrope,Inter,sans-serif}
+.date-pop-bar button{width:32px;height:32px;border:0;border-radius:8px;background:#f4f6fb;color:#1a1f71;font-size:18px;cursor:pointer}
+.date-pop-week,.date-pop-grid{display:grid;grid-template-columns:repeat(7,36px);justify-content:space-between}
+.date-pop-week{margin-bottom:6px;color:#68718a;font:700 11px Inter,sans-serif;text-align:center}
+.date-pop-grid{row-gap:8px}
+.date-pop-grid button{height:36px;border:0;border-radius:8px;background:transparent;color:#1a1f71;font:700 13px Inter,sans-serif;cursor:pointer}
+.date-pop-grid button[aria-pressed="true"]{background:#1a1f71;color:#fff}
+.date-pop-grid button:disabled{color:#c5cad8;cursor:default}
+.motion-home .panel-row{display:grid;grid-template-columns:minmax(220px,1fr) auto;gap:12px;align-items:stretch}
+.motion-home .panel-row .field,.motion-home .enquire-form .field{min-width:0;height:auto;min-height:72px;max-height:none;padding:10px 12px;border:1px solid #dce2ef;border-radius:13px;background:#fff;display:flex;flex-direction:column;justify-content:center;overflow:visible}
+.motion-home .panel-row .field label,.motion-home .enquire-form .field label{margin:0 0 4px;color:#68718a;font-size:10px;font-weight:800}
+.motion-home .panel-row input,.motion-home .enquire-form input,.motion-home .enquire-form textarea{width:100%;border:0;background:transparent;color:#1a1f71;font:800 14px Manrope,Inter,sans-serif}
+.motion-home .enquire-form{display:grid;grid-template-columns:1fr 1fr;gap:12px 14px}
+.motion-home .enquire-form .wide,.motion-home .enquire-form .searchbtn{grid-column:1/-1}
+.motion-home .enquire-form textarea{min-height:84px;resize:vertical}
+.motion-home .enquire-form .searchbtn,.motion-home .panel-row .searchbtn,.motion-home a.car-explore{justify-self:start;height:52px;min-height:52px;display:inline-flex;align-items:center}
+@media(max-width:980px){
+  .motion-home .style-strip{grid-template-columns:repeat(5,220px)}
+  .motion-home .style-card{height:210px}
+  .motion-home .enquire-form,.motion-home .panel-row{grid-template-columns:1fr}
 }

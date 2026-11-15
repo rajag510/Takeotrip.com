@@ -7,9 +7,12 @@
           <radialGradient id="glow"><stop stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
         </defs>
         <g opacity=".72" aria-hidden="true"><rect x="88" y="471" width="355" height="16" rx="8" fill="#121652"/><path d="M105 479h24m16 0h24m16 0h24m16 0h24m16 0h24m16 0h24m16 0h24m16 0h24" stroke="#fff" stroke-width="2" stroke-linecap="round"/></g>
-        <path id="flightPath" d="M145 442 C255 442 350 442 410 435 C470 425 475 350 555 285 S900 90 1375 30" fill="none" stroke="none"/>
+        <path id="flightPath" d="M760 460 C 900 430, 1040 340, 1160 240 S 1360 80, 1500 28" fill="none" stroke="none"/>
         <g class="animated-plane">
-          <g transform="scale(1.12)">
+          <animateMotion dur="14s" repeatCount="indefinite" rotate="auto" calcMode="linear">
+            <mpath href="#flightPath" xlink:href="#flightPath"/>
+          </animateMotion>
+          <g transform="scale(1.05)">
             <path d="M-8-4-29-27q-3-4 1-5L12-8 30-5 8 1z" fill="url(#wingVolume)" stroke="#1a4fbf" stroke-width="1.1" stroke-linejoin="round"/>
             <path d="M-8 3-28 27q-3 4 1 5L15 9 35 5 9-1z" fill="url(#wingVolume)" stroke="#1a4fbf" stroke-width="1.1" stroke-linejoin="round"/>
             <path d="M-45-4-57-12l4-1 20 7M-44 4-56 11l4 1 18-6z" fill="url(#tailVolume)" stroke="#121652" stroke-width=".9" stroke-linejoin="round"/>

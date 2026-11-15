@@ -26,7 +26,7 @@ export const homeFaqs: FaqItem[] = [
   },
   {
     q: 'Where do popular flight deal prices come from?',
-    a: 'The deal cards use cached Aviasales fares when a server token is set. If it is not set, the badge says Sample and the number is preview data. Each card is a round trip for one adult on the departure date printed beside the deals. Photos show the destination. They are not a promise about the hotel or the airline. You still pay on Aviasales or the airline.',
+    a: 'The deal cards use cached Aviasales fares when a server token is set. If it is not set, the badge says Sample and the number is preview data. Each card on the deals page is a round trip for one adult. Photos show the destination. They are not a promise about the hotel or the airline. You still pay on Aviasales or the airline.',
   },
   {
     q: 'How often do Takeotrip deal prices change?',

@@ -114,9 +114,9 @@ Tabs and the visa link must all remain.
 
 - Flights. Fields: trip (`round` or `oneway`), origin, destination, depart, return, adults (1–9), hidden currency `INR`, hidden subid (default `takeotrip-home`). Swap control. Place suggestions. Submit goes to `/search`.
 - Hotels. Fields: destination, checkIn, checkOut, adults (1–4), subid `takeotrip-hotels`. Submits to `/api/hotels`.
-- Holidays. Form `holiday-enquiry`. Fields: form-name, bot-field, name, email, message. Netlify form.
+- Holidays. Form `holiday-enquiry`. Fields: form-name, bot-field, name, email, destination, when, message. Netlify form.
 - Flight tracker tab. Form `tracker-enquiry`. Fields: form-name, bot-field, email, flight. Netlify form. Copy says a live tracker is not connected.
-- Visa tab link to `/visa`.
+- Visa. Required destination field `q`. Submits to `/visa?q=`.
 
 ## Homepage sections that must remain
 
@@ -125,13 +125,13 @@ Tabs and the visa link must all remain.
 3. Popular routes from `popularRouteSlugs`.
 4. Trust badges that are enabled. Disabled badges ("Best Price Guarantee", "24/7 Support") stay off.
 5. Feature row from `src/data/site.ts`.
-6. Popular flight deals, with Sample or Cached fare badges, link "See all deals", and `id="deals"`.
-7. FAQ "Book flights: FAQs".
+6. Popular flight deals were removed from the homepage. Deal prices stay on `/deals`.
+7. Book flights FAQs are on `/flights`, in the header section, not on the homepage.
 8. Corporate travel enquiry. Fields: company, email, message, bot-field.
 9. Tools: aircraft positions, currency converter, visa, travel insurance.
 10. Airline and agency names, labelled as trademarks, not partners.
-11. Traveler notes, still marked placeholder.
-12. Globe note. The canvas is decoration and still skips reduced motion and small screens.
+11. Traveler notes say a Trustpilot link will be added later. Placeholder quotes are not shown.
+12. The globe section, “A light look at the route”, is removed.
 
 ## Dynamic routes
 
@@ -205,4 +205,4 @@ Dev server checks:
 - `GET /api/deals` returns 503 and says sample fares are not shown, because the fare token is not set.
 - `GET /api/positions` returns 403 and says live positions are off.
 
-Homepage HTML still contains the original sections (hero wording, search fields, popular routes, trust row, deals with “See all deals”, FAQ, corporate enquiry, tools, airline names, placeholder traveler notes, globe) and the added live sections (travel styles, Bali banner, labelled sample route cards, curated places, journal filters for Guides, Travel & News, and Travel Tips). Search tabs still include Flights, Hotels, Car rentals, Holidays, Flight Tracker, and Visa. Deal prices are not invented on `/deals`.
+Homepage HTML contains the hero, search fields, travel styles, Bali banner, popular routes, curated places, and the travel journal. Book flights FAQs are on `/flights`. Popular flight deals and the globe note are not on the homepage. Search tabs include Flights, Hotels, Car rentals, Holiday packages, and Visa. Deal prices are not invented on `/deals`.

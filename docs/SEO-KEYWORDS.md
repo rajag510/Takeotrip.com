@@ -65,7 +65,7 @@ The blog is English only. Page language is `en-IN`. The canonical path is `/blog
 | `/blog/mumbai-bangkok-long-weekend` | Mumbai to Bangkok long weekend | short trip |
 | `/blog/how-takeotrip-shows-fares` | how Takeotrip shows fares | cached fare, sample |
 
-The homepage, flights, hotels, holidays, visa directory, the seven launch country pages, and the blog each have one FAQ block. Questions are unique. Answers are 40 to 80 words. Deal questions sit on the homepage, because Deals is the `#deals` section there, not a separate URL. Visa answers use only the figures already stored for that country. Anything missing says to verify with the official source.
+Flights, hotels, holidays, the visa directory, the seven launch country pages, and the blog each have one FAQ block. The homepage does not. Book flights FAQs sit in the flights page header. Questions are unique. Answers are 40 to 80 words. Visa answers use only the figures already stored for that country. Anything missing says to verify with the official source.
 
 ## Other public pages
 

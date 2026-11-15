@@ -53,7 +53,6 @@ for (const file of await htmlFiles(root)) {
     if (!alt || !alt[1].trim()) errors.push(`${url}: image missing alt text (${tag.slice(0, 80)})`);
   }
   const faqRequired = new Set([
-    '/',
     '/flights',
     '/hotels',
     '/holidays',

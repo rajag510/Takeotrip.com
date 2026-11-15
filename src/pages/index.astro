@@ -1,17 +1,11 @@
 ---
 import Base from '../layouts/Base.astro';
 import Picture from '../components/Picture.astro';
-import PopularRoutes from '../components/PopularRoutes.astro';
 import Sky from '../components/Sky.astro';
 import Icon from '../components/Icon.astro';
 import { features, fareBrands, photos, trustBadges } from '../data/site';
-import { routes } from '../data/routes';
-import { searchFlights } from '../lib/flight-search';
-import { addDays, defaultDepart, formatMoney } from '../lib/format';
+import { addDays, defaultDepart } from '../lib/format';
 import { bookingsCount } from '../lib/env';
-import { testimonials } from '../data/testimonials';
-import Faq from '../components/Faq.astro';
-import { faqPageLd, homeFaqs } from '../lib/faq';
 import { getCollection } from 'astro:content';
 
 const journalGroup: Record<string, { group: string; label: string }> = {
@@ -44,22 +38,6 @@ const tripFace = (iso: string) => {
 };
 const departFace = tripFace(depart);
 const returnFace = tripFace(back);
-const dealSlugs = ['delhi-to-dubai', 'mumbai-to-london', 'delhi-to-new-york', 'bengaluru-to-singapore'];
-const deals = await Promise.all(dealSlugs.map(async (slug) => {
-  const route = routes.find((item) => item.slug === slug)!;
-  const fares = await searchFlights({
-    origin: route.origin,
-    destination: route.destination,
-    depart,
-    returnDate: back,
-    adults: 1,
-    currency: 'INR',
-    trip: 'round',
-    subid: `takeotrip-deal-${slug}`,
-  });
-  const cheapest = fares.results[0];
-  return { route, fare: cheapest, source: fares.source, currency: fares.currency };
-}));
 const count = bookingsCount();
 const featureIcons = ['plane', 'id-card', 'book-open', 'id-card', 'shield-check'];
 const utility = [
@@ -74,7 +52,6 @@ const utility = [
   description="Compare routes, choose your dates, and take the next step with confidence. Cached fares can change before you pay."
   path="/"
   chrome="motion"
-  jsonLd={[faqPageLd(homeFaqs)]}
 >
   <div class="motion-home">
     <section class="hero" aria-label="Homepage">
@@ -155,21 +132,31 @@ const utility = [
         </div>
         <div data-home-panel="cars" hidden>
           <p>Compare vehicle terms with the rental provider. Booking and payment happen there. <a href="/disclosure">Affiliate disclosure</a>.</p>
+          <p><a class="searchbtn car-explore" href="https://getrentacar.com/en-US/car-rental/widget?widget_id=40" target="_blank" rel="noopener noreferrer">Explore car rentals</a></p>
           <script is:inline async src="https://tpwdgt.com/content?trs=377662&shmarker=596373.takeotrip&locale=en-US&powered_by=true&campaign_id=222&promo_id=8813" charset="utf-8"></script>
-          <noscript><p>Enable JavaScript to search rental cars.</p></noscript>
+          <noscript><p><a href="https://getrentacar.com/en-US/car-rental/widget?widget_id=40">Explore car rentals</a></p></noscript>
         </div>
         <div data-home-panel="holidays" hidden>
           <p>Holiday packages are not for sale here yet. Tell us the trip and we will reply when this is staffed.</p>
-          <div class="flight-row">
-            <div class="field"><label for="h-name">Name</label><input id="h-name" name="name" form="holiday-home" required /></div>
-            <div class="field"><label for="h-email">Email</label><input id="h-email" name="email" form="holiday-home" type="email" required /></div>
-            <div class="field"><label for="h-note">Trip</label><input id="h-note" name="message" form="holiday-home" placeholder="Delhi, 5 nights in Goa, December" /></div>
+          <div class="enquire-form">
+            <div class="field"><label for="h-name">Name</label><input id="h-name" name="name" form="holiday-home" required maxlength="120" /></div>
+            <div class="field"><label for="h-email">Email</label><input id="h-email" name="email" form="holiday-home" type="email" required maxlength="120" /></div>
+            <div class="field"><label for="h-destination">Destination</label><input id="h-destination" name="destination" form="holiday-home" required maxlength="80" placeholder="Goa" /></div>
+            <div class="field"><label for="h-when">When</label><input id="h-when" name="when" form="holiday-home" maxlength="80" placeholder="December, 5 nights" /></div>
+            <div class="field wide"><label for="h-note">Trip</label><textarea id="h-note" name="message" form="holiday-home" rows="3" maxlength="2000" placeholder="Flying from Delhi, two adults"></textarea></div>
             <button class="searchbtn" type="submit" form="holiday-home">Enquire</button>
           </div>
         </div>
         <div data-home-panel="visa" hidden>
           <p>Filing is open for seven countries. Other destinations say coming soon.</p>
-          <a class="searchbtn" href="/visa">Open visa</a>
+          <div class="panel-row">
+            <div class="field">
+              <label for="visa-destination">Destination</label>
+              <input id="visa-destination" name="q" form="visa-search" required maxlength="80" placeholder="Thailand" autocomplete="off" />
+              <small>Country you are visiting</small>
+            </div>
+            <button class="searchbtn" type="submit" form="visa-search">Check visa</button>
+          </div>
         </div>
       </form>
       <form id="hotel-search" action="/api/hotels" method="get" hidden>
@@ -179,6 +166,7 @@ const utility = [
         <input type="hidden" name="form-name" value="holiday-enquiry" />
         <p class="hp"><label>Leave blank<input name="bot-field" /></label></p>
       </form>
+      <form id="visa-search" action="/visa" method="get" hidden></form>
     </div>
     <section class="style-section style-section-top" aria-labelledby="style-title">
       <div class="content">
@@ -229,7 +217,7 @@ const utility = [
         </section>
         <section class="journal-section" aria-labelledby="journal-title">
           <div class="journal-head">
-            <div><h2 id="journal-title">Travel Journal</h2><p>Guides, travel news and useful tips for your next trip.</p></div>
+            <div><h2 id="journal-title"><a href="/blog">Travel Journal</a></h2><p>Guides, travel news and useful tips for your next trip. <a href="/blog">Read the blog</a>.</p></div>
             <nav class="journal-filters" aria-label="Travel Journal categories">
               <button type="button" data-journal-filter="all" aria-pressed="true">All stories</button>
               <button type="button" data-journal-filter="guides" aria-pressed="false">Guides</button>
@@ -282,31 +270,6 @@ const utility = [
       ))}
     </div>
   </section>
-
-  <section class="section" id="deals" style="background:var(--soft)">
-    <div class="wrap">
-      <h2>Popular flight deals</h2>
-      <p class="lead">Landmark photos are the destination. Prices are cached Aviasales fares when a token is set, and labelled samples otherwise. Round trip, one adult, departing {depart}. City pages: <a href="/flights/cheap-flights-from-delhi">cheap flights from Delhi</a>, <a href="/flights/cheap-flights-from-mumbai">cheap flights from Mumbai</a>, <a href="/flights/cheap-flights-from-bangalore">cheap flights from Bangalore</a>.</p>
-      <p><a href="/deals">See all deals</a></p>
-      <div class="deals">
-        {deals.map(({ route, fare, source, currency }) => (
-          <a class="deal" href={`/flights/${route.slug}`}>
-            <div class="deal-media">
-              <Picture name={route.image || 'dubai'} alt={photos[route.image as 'dubai'].alt} widths={[640, 960]} width={960} height={640} sizes="(max-width: 700px) 100vw, 25vw" />
-              <div class="deal-shade"></div>
-            </div>
-            <div class="deal-body">
-              <span class:list={['badge', source === 'sample' ? 'sample' : 'cached']}>{source === 'sample' ? 'Sample' : 'Cached fare'}</span>
-              <h3>{route.title.replace(' flights', '')}</h3>
-              {fare && <p class="price-line">From {formatMoney(fare.price, currency)}</p>}
-              {fare && <p class="note">Per adult, round trip. Not a discount.</p>}
-            </div>
-          </a>
-        ))}
-      </div>
-    </div>
-  </section>
-  <Faq heading="Book flights: FAQs" items={homeFaqs} />
 
   <section class="section">
     <div class="wrap split soft-panel">
@@ -361,26 +324,7 @@ const utility = [
   <section class="section" style="padding-top:0">
     <div class="wrap">
       <h2>Traveler notes</h2>
-      <p class="notice">Placeholders. Takeotrip does not invent reviews. Edit <code>src/data/testimonials.ts</code> when someone sends a real one, and set <code>placeholder: false</code>.</p>
-      <div class="trust">
-        {testimonials.map((item) => (
-          <article>
-            <p>“{item.quote}”</p>
-            <p class="note">{item.name} · {item.detail}{item.placeholder ? ' · Placeholder' : ''}</p>
-          </article>
-        ))}
-      </div>
-    </div>
-  </section>
-
-  <section class="section" id="globe-band" style="padding-top:0">
-    <div class="wrap split">
-      <div>
-        <h2>A light look at the route</h2>
-        <p class="lead">The small globe is decoration. It loads after the page, and only on a desktop that can spare it. Your search does not wait for it.</p>
-        <p><a href="/blog">Read the blog</a> · <a href="/trip-budget-calculator">Plan a trip budget</a></p>
-      </div>
-      <canvas id="globe" width="320" height="280" style="width:min(100%,320px);height:280px" aria-hidden="true"></canvas>
+      <p class="lead">A Trustpilot link will be added here later. We only publish notes a traveler actually sends.</p>
     </div>
   </section>
 </Base>
@@ -402,23 +346,102 @@ const utility = [
   const departInput = document.querySelector<HTMLInputElement>('#depart');
   const multi = document.querySelector<HTMLElement>('#multi-note');
   const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  const weekdays = ['Su', 'Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa'];
   const paintDate = (input: HTMLInputElement | null) => {
     if (!input) return;
     const label = document.querySelector<HTMLElement>(`[data-date-for="${input.id}"]`);
     const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(input.value);
     if (label && match) label.textContent = `${Number(match[3])} ${months[Number(match[2]) - 1]} ${match[1]}`;
   };
+  const isoOf = (date: Date) => {
+    const month = String(date.getMonth() + 1).padStart(2, '0');
+    const day = String(date.getDate()).padStart(2, '0');
+    return `${date.getFullYear()}-${month}-${day}`;
+  };
+  const todayIso = isoOf(new Date());
   const keepOrder = () => {
     if (!departInput || !returnInput) return;
+    if (departInput.value < todayIso) departInput.value = todayIso;
     returnInput.min = departInput.value;
     if (returnInput.value && returnInput.value < departInput.value) returnInput.value = departInput.value;
     paintDate(departInput);
     paintDate(returnInput);
   };
-  paintDate(departInput);
-  paintDate(returnInput);
-  departInput?.addEventListener('change', keepOrder);
-  returnInput?.addEventListener('change', keepOrder);
+  const pop = document.createElement('div');
+  pop.className = 'date-pop';
+  pop.hidden = true;
+  pop.innerHTML = '<div class="date-pop-bar"><button type="button" data-cal-prev aria-label="Previous month">‹</button><strong data-cal-title></strong><button type="button" data-cal-next aria-label="Next month">›</button></div><div class="date-pop-week"></div><div class="date-pop-grid" role="grid"></div>';
+  document.body.appendChild(pop);
+  const weekRow = pop.querySelector<HTMLElement>('.date-pop-week');
+  const grid = pop.querySelector<HTMLElement>('.date-pop-grid');
+  const title = pop.querySelector<HTMLElement>('[data-cal-title]');
+  if (weekRow) weekRow.innerHTML = weekdays.map((name) => `<span>${name}</span>`).join('');
+  let active: HTMLInputElement | null = null;
+  let view = new Date();
+  const placePop = (field: HTMLElement) => {
+    const box = field.getBoundingClientRect();
+    const width = 292;
+    const left = Math.min(Math.max(8, box.left), window.innerWidth - width - 8);
+    pop.style.left = `${left}px`;
+    pop.style.top = `${box.bottom + 8}px`;
+  };
+  const renderCal = () => {
+    if (!grid || !title || !active) return;
+    const year = view.getFullYear();
+    const month = view.getMonth();
+    title.textContent = `${months[month]} ${year}`;
+    const min = active.id === 'return' && departInput?.value ? departInput.value : todayIso;
+    const selected = active.value;
+    const first = new Date(year, month, 1).getDay();
+    const count = new Date(year, month + 1, 0).getDate();
+    const cells: string[] = [];
+    for (let i = 0; i < first; i += 1) cells.push('<span></span>');
+    for (let day = 1; day <= count; day += 1) {
+      const iso = isoOf(new Date(year, month, day));
+      const disabled = iso < min;
+      cells.push(`<button type="button" data-iso="${iso}" ${disabled ? 'disabled' : ''} aria-pressed="${iso === selected ? 'true' : 'false'}">${day}</button>`);
+    }
+    grid.innerHTML = cells.join('');
+  };
+  const openCal = (input: HTMLInputElement) => {
+    active = input;
+    const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(input.value);
+    view = match ? new Date(Number(match[1]), Number(match[2]) - 1, 1) : new Date();
+    const field = input.closest('.date-face');
+    if (field instanceof HTMLElement) placePop(field);
+    pop.hidden = false;
+    renderCal();
+  };
+  const closeCal = () => { pop.hidden = true; active = null; };
+  document.querySelectorAll<HTMLElement>('.date-face').forEach((field) => {
+    field.addEventListener('click', () => {
+      const input = field.querySelector<HTMLInputElement>('input[type="date"]');
+      if (input && !input.disabled) openCal(input);
+    });
+  });
+  pop.querySelector('[data-cal-prev]')?.addEventListener('click', () => {
+    view = new Date(view.getFullYear(), view.getMonth() - 1, 1);
+    renderCal();
+  });
+  pop.querySelector('[data-cal-next]')?.addEventListener('click', () => {
+    view = new Date(view.getFullYear(), view.getMonth() + 1, 1);
+    renderCal();
+  });
+  grid?.addEventListener('click', (event) => {
+    const button = (event.target as HTMLElement).closest<HTMLButtonElement>('button[data-iso]');
+    if (!button || !active || button.disabled) return;
+    active.value = button.dataset.iso || active.value;
+    keepOrder();
+    closeCal();
+  });
+  document.addEventListener('click', (event) => {
+    const target = event.target as Node;
+    if (pop.hidden || pop.contains(target)) return;
+    if ((target as HTMLElement).closest?.('.date-face')) return;
+    closeCal();
+  });
+  document.addEventListener('keydown', (event) => { if (event.key === 'Escape') closeCal(); });
+  keepOrder();
   document.querySelectorAll<HTMLButtonElement>('[data-trip]').forEach((button) => {
     button.addEventListener('click', () => {
       const mode = button.dataset.trip || 'round';

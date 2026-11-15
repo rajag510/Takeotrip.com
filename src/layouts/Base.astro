@@ -157,7 +157,11 @@ function linkActive(href: string): boolean {
     ) : (
       <header class={chrome === 'tools' ? 'dhead' : 'dnav'}>
         <div class="dnavin">
-          <a class="dbrand" href="/">takeotrip<span>.com</span></a>
+          {chrome === 'motion' ? (
+            <a class="brand-link dbrand-logo" href="/"><Logo height={36} /></a>
+          ) : (
+            <a class="dbrand" href="/">takeotrip<span>.com</span></a>
+          )}
           <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
           <nav id="site-nav" class="dlinks" aria-label="Primary">
             {previewLinks.map(([label, href]) => <a href={href} class={linkActive(href) ? 'active' : undefined}>{label}</a>)}

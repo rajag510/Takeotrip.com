@@ -98,10 +98,9 @@ test('deal answers stay in range and the nav does not add Deals', () => {
   assert.equal(base.includes('href="/flight-status"'), true);
   assert.equal(base.includes('href="/deals"'), false);
   const index = readFileSync('src/pages/index.astro', 'utf8');
-  assert.equal(index.includes('href="/deals"'), true);
+  assert.equal(index.includes('Popular flight deals'), false);
   assert.equal(index.includes('href="#deals"'), false);
-  assert.equal(index.includes('See all deals'), true);
-  assert.equal(index.includes('id="deals"'), true);
+  assert.equal(index.includes('id="deals"'), false);
   const page = readFileSync('src/pages/deals.astro', 'utf8');
   assert.equal(page.includes('% off'), false);
   assert.equal(page.includes('<s>'), false);
