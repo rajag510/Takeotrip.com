@@ -3,7 +3,7 @@ title: How Takeotrip.com shows fares
 description: Cached fares, sample mode, the token that stays on the server, and what the Book button does.
 pubDate: 2026-11-01
 updatedDate: 2026-11-06
-author: Raja
+author: Arjun Mehta
 category: How it works
 tags:
   - fares

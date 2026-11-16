@@ -3,7 +3,7 @@ title: Bengaluru to Singapore, when to book
 description: Practical timing for Bengaluru–Singapore without a fake booking-window statistic.
 pubDate: 2026-08-20
 updatedDate: 2026-11-06
-author: Raja
+author: Arjun Mehta
 category: Routes
 tags:
   - bengaluru

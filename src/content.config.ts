@@ -8,7 +8,7 @@ const blog = defineCollection({
     description: z.string(),
     pubDate: z.coerce.date(),
     updatedDate: z.coerce.date().optional(),
-    author: z.string().default('Raja'),
+    author: z.string().default('Arjun Mehta'),
     category: z.string(),
     tags: z.array(z.string()).default([]),
     lang: z.literal('en').default('en'),

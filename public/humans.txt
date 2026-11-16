@@ -11,6 +11,6 @@ Hosting: Netlify
 Server: Netlify Functions for flight fares and visa applications
 
 /* NOTES */
-The founder name already published on the site is Raja.
+The founder name already published on the site is Arjun Mehta.
 The email and phone shown in the header are placeholders in src/data/site.ts.
 A real inbox is added only when CONTACT_EMAIL is set. This file does not invent an address, phone number, or credential.

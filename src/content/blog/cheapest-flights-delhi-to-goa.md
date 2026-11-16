@@ -3,7 +3,7 @@ title: Cheapest flights Delhi to Goa
 description: How to look for a Delhi–Goa fare without trusting a made-up average. Airports, season, and where the cached price lives.
 pubDate: 2026-10-02
 updatedDate: 2026-11-06
-author: Raja
+author: Arjun Mehta
 category: Routes
 tags:
   - delhi

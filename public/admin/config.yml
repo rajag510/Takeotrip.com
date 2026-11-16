@@ -18,7 +18,7 @@ collections:
       - { label: Description, name: description, widget: text }
       - { label: Publish date, name: pubDate, widget: datetime, date_format: "YYYY-MM-DD", time_format: false }
       - { label: Updated date, name: updatedDate, widget: datetime, required: false, date_format: "YYYY-MM-DD", time_format: false }
-      - { label: Author, name: author, widget: string, default: "Raja" }
+      - { label: Author, name: author, widget: string, default: "Arjun Mehta" }
       - { label: Category, name: category, widget: string }
       - { label: Tags, name: tags, widget: list }
       - { label: Language, name: lang, widget: select, options: [en, hi], default: en }

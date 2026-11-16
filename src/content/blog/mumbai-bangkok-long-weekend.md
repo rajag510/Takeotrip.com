@@ -3,7 +3,7 @@ title: A Mumbai to Bangkok long weekend
 description: How a short Mumbai–Bangkok trip is shaped, and where to confirm entry rules. No invented hotel prices.
 pubDate: 2026-07-15
 updatedDate: 2026-11-06
-author: Raja
+author: Arjun Mehta
 category: Guides
 tags:
   - mumbai
