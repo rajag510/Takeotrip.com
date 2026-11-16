@@ -1,6 +1,6 @@
 import { handleAlerts } from './alert-http.js';
 import { lowestByDay } from './calendar.js';
-import { hotellookUrl, sanitizeSubid } from './affiliate.js';
+import { aviasalesDayUrl, hotelPartnerUrl, sanitizeSubid } from './affiliate.js';
 import { mapStates, positionAccess } from './positions.js';
 import { corsHeaders } from './cors.js';
 import { env } from './env.js';
@@ -16,6 +16,10 @@ const placesCache = new Map<string, { at: number; body: unknown }>();
 const ratesCache = new Map<string, { at: number; body: unknown }>();
 const fxCache = new Map<string, { at: number; body: unknown }>();
 const dealsCache = new Map<string, { at: number; body: unknown }>();
+const calendarCache = new Map<string, { at: number; body: unknown }>();
+const cityFareCache = new Map<string, { at: number; body: unknown }>();
+
+const RECENT_PRICE_LABEL = 'Recent prices found by travellers, not live.';
 
 export type HandlerResult = {
   status: number;
@@ -154,15 +158,17 @@ function hotels(params: URLSearchParams): HandlerResult {
   const checkOut = params.get('checkOut') || '';
   const adults = Number(params.get('adults') || 2) || 2;
   if (destination.length < 2 || !isDate(checkIn) || !isDate(checkOut) || checkOut <= checkIn) {
-    return { status: 400, headers: noStore(), body: { ok: false, message: 'Add a city and dates before opening Hotellook.' } };
+    return { status: 400, headers: noStore(), body: { ok: false, message: 'Add a city and dates before opening Booking.com.' } };
   }
-  const location = hotellookUrl({
+  const location = hotelPartnerUrl({
     destination,
     checkIn,
     checkOut,
     adults,
     marker: env('TRAVELPAYOUTS_MARKER'),
     subid: params.get('subid') || 'takeotrip-hotels',
+    program: env('TRAVELPAYOUTS_HOTEL_PROGRAM'),
+    aid: env('TRAVELPAYOUTS_BOOKING_AID'),
   });
   return { status: 302, headers: { location, 'cache-control': 'no-store' } };
 }
@@ -236,6 +242,17 @@ async function deals(params: URLSearchParams): Promise<HandlerResult> {
   return { status: 200, headers: empty ? noStore() : jsonHeaders(3600), body: payload };
 }
 
+async function readPriceRows(url: URL, token: string): Promise<{ ok: true; rows: unknown } | { ok: false }> {
+  const response = await fetch(url, {
+    headers: { 'X-Access-Token': token, Accept: 'application/json' },
+    signal: AbortSignal.timeout(8000),
+  });
+  if (!response.ok) return { ok: false };
+  const data = await response.json() as { data?: unknown; success?: boolean };
+  if (data.success === false) return { ok: false };
+  return { ok: true, rows: data.data };
+}
+
 async function calendar(params: URLSearchParams): Promise<HandlerResult> {
   const origin = parsePlaceCode(params.get('origin') || '');
   const destination = parsePlaceCode(params.get('destination') || '');
@@ -245,43 +262,128 @@ async function calendar(params: URLSearchParams): Promise<HandlerResult> {
   }
   const token = env('TRAVELPAYOUTS_TOKEN');
   if (!token) {
-    return { status: 503, headers: noStore(), body: { ok: false, message: 'Cached prices are unavailable until the fare token is set. Sample fares are not shown here.' } };
+    return { status: 503, headers: noStore(), body: { ok: false, message: 'Recent prices are unavailable until the fare token is set. Sample fares are not shown here.' } };
   }
-  const url = new URL('https://api.travelpayouts.com/v2/prices/month-matrix');
-  url.searchParams.set('origin', origin);
-  url.searchParams.set('destination', destination);
-  url.searchParams.set('month', `${month}-01`);
-  url.searchParams.set('currency', 'inr');
-  url.searchParams.set('one_way', 'true');
-  url.searchParams.set('show_to_affiliates', 'true');
-  url.searchParams.set('limit', '31');
+  const subid = sanitizeSubid(params.get('subid') || 'takeotrip-calendar');
+  const cacheKey = `${origin}|${destination}|${month}|${subid}`;
+  const hit = calendarCache.get(cacheKey);
+  if (hit && Date.now() - hit.at < 3600_000) {
+    return { status: 200, headers: jsonHeaders(3600), body: hit.body };
+  }
+  const matrix = new URL('https://api.travelpayouts.com/v2/prices/month-matrix');
+  matrix.searchParams.set('origin', origin);
+  matrix.searchParams.set('destination', destination);
+  matrix.searchParams.set('month', `${month}-01`);
+  matrix.searchParams.set('currency', 'inr');
+  matrix.searchParams.set('one_way', 'true');
+  matrix.searchParams.set('show_to_affiliates', 'true');
+  matrix.searchParams.set('limit', '31');
+  const dated = new URL('https://api.travelpayouts.com/aviasales/v3/prices_for_dates');
+  dated.searchParams.set('origin', origin);
+  dated.searchParams.set('destination', destination);
+  dated.searchParams.set('departure_at', month);
+  dated.searchParams.set('currency', 'inr');
+  dated.searchParams.set('one_way', 'true');
+  dated.searchParams.set('sorting', 'price');
+  dated.searchParams.set('unique', 'false');
+  dated.searchParams.set('limit', '30');
+  dated.searchParams.set('direct', 'false');
   try {
-    const response = await fetch(url, {
-      headers: { 'X-Access-Token': token, Accept: 'application/json' },
-      signal: AbortSignal.timeout(8000),
-    });
-    if (!response.ok) {
+    let rows: unknown = [];
+    let sawOk = false;
+    const first = await readPriceRows(matrix, token);
+    if (first.ok) {
+      sawOk = true;
+      rows = first.rows;
+    }
+    if (lowestByDay(rows).length === 0) {
+      const second = await readPriceRows(dated, token);
+      if (second.ok) {
+        sawOk = true;
+        const extra = lowestByDay(second.rows);
+        if (extra.length) rows = second.rows;
+      }
+    }
+    if (!sawOk) {
       return { status: 502, headers: noStore(), body: { ok: false, message: 'The cached calendar did not respond.' } };
     }
-    const data = await response.json() as { data?: unknown; success?: boolean };
-    if (data.success === false) {
-      return { status: 502, headers: noStore(), body: { ok: false, message: 'The cached calendar did not respond.' } };
-    }
-    return {
-      status: 200,
-      headers: jsonHeaders(3600),
-      body: {
-        ok: true,
+    const marker = env('TRAVELPAYOUTS_MARKER');
+    const days = lowestByDay(rows).map((day) => ({
+      ...day,
+      href: aviasalesDayUrl({
         origin,
         destination,
-        month,
-        days: lowestByDay(data.data),
-        disclaimer: 'Cached prices, may change. Not a live checkout fare.',
-      },
+        depart: day.date,
+        marker,
+        subid,
+      }),
+    }));
+    const body = {
+      ok: true,
+      origin,
+      destination,
+      month,
+      days,
+      disclaimer: RECENT_PRICE_LABEL,
     };
+    if (days.length) calendarCache.set(cacheKey, { at: Date.now(), body });
+    return { status: 200, headers: days.length ? jsonHeaders(3600) : noStore(), body };
   } catch {
     return { status: 502, headers: noStore(), body: { ok: false, message: 'The cached calendar did not respond.' } };
   }
+}
+
+async function cityFares(params: URLSearchParams): Promise<HandlerResult> {
+  const origin = parsePlaceCode(params.get('origin') || '');
+  if (!origin) {
+    return { status: 400, headers: noStore(), body: { ok: false, message: 'Choose a city.', destinations: [] } };
+  }
+  const empty = {
+    ok: true,
+    source: 'unavailable' as const,
+    origin,
+    originName: placeLabel(origin),
+    destinations: [] as unknown[],
+    disclaimer: RECENT_PRICE_LABEL,
+    message: 'Recent prices are unavailable until the fare token is set. Sample fares are not shown here.',
+  };
+  const token = env('TRAVELPAYOUTS_TOKEN');
+  if (!token) return { status: 200, headers: noStore(), body: empty };
+  const hit = cityFareCache.get(origin);
+  if (hit && Date.now() - hit.at < 3600_000) {
+    return { status: 200, headers: jsonHeaders(3600), body: hit.body };
+  }
+  const city = await cachedCityFares(origin, 'takeotrip-from-city');
+  if (city.error === 'unauthorized') {
+    return { status: 401, headers: noStore(), body: { ...empty, ok: false, message: 'Travelpayouts refused the API token. Sample fares are not shown here.' } };
+  }
+  if (city.error === 'rate_limited') {
+    return { status: 429, headers: noStore(), body: { ...empty, ok: false, message: 'Aviasales is limiting fare requests. Wait a minute and try again.' } };
+  }
+  if (city.error === 'upstream') {
+    return { status: 502, headers: noStore(), body: { ...empty, ok: false, message: 'The cached fare service did not respond. Nothing was invented in its place.' } };
+  }
+  const destinations = city.offers.map((offer) => ({
+    destination: offer.destination,
+    destinationName: placeLabel(offer.destination),
+    depart: offer.departureAt?.slice(0, 10) || '',
+    returnDate: offer.returnAt?.slice(0, 10) || '',
+    price: offer.price,
+    currency: 'INR',
+    airlineName: offer.airlineName,
+    href: offer.bookUrl,
+  }));
+  const body = {
+    ok: true,
+    source: 'live',
+    origin,
+    originName: placeLabel(origin),
+    destinations,
+    disclaimer: RECENT_PRICE_LABEL,
+    ...(destinations.length === 0 ? { message: 'No recent prices came back for that city. Sample fares are not shown here.' } : {}),
+  };
+  if (destinations.length) cityFareCache.set(origin, { at: Date.now(), body });
+  return { status: 200, headers: destinations.length ? jsonHeaders(3600) : noStore(), body };
 }
 
 async function positions(): Promise<HandlerResult> {
@@ -426,14 +528,16 @@ export async function dispatch(urlString: string, ctx: { ip?: string; origin?: s
           ? 'positions'
           : url.pathname.endsWith('/alerts')
             ? 'alerts'
-            : url.pathname.endsWith('/calendar')
-              ? 'calendar'
-              : url.pathname.endsWith('/fx')
+    : url.pathname.endsWith('/calendar')
+      ? 'calendar'
+      : url.pathname.endsWith('/city-fares')
+        ? 'city-fares'
+        : url.pathname.endsWith('/fx')
                 ? 'fx'
                 : url.pathname.endsWith('/deals')
                   ? 'deals'
                   : 'flights';
-  const max = bucket === 'places' ? 60 : bucket === 'positions' ? 6 : bucket === 'alerts' ? 8 : bucket === 'calendar' || bucket === 'deals' ? 20 : 30;
+  const max = bucket === 'places' ? 60 : bucket === 'positions' ? 6 : bucket === 'alerts' ? 8 : bucket === 'calendar' || bucket === 'deals' || bucket === 'city-fares' ? 20 : 30;
   const gate = await allow(`${bucket}:${ip}`, max, 3600);
   if (!gate.ok) {
     return {
@@ -454,7 +558,9 @@ export async function dispatch(urlString: string, ctx: { ip?: string; origin?: s
             ? await handleAlerts(url, { ip, method: ctx.method, json: ctx.json })
             : url.pathname.endsWith('/calendar')
               ? await calendar(url.searchParams)
-              : url.pathname.endsWith('/fx')
+              : url.pathname.endsWith('/city-fares')
+                ? await cityFares(url.searchParams)
+                : url.pathname.endsWith('/fx')
                 ? await fx()
                 : url.pathname.endsWith('/deals')
                   ? await deals(url.searchParams)

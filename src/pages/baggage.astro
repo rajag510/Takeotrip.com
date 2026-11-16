@@ -1,0 +1,32 @@
+---
+import Base from '../layouts/Base.astro';
+import { baggageCarriers, CONFIRM_NOTE, FACT_CHECKED } from '../data/airline-facts';
+const regions = ['India', 'Gulf', 'Southeast Asia'] as const;
+---
+<Base title="Airline baggage allowance" description="Cabin and checked baggage quoted only from airline pages checked on 16 November 2026. Confirm with the airline." path="/baggage">
+  <section class="section">
+    <div class="wrap">
+      <p class="note"><a href="/check-in">Web check-in and reporting times</a> · <a href="/guides/baggage-web-check-in">Earlier baggage address</a></p>
+      <h1>Airline baggage allowance</h1>
+      <p class="lead">Checked on {FACT_CHECKED}. {CONFIRM_NOTE} Fare family, route, and membership can change the number on your ticket. Where a page did not state a kilogram, this guide only links.</p>
+      {regions.map((region) => (
+        <div>
+          <h2>{region === 'India' ? 'Indian airlines' : region}</h2>
+          <div class="guide-grid">
+            {baggageCarriers.filter((item) => item.region === region).map((item) => (
+              <article class="feature" id={item.id}>
+                <h3>{item.name}</h3>
+                <p class="note">Checked on {FACT_CHECKED}. {CONFIRM_NOTE}</p>
+                <ul>
+                  {item.facts.map((fact) => <li>{fact}</li>)}
+                </ul>
+                <p><a href={item.sourceUrl} rel="noopener noreferrer">{item.sourceLabel}</a></p>
+                <p><a href={`/check-in#${item.id}`}>Check-in for {item.name}</a></p>
+              </article>
+            ))}
+          </div>
+        </div>
+      ))}
+    </div>
+  </section>
+</Base>

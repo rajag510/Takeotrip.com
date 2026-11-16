@@ -4,7 +4,7 @@ This file describes what the code does. It is not a penetration test and not a g
 
 ## What the site is
 
-Takeotrip shows cached flight fares and sends the traveller to Aviasales or the airline to pay. Hotel search opens Hotellook. Holiday and other enquiries are HTML forms and are not stored by a host form product. Visa assistance, for seven countries, is filed by Takeotrip. The government decides the visa. The site cannot approve one.
+Takeotrip shows cached flight fares and sends the traveller to Aviasales or the airline to pay. Hotel search opens Booking.com through a Travelpayouts deeplink. Hotellook closed on 20 October 2025. Holiday and other enquiries are HTML forms and are not stored by a host form product. Visa assistance, for seven countries, is filed by Takeotrip. The government decides the visa. The site cannot approve one.
 
 ## Threat model
 

@@ -1,5 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
+import FareCalendar from '../../components/FareCalendar.astro';
 import { siteOrigin } from '../../lib/env';
 const origin = siteOrigin(Astro.site);
 const crumbs = {
@@ -11,76 +12,12 @@ const crumbs = {
   ],
 };
 ---
-<Base title="Cheap flight dates" description="A month of cached one-way fares for one route. Prices can change. Empty when the fare token is not set." path="/flights/dates" jsonLd={[crumbs]}>
+<Base title="Cheap flight dates" description="A month of recent one-way prices for one route. Empty when the fare token is not set. Not a live fare." path="/flights/dates" jsonLd={[crumbs]}>
   <section class="finder">
     <div class="wrap">
       <h1>Cheap dates</h1>
-      <p class="lead">Lowest cached one-way fare for each day that Travelpayouts returned. Cached prices, may change. This grid does not show sample fares.</p>
-      <form class="search-card" id="calendar-form">
-        <div class="form-grid form-grid-flight">
-          <div class="field"><label for="cal-from">From</label><input id="cal-from" name="origin" required placeholder="DEL" maxlength="40" /></div>
-          <div class="field"><label for="cal-to">To</label><input id="cal-to" name="destination" required placeholder="DXB" maxlength="40" /></div>
-          <div class="field"><label for="cal-month">Month</label><input id="cal-month" name="month" required placeholder="2026-12" maxlength="7" /></div>
-          <button class="btn btn-blue" type="submit">Show the month</button>
-        </div>
-        <p class="form-error" id="cal-error" role="alert"></p>
-      </form>
-      <p class="note" id="cal-note"></p>
-      <div class="calendar-grid" id="cal-grid"></div>
+      <p class="lead">Recent prices found by travellers, not live. A day opens Aviasales. This grid does not show sample fares.</p>
+      <FareCalendar origin="DEL" destination="DXB" subid="takeotrip-dates" />
     </div>
   </section>
 </Base>
-<script>
-  import { formatMoney } from '../../lib/format';
-  const form = document.querySelector<HTMLFormElement>('#calendar-form');
-  const grid = document.querySelector<HTMLElement>('#cal-grid');
-  const note = document.querySelector<HTMLElement>('#cal-note');
-  const error = document.querySelector<HTMLElement>('#cal-error');
-  async function load(origin: string, destination: string, month: string) {
-    if (!grid || !note || !error) return;
-    error.textContent = '';
-    note.textContent = 'Loading cached prices…';
-    grid.replaceChildren();
-    const response = await fetch(`/api/calendar?origin=${encodeURIComponent(origin)}&destination=${encodeURIComponent(destination)}&month=${encodeURIComponent(month)}`);
-    const body = await response.json() as { ok?: boolean; message?: string; disclaimer?: string; days?: { date: string; price: number }[] };
-    if (!response.ok || !body.ok) {
-      note.textContent = '';
-      error.textContent = body.message || 'Cached prices are unavailable.';
-      return;
-    }
-    note.textContent = body.disclaimer || 'Cached prices, may change.';
-    if (!body.days?.length) {
-      error.textContent = 'No cached fares came back for that month.';
-      return;
-    }
-    for (const day of body.days) {
-      const link = document.createElement('a');
-      link.className = 'cal-day';
-      link.href = `/search?origin=${encodeURIComponent(origin)}&destination=${encodeURIComponent(destination)}&depart=${day.date}&adults=1&trip=oneway&currency=INR&subid=takeotrip-calendar`;
-      const date = document.createElement('span');
-      date.textContent = day.date.slice(8);
-      const price = document.createElement('strong');
-      price.textContent = formatMoney(day.price, 'INR');
-      link.append(date, price);
-      grid.append(link);
-    }
-  }
-  form?.addEventListener('submit', (event) => {
-    event.preventDefault();
-    const data = new FormData(form);
-    const params = new URLSearchParams({
-      origin: String(data.get('origin') || ''),
-      destination: String(data.get('destination') || ''),
-      month: String(data.get('month') || ''),
-    });
-    history.replaceState(null, '', `?${params}`);
-    void load(params.get('origin') || '', params.get('destination') || '', params.get('month') || '');
-  });
-  const initial = new URLSearchParams(location.search);
-  if (initial.get('origin') && initial.get('destination') && initial.get('month')) {
-    (form?.elements.namedItem('origin') as HTMLInputElement).value = initial.get('origin') || '';
-    (form?.elements.namedItem('destination') as HTMLInputElement).value = initial.get('destination') || '';
-    (form?.elements.namedItem('month') as HTMLInputElement).value = initial.get('month') || '';
-    void load(initial.get('origin') || '', initial.get('destination') || '', initial.get('month') || '');
-  }
-</script>

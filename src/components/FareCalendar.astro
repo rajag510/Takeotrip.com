@@ -1,0 +1,178 @@
+---
+interface Props {
+  origin?: string;
+  destination?: string;
+  autoload?: boolean;
+  subid?: string;
+}
+const { origin = 'DEL', destination = 'DXB', autoload = false, subid = 'takeotrip-calendar' } = Astro.props;
+const month = new Intl.DateTimeFormat('en-CA', {
+  timeZone: 'Asia/Kolkata',
+  year: 'numeric',
+  month: '2-digit',
+  day: '2-digit',
+}).format(new Date()).slice(0, 7);
+---
+<div class="fare-calendar" data-autoload={autoload ? 'true' : 'false'} data-subid={subid}>
+  <form class="search-card calendar-form">
+    <div class="form-grid form-grid-flight">
+      <div class="field">
+        <label for={`cal-from-${subid}`}>From</label>
+        <input id={`cal-from-${subid}`} name="origin" required maxlength="40" value={origin} autocomplete="off" />
+      </div>
+      <div class="field">
+        <label for={`cal-to-${subid}`}>To</label>
+        <input id={`cal-to-${subid}`} name="destination" required maxlength="40" value={destination} autocomplete="off" />
+      </div>
+      <div class="field">
+        <label for={`cal-month-${subid}`}>Month</label>
+        <input id={`cal-month-${subid}`} name="month" type="month" required value={month} />
+      </div>
+      <button class="btn btn-blue" type="submit">Show the month</button>
+    </div>
+    <p class="form-error" data-cal-error role="alert"></p>
+  </form>
+  <p class="note" data-cal-note>Recent prices found by travellers, not live.</p>
+  <div class="month-tools">
+    <button class="btn" type="button" data-cal-prev>Previous month</button>
+    <button class="btn" type="button" data-cal-next>Next month</button>
+  </div>
+  <div class="month-grid" data-cal-grid></div>
+</div>
+<script>
+  import { formatMoney } from '../lib/format';
+
+  const weekday = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+
+  function istToday(): string {
+    return new Intl.DateTimeFormat('en-CA', {
+      timeZone: 'Asia/Kolkata',
+      year: 'numeric',
+      month: '2-digit',
+      day: '2-digit',
+    }).format(new Date());
+  }
+
+  function shiftMonth(month: string, delta: number): string {
+    const [year, raw] = month.split('-').map(Number);
+    const date = new Date(Date.UTC(year, (raw || 1) - 1 + delta, 1));
+    const y = date.getUTCFullYear();
+    const m = String(date.getUTCMonth() + 1).padStart(2, '0');
+    return `${y}-${m}`;
+  }
+
+  function boot(root: HTMLElement) {
+    if (root.dataset.bound === 'true') return;
+    root.dataset.bound = 'true';
+    const form = root.querySelector<HTMLFormElement>('form');
+    const grid = root.querySelector<HTMLElement>('[data-cal-grid]');
+    const note = root.querySelector<HTMLElement>('[data-cal-note]');
+    const error = root.querySelector<HTMLElement>('[data-cal-error]');
+    const monthInput = form?.querySelector<HTMLInputElement>('[name="month"]');
+    if (!form || !grid || !note || !error || !monthInput) return;
+
+    async function load() {
+      const data = new FormData(form);
+      const origin = String(data.get('origin') || '').trim();
+      const destination = String(data.get('destination') || '').trim();
+      const month = String(data.get('month') || '').trim();
+      error.textContent = '';
+      note.textContent = 'Loading recent prices…';
+      grid.replaceChildren();
+      const subid = root.dataset.subid || 'takeotrip-calendar';
+      const params = new URLSearchParams({ origin, destination, month, subid });
+      const response = await fetch(`/api/calendar?${params}`);
+      const body = await response.json() as {
+        ok?: boolean;
+        message?: string;
+        disclaimer?: string;
+        days?: { date: string; price: number; href?: string }[];
+      };
+      note.textContent = body.disclaimer || 'Recent prices found by travellers, not live.';
+      if (!response.ok || !body.ok) {
+        error.textContent = body.message || 'Recent prices are unavailable.';
+        return;
+      }
+      const byDate = new Map((body.days || []).map((day) => [day.date, day]));
+      const [year, monthNumber] = month.split('-').map(Number);
+      if (!year || !monthNumber) {
+        error.textContent = 'Choose a month.';
+        return;
+      }
+      const first = new Date(Date.UTC(year, monthNumber - 1, 1));
+      const lead = (first.getUTCDay() + 6) % 7;
+      const count = new Date(Date.UTC(year, monthNumber, 0)).getUTCDate();
+      const today = istToday();
+      for (const label of weekday) {
+        const cell = document.createElement('div');
+        cell.className = 'cal-dow';
+        cell.textContent = label;
+        grid.append(cell);
+      }
+      for (let i = 0; i < lead; i += 1) {
+        const cell = document.createElement('div');
+        cell.className = 'cal-empty';
+        cell.setAttribute('aria-hidden', 'true');
+        grid.append(cell);
+      }
+      for (let day = 1; day <= count; day += 1) {
+        const date = `${month}-${String(day).padStart(2, '0')}`;
+        const fare = byDate.get(date);
+        if (!fare?.href || date < today) {
+          const cell = document.createElement('div');
+          cell.className = 'cal-day cal-muted';
+          const num = document.createElement('span');
+          num.textContent = String(day);
+          cell.append(num);
+          if (fare && date < today) {
+            const price = document.createElement('strong');
+            price.textContent = formatMoney(fare.price, 'INR');
+            cell.append(price);
+            cell.setAttribute('aria-label', `${date}, ${formatMoney(fare.price, 'INR')}. A past date, so it is not a search link.`);
+          } else {
+            cell.setAttribute('aria-label', `${date}. No recent price.`);
+          }
+          grid.append(cell);
+          continue;
+        }
+        const link = document.createElement('a');
+        link.className = 'cal-day';
+        link.href = fare.href;
+        link.target = '_blank';
+        link.rel = 'noopener noreferrer';
+        link.setAttribute('aria-label', `${date}, ${formatMoney(fare.price, 'INR')}. Recent price, not live. Opens Aviasales.`);
+        const num = document.createElement('span');
+        num.textContent = String(day);
+        const price = document.createElement('strong');
+        price.textContent = formatMoney(fare.price, 'INR');
+        link.append(num, price);
+        grid.append(link);
+      }
+      if (!body.days?.length) error.textContent = 'No recent prices came back for that month.';
+    }
+
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      void load();
+    });
+    root.querySelector('[data-cal-prev]')?.addEventListener('click', () => {
+      monthInput.value = shiftMonth(monthInput.value, -1);
+      void load();
+    });
+    root.querySelector('[data-cal-next]')?.addEventListener('click', () => {
+      monthInput.value = shiftMonth(monthInput.value, 1);
+      void load();
+    });
+    const initial = new URLSearchParams(location.search);
+    const originInput = form.querySelector<HTMLInputElement>('[name="origin"]');
+    const destinationInput = form.querySelector<HTMLInputElement>('[name="destination"]');
+    if (initial.get('origin') && initial.get('destination') && initial.get('month') && originInput && destinationInput) {
+      originInput.value = initial.get('origin') || '';
+      destinationInput.value = initial.get('destination') || '';
+      monthInput.value = initial.get('month') || '';
+      void load();
+    } else if (root.dataset.autoload === 'true') void load();
+  }
+
+  document.querySelectorAll<HTMLElement>('.fare-calendar').forEach(boot);
+</script>

@@ -1,0 +1,99 @@
+---
+import Base from '../../../layouts/Base.astro';
+import { fromCities } from '../../../data/from-cities';
+import { routes } from '../../../data/routes';
+import { addDays, defaultDepart } from '../../../lib/format';
+
+export function getStaticPaths() {
+  return fromCities.map((city) => ({ params: { slug: city.slug }, props: { city } }));
+}
+const { city } = Astro.props;
+const depart = defaultDepart();
+const back = addDays(depart, 6);
+const written = routes.filter((route) => route.origin === city.code);
+const otherCities = fromCities.filter((item) => item.slug !== city.slug);
+---
+<Base title={`Flights from ${city.name}`} description={city.description} path={`/flights/from/${city.slug}`}>
+  <section class="section">
+    <div class="wrap">
+      <p class="note"><a href="/flights">Flight search</a></p>
+      <h1>Flights from {city.name}</h1>
+      <p class="lead">{city.blurb} Recent prices found by travellers, not live.</p>
+      <div id="city-fares" data-origin={city.code} aria-live="polite">
+        <p>Loading recent prices…</p>
+      </div>
+      <h2>Search without a listed price</h2>
+      <ul>
+        {city.searches.map((item) => (
+          <li>
+            <a href={`/search?origin=${city.code}&destination=${item.code}&depart=${depart}&return=${back}&adults=1&trip=round&currency=INR&subid=takeotrip-from-${city.slug}`}>
+              Search {city.name} to {item.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+      <h2>When the list is empty</h2>
+      <p>{city.fallback}</p>
+      {written.length > 0 && (
+        <>
+          <h2>Route notes</h2>
+          <ul>{written.map((route) => <li><a href={`/flights/${route.slug}`}>{route.title}</a></li>)}</ul>
+        </>
+      )}
+      <h2>Other cities</h2>
+      <ul>{otherCities.map((item) => <li><a href={`/flights/from/${item.slug}`}>Flights from {item.name}</a></li>)}</ul>
+      <p><a href="/currency-converter">Currency converter</a> · <a href="/baggage">Baggage allowance</a> · <a href="/weekend-trips">Weekend trips</a></p>
+    </div>
+  </section>
+</Base>
+<script>
+  import { formatMoney } from '../../../lib/format';
+  const root = document.querySelector<HTMLElement>('#city-fares');
+  const origin = root?.dataset.origin || '';
+  if (root && origin) {
+    fetch(`/api/city-fares?origin=${encodeURIComponent(origin)}`).then(async (response) => {
+      const body = await response.json() as {
+        ok?: boolean;
+        message?: string;
+        disclaimer?: string;
+        destinations?: { destinationName: string; depart: string; returnDate: string; price: number; airlineName?: string; href: string }[];
+      };
+      root.replaceChildren();
+      const rows = body.destinations || [];
+      if (!response.ok || body.ok === false || rows.length === 0) {
+        const empty = document.createElement('p');
+        empty.textContent = body.message || 'No recent prices are listed. Use the search links below.';
+        root.append(empty);
+        return;
+      }
+      const note = document.createElement('p');
+      note.className = 'note';
+      note.textContent = body.disclaimer || 'Recent prices found by travellers, not live.';
+      root.append(note);
+      const list = document.createElement('div');
+      list.className = 'guide-grid';
+      for (const row of rows) {
+        const card = document.createElement('article');
+        card.className = 'feature';
+        const title = document.createElement('h3');
+        title.textContent = row.destinationName;
+        const price = document.createElement('p');
+        price.className = 'price-line';
+        price.textContent = formatMoney(row.price, 'INR');
+        const meta = document.createElement('p');
+        const when = [row.depart, row.returnDate].filter(Boolean).join(' to ');
+        meta.textContent = [when, row.airlineName].filter(Boolean).join(' · ');
+        const link = document.createElement('a');
+        link.href = row.href;
+        link.target = '_blank';
+        link.rel = 'noopener noreferrer';
+        link.textContent = 'Open this recent itinerary on Aviasales';
+        card.append(title, price, meta, link);
+        list.append(card);
+      }
+      root.append(list);
+    }).catch(() => {
+      root.textContent = 'Recent prices did not load. Use the search links below. Nothing was invented in their place.';
+    });
+  }
+</script>

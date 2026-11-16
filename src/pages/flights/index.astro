@@ -3,6 +3,8 @@ import Base from '../../layouts/Base.astro';
 import Faq from '../../components/Faq.astro';
 import SearchPanel from '../../components/SearchPanel.astro';
 import PopularRoutes from '../../components/PopularRoutes.astro';
+import FareCalendar from '../../components/FareCalendar.astro';
+import { fromCities } from '../../data/from-cities';
 import { routes } from '../../data/routes';
 import { faqPageLd, homeFaqs } from '../../lib/faq';
 const english = routes;
@@ -21,8 +23,17 @@ const english = routes;
   <PopularRoutes />
   <section class="section">
     <div class="wrap">
+      <h2>Fare calendar</h2>
+      <p class="lead">A month of the cheapest recent one-way prices. Recent prices found by travellers, not live. A day with a price opens Aviasales. An empty day is not a fare.</p>
+      <FareCalendar origin="DEL" destination="DXB" autoload={true} subid="takeotrip-flights" />
+      <p class="note"><a href="/flights/dates">Open the calendar on its own page</a></p>
+    </div>
+  </section>
+  <section class="section">
+    <div class="wrap">
       <h2>Flights from a city</h2>
       <ul>
+        {fromCities.map((city) => <li><a href={`/flights/from/${city.slug}`}>Flights from {city.name}</a></li>)}
         <li><a href="/flights/cheap-flights-from-delhi">Cheap flights from Delhi</a></li>
         <li><a href="/flights/cheap-flights-from-mumbai">Cheap flights from Mumbai</a></li>
         <li><a href="/flights/cheap-flights-from-bangalore">Cheap flights from Bangalore</a></li>

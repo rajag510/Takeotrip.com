@@ -23,6 +23,7 @@ function devApi() {
         const url = req.url || '';
         const pathOnly = (url.split('?')[0].replace(/\/$/, '') || '/');
         const gone = {
+          '/guides/baggage-web-check-in': '/baggage',
           '/hi/flights/delhi-se-dubai': '/flights/delhi-to-dubai',
           '/hi/flights/delhi-se-goa': '/flights/delhi-to-goa',
           '/blog/delhi-se-goa-sasta-ticket': '/blog/cheapest-flights-delhi-to-goa',

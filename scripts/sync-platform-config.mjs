@@ -7,7 +7,7 @@ import path from 'node:path';
  * Vercel is the default host. Cloudflare Pages reads the public files from dist.
  */
 
-const publicCsp = "default-src 'self'; img-src 'self' data: https://pics.avs.io https://tpembars.com https://tpwdgt.com https://tpo.gg https://tpemb.com https://getrentacar.com https://images.unsplash.com https://static.wixstatic.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://tpwdgt.com; script-src 'self' 'unsafe-inline' https://tpembars.com https://tpwdgt.com https://tpo.gg https://tpemb.com; connect-src 'self' https://tpembars.com https://tpwdgt.com https://tpo.gg https://tpemb.com https://getrentacar.com https://api.open-meteo.com https://geocoding-api.open-meteo.com; font-src 'self' data: https://fonts.gstatic.com; frame-src https://tpembars.com https://tpwdgt.com https://getrentacar.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self'";
+const publicCsp = "default-src 'self'; img-src 'self' data: https://pics.avs.io https://tpembars.com https://tpwdgt.com https://tpo.gg https://tpemb.com https://tp.media https://www.booking.com https://booking.com https://getrentacar.com https://images.unsplash.com https://static.wixstatic.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://tpwdgt.com; script-src 'self' 'unsafe-inline' https://tpembars.com https://tpwdgt.com https://tpo.gg https://tpemb.com; connect-src 'self' https://tpembars.com https://tpwdgt.com https://tpo.gg https://tpemb.com https://tp.media https://www.booking.com https://booking.com https://getrentacar.com https://api.open-meteo.com https://geocoding-api.open-meteo.com; font-src 'self' data: https://fonts.gstatic.com; frame-src https://tpembars.com https://tpwdgt.com https://tp.media https://www.booking.com https://booking.com https://getrentacar.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self'";
 const adminCsp = "default-src 'self' https://unpkg.com; img-src 'self' data: https:; style-src 'self' 'unsafe-inline' https://unpkg.com https://fonts.googleapis.com; script-src 'self' 'unsafe-inline' https://unpkg.com; connect-src 'self' https:; font-src 'self' data: https: https://fonts.gstatic.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self'";
 const trackCsp = "default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; script-src 'self' 'unsafe-inline'; connect-src 'self'; font-src 'self' data: https://fonts.gstatic.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self'";
 const applyCsp = "default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; script-src 'self' 'unsafe-inline' https://challenges.cloudflare.com; frame-src https://challenges.cloudflare.com; connect-src 'self' https://challenges.cloudflare.com; font-src 'self' data: https://fonts.gstatic.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self'";
@@ -69,6 +69,8 @@ const groups = [
 ];
 
 const redirects = [
+  ['/guides/baggage-web-check-in', '/baggage', 301],
+  ['/guides/baggage-web-check-in/', '/baggage', 301],
   ['/tools/currency', '/currency-converter', 301],
   ['/tools/currency/', '/currency-converter', 301],
   ['/tools/budget', '/trip-budget-calculator', 301],

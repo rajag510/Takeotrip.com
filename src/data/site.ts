@@ -57,7 +57,7 @@ export const features = [
   },
   {
     title: 'Handpicked hotels',
-    text: 'Hotel search opens on Hotellook. We do not hold hotel inventory.',
+    text: 'Hotel search opens on Booking.com. We do not hold hotel inventory.',
     href: '/#search',
   },
   {

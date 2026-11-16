@@ -67,8 +67,15 @@ const inbox = contactEmail();
 const here = path.split('?')[0].replace(/\/$/, '') || '/';
 function navCurrent(href: string): 'page' | undefined {
   if (href.includes('#')) return undefined;
+  if (href === '/baggage') {
+    return guidePaths.some((item) => here === item || here.startsWith('/guides/')) ? 'page' : undefined;
+  }
+  if (href === '/tools') {
+    return here === '/tools' || here.startsWith('/tools/') || here === '/currency-converter' || here === '/trip-budget-calculator' || here === '/flight-status' || here === '/visa-map' ? 'page' : undefined;
+  }
   const target = href.replace(/\/$/, '') || '/';
   if (target === '/') return here === '/' ? 'page' : undefined;
+  if (target === '/flights' && (here.startsWith('/tools/') || guidePaths.includes(here))) return undefined;
   return here === target || here.startsWith(`${target}/`) ? 'page' : undefined;
 }
 const links = [
@@ -76,17 +83,20 @@ const links = [
   ['Hotels', '/hotels'],
   ['Holidays', '/holidays'],
   ['Visa', '/visa'],
+  ['Guides', '/baggage'],
+  ['Tools', '/tools'],
 ];
 const previewLinks = [
   ['Flights', '/flights'],
   ['Hotels', '/hotels'],
   ['Visa', '/visa'],
-  ['Travel tools', '/currency-converter'],
+  ['Travel tools', '/tools'],
 ];
-const toolPaths = ['/currency-converter', '/trip-budget-calculator', '/flight-' + 'status', '/tracker', '/visa-map', '/flights/dates'];
+const toolPaths = ['/currency-converter', '/trip-budget-calculator', '/flight-' + 'status', '/tracker', '/visa-map', '/flights/dates', '/tools'];
+const guidePaths = ['/baggage', '/check-in', '/weekend-trips'];
 function linkActive(href: string): boolean {
   if (href === '/flights') return (here === '/' || here === '/flights' || here.startsWith('/flights/')) && !toolPaths.includes(here);
-  if (href === '/currency-converter') return toolPaths.some((item) => here === item || here.startsWith('/tools/'));
+  if (href === '/tools') return here === '/tools' || here.startsWith('/tools/') || toolPaths.some((item) => here === item);
   return here === href || here.startsWith(`${href}/`);
 }
 ---
@@ -189,11 +199,15 @@ function linkActive(href: string): boolean {
             <li><a href="/privacy">Privacy</a></li>
             <li><a href="/terms">Terms</a></li>
             <li><a href="/disclosure">Affiliate disclosure</a></li>
+            <li><a href="/baggage">Baggage allowance</a></li>
+            <li><a href="/check-in">Airline check-in</a></li>
+            <li><a href="/weekend-trips">Weekend trips</a></li>
+            <li><a href="/tools">Travel tools</a></li>
+            <li><a href="/tools/packing-checklist">Packing checklist</a></li>
             <li><a href="/flight-status">Check flight status</a></li>
             <li><a href="/currency-converter">Currency converter</a></li>
             <li><a href="/visa-map">Visa map</a></li>
             <li><a href="/trip-budget-calculator">Trip budget</a></li>
-            <li><a href="/guides/baggage-web-check-in">Baggage and check-in</a></li>
           </ul>
         </div>
         <div>

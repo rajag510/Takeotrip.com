@@ -7,11 +7,11 @@ const today = isoDay();
 const checkIn = defaultDepart();
 const checkOut = addDays(checkIn, 3);
 ---
-<Base title="Search hotels" description="Hotel search opens on Hotellook. Guides for Dubai and Bangkok say where people stay. Takeotrip does not set room rates." path="/hotels" jsonLd={[faqPageLd(hotelFaqs)]}>
+<Base title="Search hotels" description="Hotel search opens Booking.com via Travelpayouts. Hotellook closed in October 2025. No room rates on this page." path="/hotels" jsonLd={[faqPageLd(hotelFaqs)]}>
   <section class="finder">
     <div class="wrap">
       <h1>Search hotels</h1>
-      <p class="lead">Takeotrip does not hold rooms. This search opens Hotellook with the city, dates, and adult count. The price you see there is theirs.</p>
+      <p class="lead">Takeotrip does not hold rooms. Hotellook closed on 20 October 2025. This search opens Booking.com through Travelpayouts with the city, dates, and adult count. The price you see there is theirs.</p>
       <form class="search-card" action="/api/hotels" method="get" id="hotel-search">
         <div class="form-grid form-grid-hotel">
           <div class="field">
@@ -39,7 +39,7 @@ const checkOut = addDays(checkIn, 3);
         </div>
         <input type="hidden" name="subid" value="takeotrip-hotels-page" />
         <p class="form-error" data-hotel-error role="alert"></p>
-        <p class="note">Rooms are chosen on Hotellook. This form does not send a room count, because that parameter is not part of the handoff we already use.</p>
+        <p class="note">Rooms are chosen on Booking.com. This form does not send a room count. If the affiliate marker is not set, the same search still opens without tracking.</p>
       </form>
     </div>
   </section>

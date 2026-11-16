@@ -8,4 +8,4 @@ The calculator at `/trip-budget-calculator` is a planning form. It is not a quot
 - Food and local transport are per person per night, using the number of nights between the two dates. The return date is not an extra day.
 - There is no automatic buffer or tax.
 - The destination total uses European Central Bank reference rates from `/api/fx`. If that currency is missing, only the rupee total is shown.
-- Flight search uses `subid=takeotrip-budget`. Hotel search opens the existing Hotellook handoff with the same subid. The marker stays on the server.
+- Flight search uses `subid=takeotrip-budget`. Hotel search opens the Booking.com handoff with the same subid. The marker stays on the server.

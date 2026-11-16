@@ -32,7 +32,9 @@ Set these on the host. No values belong in this file.
 | Name | Where |
 | --- | --- |
 | `TRAVELPAYOUTS_TOKEN` | Server |
-| `TRAVELPAYOUTS_MARKER` | Server, then the outbound book link |
+| `TRAVELPAYOUTS_MARKER` | Server, then the outbound book link and the hotel deeplink |
+| `TRAVELPAYOUTS_HOTEL_PROGRAM` | Server. Optional. Travelpayouts campaign id on the hotel deeplink (`p`). Defaults to `2076`, the Booking.com id in Travelpayouts' own deeplink example. Hotellook closed on 20 October 2025, and Travelpayouts says no hotel brand currently offers an API to partners. |
+| `TRAVELPAYOUTS_BOOKING_AID` | Server. Optional. Booking.com `aid`. Added to the search URL only when it is set. |
 | `SITE_URL` | Build. Canonical origin, no trailing slash |
 | `BOOKINGS_COUNT` | Build |
 | `CONTACT_EMAIL` | Build |

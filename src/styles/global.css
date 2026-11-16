@@ -332,14 +332,37 @@ a.feature:focus-visible, a.deal:focus-visible, a.utility:focus-visible, a.post-c
 .price-line { font-weight: 800; color: var(--navy); font-size: 1.35rem; margin: 0.2rem 0; }
 .holiday-card ul { margin: 0.4rem 0 0.9rem; padding-left: 1.1rem; color: var(--muted); }
 .holiday-card .btn { width: 100%; }
-.calendar-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 0.45rem; margin-top: 1rem; }
+.calendar-grid, .month-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 0.45rem; margin-top: 1rem; }
+.cal-dow { font-size: 0.75rem; font-weight: 700; color: var(--muted); text-align: center; }
+.cal-empty { min-height: 72px; }
 .cal-day {
   display: flex; flex-direction: column; gap: 0.2rem; min-height: 72px; padding: 0.45rem;
   border: 1px solid var(--line); border-radius: 12px; background: #fff; text-decoration: none; color: var(--ink);
 }
 .cal-day strong { color: var(--navy); font-size: 0.85rem; }
 .cal-day:hover, .cal-day:focus-visible { border-color: var(--blue); color: var(--blue); }
-@media (max-width: 640px) { .calendar-grid { grid-template-columns: repeat(3, 1fr); } }
+.cal-muted { background: var(--soft); color: var(--muted); }
+.month-tools { display: flex; gap: 0.6rem; flex-wrap: wrap; margin-top: 0.8rem; }
+.guide-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin: 1rem 0 1.6rem; }
+.guide-grid .feature h2, .guide-grid .feature h3 { margin: 0 0 0.45rem; }
+.guide-grid .feature ul { margin: 0.4rem 0 0.8rem; padding-left: 1.1rem; }
+.checklist fieldset { border: 0; margin: 0 0 1rem; padding: 0; }
+.checklist legend { font-family: var(--heading); font-weight: 700; font-size: 1.2rem; margin-bottom: 0.4rem; }
+.check-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.7rem; }
+.check-list li {
+  background: linear-gradient(180deg, #ffffff 0%, #f4f6fd 100%);
+  border-radius: 16px;
+  box-shadow: inset 0 1px 0 #fff, 0 4px 0 #d7def2, 0 8px 0 #c5cce4, 0 14px 18px rgba(18, 22, 82, 0.08);
+}
+.check-list label { display: flex; gap: 0.75rem; align-items: flex-start; padding: 0.85rem 1rem; cursor: pointer; }
+.check-list input { width: 1.15rem; height: 1.15rem; margin-top: 0.2rem; accent-color: var(--navy); }
+.check-actions { display: flex; gap: 0.6rem; flex-wrap: wrap; margin-top: 0.4rem; }
+@media (max-width: 800px) { .guide-grid { grid-template-columns: 1fr; } }
+@media (max-width: 640px) {
+  .month-grid, .calendar-grid { gap: 0.25rem; }
+  .cal-day { min-height: 58px; padding: 0.28rem; }
+  .cal-day strong, .cal-dow { font-size: 0.68rem; }
+}
 .holiday-fallback {
   display: grid; place-items: center; background: var(--navy); color: #fff;
   font-weight: 700; letter-spacing: -0.02em; font-size: 1.4rem;

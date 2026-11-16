@@ -8,6 +8,9 @@ import { handleApi } from '../src/lib/api';
 import { allow, clientIp, resetLimits } from '../src/lib/limit';
 import { alertsReady, parseAlertDraft } from '../src/lib/alerts';
 import { lowestByDay } from '../src/lib/calendar';
+import { aviasalesDayUrl, hotelPartnerUrl } from '../src/lib/affiliate';
+import { baggageCarriers, checkInCarriers, FACT_CHECKED } from '../src/data/airline-facts';
+import { fromCities } from '../src/data/from-cities';
 import { visaCountries } from '../src/lib/visa';
 import { budgetInInr, nightsBetween, roomsFor, toCurrency } from '../src/lib/budget';
 import { socialLinks, visibleSocials } from '../src/data/social';
@@ -308,6 +311,72 @@ test('aircraft positions stay blocked without a commercial licence', async () =>
   assert.equal(mapStates([['abc123', 'AI101', 'India', 1, 1, null, null, 1000, false]]).length, 0);
   if (previous === undefined) delete process.env.OPENSKY_COMMERCIAL_OK;
   else process.env.OPENSKY_COMMERCIAL_OK = previous;
+});
+
+test('hotel handoff uses Booking.com and does not call Hotellook', async () => {
+  const wrapped = hotelPartnerUrl({
+    destination: 'Dubai',
+    checkIn: '2026-12-01',
+    checkOut: '2026-12-04',
+    adults: 2,
+    marker: '12345',
+    subid: 'takeotrip-hotels',
+  });
+  const url = new URL(wrapped);
+  assert.equal(url.hostname, 'tp.media');
+  assert.equal(url.searchParams.get('marker'), '12345');
+  assert.equal(url.searchParams.get('p'), '2076');
+  const dest = new URL(url.searchParams.get('u') || '');
+  assert.equal(dest.hostname, 'www.booking.com');
+  assert.equal(dest.searchParams.get('ss'), 'Dubai');
+  assert.equal(wrapped.includes('hotellook'), false);
+  const plain = hotelPartnerUrl({
+    destination: 'Goa',
+    checkIn: '2026-12-01',
+    checkOut: '2026-12-04',
+    adults: 1,
+    marker: ' ',
+    subid: 'takeotrip-hotels',
+  });
+  assert.equal(new URL(plain).hostname, 'www.booking.com');
+  const jump = await dispatch('https://takeotrip.com/api/hotels?destination=Dubai&checkIn=2026-12-01&checkOut=2026-12-04&adults=2&subid=takeotrip-hotels');
+  assert.equal(jump.status, 302);
+  const location = String(jump.headers.location);
+  assert.equal(location.includes('hotellook'), false);
+  assert.equal(location.includes('booking.com'), true);
+});
+
+test('city fares and the calendar do not invent prices without a token', async () => {
+  const previous = process.env.TRAVELPAYOUTS_TOKEN;
+  delete process.env.TRAVELPAYOUTS_TOKEN;
+  const city = await dispatch('https://takeotrip.com/api/city-fares?origin=DEL');
+  assert.equal(city.status, 200);
+  const payload = city.body as { destinations: unknown[]; disclaimer: string };
+  assert.deepEqual(payload.destinations, []);
+  assert.match(payload.disclaimer, /not live/);
+  const calendar = await dispatch('https://takeotrip.com/api/calendar?origin=DEL&destination=DXB&month=2026-12');
+  assert.equal(calendar.status, 503);
+  const dated = lowestByDay([{ departure_at: '2026-12-03T10:00:00', price: 5400 }]);
+  assert.equal(dated.length, 1);
+  assert.equal(dated[0].price, 5400);
+  const href = aviasalesDayUrl({ origin: 'DEL', destination: 'DXB', depart: '2026-12-03', marker: '99', subid: 'takeotrip-calendar' });
+  assert.equal(new URL(href).searchParams.get('marker'), '99');
+  assert.equal(href.includes('aviasales.com'), true);
+  if (previous === undefined) delete process.env.TRAVELPAYOUTS_TOKEN;
+  else process.env.TRAVELPAYOUTS_TOKEN = previous;
+});
+
+test('airline notes cite an official page and city pages stay free of sample fares', () => {
+  assert.equal(FACT_CHECKED, '16 November 2026');
+  for (const item of [...baggageCarriers, ...checkInCarriers]) {
+    assert.match(item.name, /\S/);
+    if ('sourceUrl' in item) assert.match(item.sourceUrl, /^https:\/\//);
+    if ('webCheckInUrl' in item) assert.match(item.webCheckInUrl, /^https:\/\//);
+  }
+  assert.equal(fromCities.length, 10);
+  const base = readFileSync('src/layouts/Base.astro', 'utf8');
+  assert.equal(base.includes("script.src = 'https://tpembars.com/Mzc3NjYy.js?t=377662';"), true);
+  assert.equal(readFileSync('src/pages/sitemap.xml.ts', 'utf8').includes('artifacts/'), false);
 });
 
 test('Drive stays off admin, apply, and track routes', () => {

@@ -1,0 +1,29 @@
+---
+import Base from '../../layouts/Base.astro';
+const tools = [
+  { href: '/tools/packing-checklist', title: 'Packing checklist', text: 'Tick a personal list and print it. Saved in this browser, not an airline rule.' },
+  { href: '/tools/visa-checklist', title: 'Visa documents', text: 'Checklists for the seven visa countries, copied from the existing visa notes.' },
+  { href: '/currency-converter', title: 'Currency converter', text: 'European Central Bank reference rates. Not a bank buying rate.' },
+  { href: '/trip-budget-calculator', title: 'Trip budget', text: 'Add a cached fare to hotel, food, and local amounts you can edit.' },
+  { href: '/baggage', title: 'Baggage allowance', text: 'Cabin and checked figures from airline pages, with the date they were read.' },
+  { href: '/check-in', title: 'Airline check-in', text: 'Official web check-in links, PNR pages, and windows when the airline stated them.' },
+  { href: '/weekend-trips', title: 'Weekend trips', text: 'Short breaks from Indian cities, linked to flight search. No price on that page.' },
+  { href: '/flight-status', title: 'Flight status', text: 'Links to the airline’s own status page. Takeotrip does not track the aircraft.' },
+];
+---
+<Base title="Travel tools" description="Packing and visa checklists, currency, budget, baggage, and check-in. Free tools for a trip from India." path="/tools">
+  <section class="section">
+    <div class="wrap">
+      <h1>Travel tools</h1>
+      <p class="lead">Free planning tools. None of them take a payment, and none of them invent a fare.</p>
+      <div class="guide-grid">
+        {tools.map((tool) => (
+          <a class="feature" href={tool.href}>
+            <h2>{tool.title}</h2>
+            <p>{tool.text}</p>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+</Base>
