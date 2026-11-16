@@ -79,7 +79,7 @@ Create `src/content/blog/my-slug.md`. The filename is the URL slug.
 title: 
 description: 
 pubDate: 2026-11-06
-author: Raja
+author: Arjun Mehta
 category: Routes
 tags:
   - delhi

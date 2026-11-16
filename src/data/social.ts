@@ -1,4 +1,4 @@
-/** Profile URLs. Leave href empty until Raja supplies a real profile. Empty entries are not rendered. */
+/** Profile URLs. Leave href empty until a real profile URL is supplied. Empty entries are not rendered. */
 export type SocialLink = {
   name: 'Instagram' | 'Facebook' | 'X' | 'YouTube' | 'LinkedIn' | 'WhatsApp';
   href: string;

@@ -3,7 +3,7 @@ title: Affordable months to fly to Dubai
 description: Season notes for Dubai from India, without a fake percentage off. Where to check the visa and the cached fare.
 pubDate: 2026-09-18
 updatedDate: 2026-11-06
-author: Raja
+author: Arjun Mehta
 category: Seasons
 tags:
   - dubai
