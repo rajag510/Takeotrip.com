@@ -64,19 +64,19 @@ export const flightFaqs: FaqItem[] = [
 export const hotelFaqs: FaqItem[] = [
   {
     q: 'How does a hotel search work on Takeotrip?',
-    a: 'The hotel search starts on this page and on the homepage hotel tab. That search opens Hotellook, and the price you see there is theirs, not a rate we set. Takeotrip does not hold rooms and does not charge the stay. The guides for hotels in Dubai and Bangkok describe neighbourhoods so you can choose an area. They are not a checkout and not a list of rooms we sell.',
+    a: 'The hotel search starts on this page and on the homepage hotel tab. Hotellook closed on 20 October 2025, so the search opens Booking.com through Travelpayouts. The price you see there is theirs, not a rate we set. Takeotrip does not hold rooms and does not charge the stay. The guides for hotels in Dubai and Bangkok describe neighbourhoods so you can choose an area. They are not a checkout and not a list of rooms we sell.',
   },
   {
     q: 'Does Takeotrip set hotel prices in Dubai?',
-    a: 'No. We do not publish a nightly rate for hotels in Dubai. The Dubai guide explains Deira, Downtown, and the Marina so the airport transfer makes sense. The room price moves by the night and is shown on Hotellook after you search. A photo of the skyline is not a hotel offer. If you want a human reply about an area, use the enquiry and do not expect a made-up tariff.',
+    a: 'No. We do not publish a nightly rate for hotels in Dubai. The Dubai guide explains Deira, Downtown, and the Marina so the airport transfer makes sense. The room price moves by the night and is shown on Booking.com after you search. A photo of the skyline is not a hotel offer. If you want a human reply about an area, use the enquiry and do not expect a made-up tariff.',
   },
   {
     q: 'Are the best hotels in Bangkok a ranked list?',
-    a: 'No. Best hotels in Bangkok on this site means areas that fit a first trip, such as Sukhumvit, Silom, the old city, or the river. We do not score hotels and we do not invent a star ranking. Check which airport you use, Suvarnabhumi or Don Mueang, before you pick a district. Search the room on Hotellook. Takeotrip is not the hotel and does not guarantee a stay.',
+    a: 'No. Best hotels in Bangkok on this site means areas that fit a first trip, such as Sukhumvit, Silom, the old city, or the river. We do not score hotels and we do not invent a star ranking. Check which airport you use, Suvarnabhumi or Don Mueang, before you pick a district. Search the room on Booking.com. Takeotrip is not the hotel and does not guarantee a stay.',
   },
   {
     q: 'Where do I pay for a hotel found here?',
-    a: 'You pay on Hotellook or on the hotel they send you to. Takeotrip does not take the room charge. The affiliate marker on the hotel link tells the partner the search came from us. Read the cancellation rule on their page, because we do not copy it and we do not promise a refund. If the dates change, search again. The earlier card is not a held room.',
+    a: 'You pay on Booking.com or on the property they send you to. Takeotrip does not take the room charge. The affiliate marker on the hotel link tells Travelpayouts the search came from us. Read the cancellation rule on their page, because we do not copy it and we do not promise a refund. If the dates change, search again. The earlier card is not a held room.',
   },
   {
     q: 'Can I ask which hotel area fits my trip?',

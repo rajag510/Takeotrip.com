@@ -201,7 +201,7 @@ function errorResponse(query: SearchQuery, error: string, message: string): Sear
 }
 
 /** Lowest cached round trips out of one city. Never fills in a sample fare. */
-export async function cachedCityFares(origin: string): Promise<{ offers: FlightOffer[]; error?: 'no_token' | 'rate_limited' | 'unauthorized' | 'upstream' }> {
+export async function cachedCityFares(origin: string, subid = 'takeotrip-deals'): Promise<{ offers: FlightOffer[]; error?: 'no_token' | 'rate_limited' | 'unauthorized' | 'upstream' }> {
   const token = env('TRAVELPAYOUTS_TOKEN');
   if (!token || !/^[A-Z]{3}$/.test(origin)) return { offers: [], error: 'no_token' };
   const url = new URL('https://api.travelpayouts.com/aviasales/v3/prices_for_dates');
@@ -233,7 +233,7 @@ export async function cachedCityFares(origin: string): Promise<{ offers: FlightO
         adults: 1,
         currency: 'INR',
         trip: 'round',
-        subid: 'takeotrip-deals',
+        subid,
       }, marker);
       if (offer) offers.push(offer);
     }

@@ -26,7 +26,9 @@ See `.env.example`.
 | Name | Where | Purpose |
 | --- | --- | --- |
 | `TRAVELPAYOUTS_TOKEN` | Server only | `X-Access-Token` for Aviasales data. Empty = labelled samples. |
-| `TRAVELPAYOUTS_MARKER` | Server only, then placed on the outbound book link | Affiliate tracking. Public by nature once the user clicks Book. |
+| `TRAVELPAYOUTS_MARKER` | Server only, then placed on the outbound book link and hotel deeplink | Affiliate tracking. Public by nature once the user clicks Book. |
+| `TRAVELPAYOUTS_HOTEL_PROGRAM` | Server only | Optional Booking.com campaign id. Defaults to `2076`. |
+| `TRAVELPAYOUTS_BOOKING_AID` | Server only | Optional Booking.com `aid`. Omitted when empty. |
 | `SITE_URL` | Build | Canonical origin, no trailing slash. |
 | `BOOKINGS_COUNT` | Build | Positive integer from your Travelpayouts report. Hidden when empty. Not a live counter. |
 | `CONTACT_EMAIL` | Build | Shown on the privacy page when it looks like an email. |

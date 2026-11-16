@@ -41,20 +41,58 @@ export function buildBookUrl(linkOrPath: string, marker: string, subid: string):
   return base.toString();
 }
 
-export function hotellookUrl(input: {
+/** One-way Aviasales search for a calendar day. Marker is omitted when empty. */
+export function aviasalesDayUrl(input: {
+  origin: string;
+  destination: string;
+  depart: string;
+  marker: string;
+  subid: string;
+}): string {
+  const path = buildSearchPath({
+    origin: input.origin,
+    destination: input.destination,
+    depart: input.depart,
+    adults: 1,
+    trip: 'oneway',
+  });
+  return buildBookUrl(path, input.marker, input.subid);
+}
+
+/**
+ * Booking.com campaign id in Travelpayouts' own deeplink example:
+ * https://support.travelpayouts.com/hc/en-us/articles/360018078000
+ * Hotellook closed on 20 October 2025. Override with TRAVELPAYOUTS_HOTEL_PROGRAM.
+ */
+export const DEFAULT_BOOKING_PROGRAM = '2076';
+
+/** Travelpayouts deeplink to a Booking.com city search. Without a marker, the Booking.com search opens directly. */
+export function hotelPartnerUrl(input: {
   destination: string;
   checkIn: string;
   checkOut: string;
   adults: number;
   marker: string;
   subid: string;
+  program?: string;
+  aid?: string;
 }): string {
-  const url = new URL('https://search.hotellook.com/hotels');
-  url.searchParams.set('destination', input.destination.slice(0, 80));
-  url.searchParams.set('checkIn', input.checkIn);
-  url.searchParams.set('checkOut', input.checkOut);
-  url.searchParams.set('adults', String(Math.min(9, Math.max(1, input.adults))));
-  if (input.marker) url.searchParams.set('marker', input.marker);
-  url.searchParams.set('sub_id', sanitizeSubid(input.subid));
-  return url.toString();
+  const search = new URL('https://www.booking.com/searchresults.html');
+  search.searchParams.set('ss', input.destination.slice(0, 80));
+  search.searchParams.set('checkin', input.checkIn);
+  search.searchParams.set('checkout', input.checkOut);
+  search.searchParams.set('group_adults', String(Math.min(9, Math.max(1, input.adults))));
+  search.searchParams.set('no_rooms', '1');
+  search.searchParams.set('selected_currency', 'INR');
+  const aid = (input.aid || '').replace(/[^\d]/g, '');
+  if (aid) search.searchParams.set('aid', aid);
+  search.searchParams.set('label', sanitizeSubid(input.subid));
+  const marker = input.marker.trim();
+  if (!marker) return search.toString();
+  const program = (input.program || '').replace(/[^\d]/g, '') || DEFAULT_BOOKING_PROGRAM;
+  const wrap = new URL('https://tp.media/r');
+  wrap.searchParams.set('marker', marker);
+  wrap.searchParams.set('p', program);
+  wrap.searchParams.set('u', search.toString());
+  return wrap.toString();
 }

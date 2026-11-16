@@ -1,5 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
+import FareCalendar from '../../components/FareCalendar.astro';
 import Picture from '../../components/Picture.astro';
 import { routes } from '../../data/routes';
 import { photos } from '../../data/site';
@@ -75,6 +76,7 @@ const visaSlug = ({
       )}
       {route.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
       {visaSlug && <p><a href={`/visa/${visaSlug}`}>Visa notes for Indian passports on this route</a></p>}
+      <p><a href="/currency-converter">Currency converter</a> for the cash you plan to carry. It is a reference rate, not a fare.</p>
       <h2>Cached fares</h2>
       <div
         id="fare-results"
@@ -86,6 +88,9 @@ const visaSlug = ({
         data-subid={`takeotrip-route-${route.slug}`}
         set:html={renderFareRegion(snapshot)}
       />
+      <h2>Fare calendar</h2>
+      <p>Recent prices found by travellers, not live. Choosing a day opens Aviasales for that date.</p>
+      <FareCalendar origin={route.origin} destination={route.destination} autoload={true} subid={`takeotrip-cal-${route.slug}`} />
       <h2>Season</h2>
       <ul>{route.seasons.map((item) => <li><strong>{item.name}.</strong> {item.text}</li>)}</ul>
       <h2>Before you book</h2>

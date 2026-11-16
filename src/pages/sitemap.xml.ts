@@ -1,18 +1,28 @@
 import type { APIRoute } from 'astro';
 import { getCollection } from 'astro:content';
 import { routes } from '../data/routes';
+import { fromCities } from '../data/from-cities';
 import { visaCountries } from '../lib/visa';
 import { siteOrigin } from '../lib/env';
+
+const visaChecklists = ['united-arab-emirates', 'thailand', 'cambodia', 'vietnam', 'indonesia', 'malaysia', 'philippines'];
 
 export const GET: APIRoute = async () => {
   const origin = siteOrigin();
   const posts = await getCollection('blog');
-  const lastmod = '2026-11-07';
+  const lastmod = '2026-11-16';
   const urls = [
     '',
     '/flights',
     '/flights/dates',
-    '/guides/baggage-web-check-in',
+    '/baggage',
+    '/check-in',
+    '/weekend-trips',
+    '/tools',
+    '/tools/packing-checklist',
+    '/tools/visa-checklist',
+    ...visaChecklists.map((slug) => `/tools/visa-checklist/${slug}`),
+    ...fromCities.map((city) => `/flights/from/${city.slug}`),
     '/flight-status',
     '/currency-converter',
     '/visa-map',

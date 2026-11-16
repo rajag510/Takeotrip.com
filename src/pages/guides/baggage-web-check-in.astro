@@ -1,60 +1,16 @@
 ---
 import Base from '../../layouts/Base.astro';
-import { siteOrigin } from '../../lib/env';
-const origin = siteOrigin(Astro.site);
-const crumbs = {
-  '@type': 'BreadcrumbList',
-  itemListElement: [
-    { '@type': 'ListItem', position: 1, name: 'Home', item: origin },
-    { '@type': 'ListItem', position: 2, name: 'Baggage and web check-in', item: `${origin}/guides/baggage-web-check-in` },
-  ],
-};
-const checked = 'Checked on 11 November 2026. Confirm with the airline before you pack or check in.';
 ---
-<Base title="Baggage and web check-in" description="Official baggage and web check-in links for five Indian airlines. Kilograms are quoted only from a page read on 11 November 2026." path="/guides/baggage-web-check-in" jsonLd={[crumbs]}>
+<Base title="Baggage guide has moved" description="Baggage allowances and web check-in notes now have their own pages. This address still opens the guide." path="/guides/baggage-web-check-in" noindex>
   <section class="section">
     <div class="wrap prose">
-      <h1>Baggage and web check-in</h1>
-      <p>{checked} Where a page did not state a single allowance, this guide only links. Fare family, route, and membership can change the number on your ticket.</p>
-
-      <h2>IndiGo</h2>
+      <h1>Baggage and check-in moved</h1>
+      <p>The airline notes that used to live here are now split so each fact can show the official page and the date it was read.</p>
       <ul>
-        <li>The allowance page lists domestic checked baggage as 15 kg per person, effective 1 October 2020. Hand baggage on that page is one bag up to 7 kg and 115 cm (length + width + height), plus one personal article up to 3 kg.</li>
-        <li>International checked weight on the same page is by city, not one number. The page lists 20 kg for Bangkok, Bali, Kathmandu, Krabi, Male, Mauritius, and Phuket; 30 kg for Jeddah and Madinah, with a Zamzam note only on flights from those cities to India; 30 kg for a longer city list that includes Dubai, Singapore, and Kuala Lumpur; 25 kg for Nairobi; 15 kg for Jaffna; and 30 kg for India–Kuwait, with a size note on that row.</li>
-        <li>Web check-in on the official page is open from 48 hours to 60 minutes before a domestic departure, and from 24 hours to 75 minutes before an international departure.</li>
+        <li><a href="/baggage">Airline baggage allowance</a> for cabin and checked bags.</li>
+        <li><a href="/check-in">Airline check-in</a> for web check-in, PNR links, and reporting times.</li>
       </ul>
-      <p><a href="https://www.goindigo.in/baggage/baggage-allowance.html">Official baggage allowance</a> · <a href="https://www.goindigo.in/web-check-in.html">Official web check-in</a></p>
-
-      <h2>Air India</h2>
-      <ul>
-        <li>The baggage FAQ says checked allowance depends on class, fare family, route, and Maharaja Club status. It says the e-ticket wins if it disagrees with the baggage calculator. This guide does not state a checked kilogram figure.</li>
-        <li>The same FAQ gives a standard carry-on size of 55 cm × 40 cm × 20 cm, including handles, pockets, and wheels. It says checked size can vary, and in most cases each piece should not exceed 158 cm and both pieces together should not exceed 272 cm.</li>
-        <li>The web check-in page says you can check in 48 hours in advance, up to 2 hours before an international flight and 1 hour before a domestic flight. It is not available for codeshare flights. Domestic travellers get a printable boarding card. International guests get a confirmation slip.</li>
-      </ul>
-      <p><a href="https://www.airindia.com/in/en/frequently-asked-questions/baggage.html">Official baggage FAQ</a> · <a href="https://www.airindia.com/in/en/manage/web-checkin.html">Official web check-in</a></p>
-
-      <h2>Air India Express</h2>
-      <ul>
-        <li>The baggage FAQ URL resolves. Its answers are loaded by the page script and were not readable as text on this check, so no kilogram figure is stated here.</li>
-        <li>The web check-in URL resolves. Its timing is in the same script and is not quoted.</li>
-      </ul>
-      <p><a href="https://www.airindiaexpress.com/support/faqs/baggage">Official baggage FAQ</a> · <a href="https://www.airindiaexpress.com/checkin">Official web check-in</a></p>
-
-      <h2>Akasa Air</h2>
-      <ul>
-        <li>The baggage page table lists domestic checked baggage as 15 kg, one piece, with length + width + height not over 158 cm. The international column lists 30 kg, two pieces, with the same 158 cm limit. Hand baggage is one bag up to 7 kg and 115 cm.</li>
-        <li>Above that table the same page also prints “International (except Phuket): up to 2 pieces, 30 kg” and “Phuket and Hanoi: 1 piece, 20 kg”. Read both and confirm which row applies to your ticket.</li>
-        <li>Web check-in is available from 48 hours until 1 hour before departure. An international e-boarding pass is not emailed. The guest must go to the counter for document checks. Web check-in is not offered for unaccompanied minors, guests who need a wheelchair, or guests travelling with pets.</li>
-      </ul>
-      <p><a href="https://www.akasaair.com/add-ons/excess-baggage">Official baggage page</a> · <a href="https://www.akasaair.com/check-in/web-check-in">Official web check-in</a></p>
-
-      <h2>SpiceJet</h2>
-      <ul>
-        <li>Domestic checked baggage on the official page is one piece up to 15 kg.</li>
-        <li>International checked baggage on that page is two pieces: 20 kg total for Bangkok, Kathmandu, and Phuket; 30 kg total for Dubai, Sharjah, Fujairah, and Jeddah, with an extra 5 litres of Zamzam water from Jeddah to India; 30 kg total for international-to-international connections via India on SpiceJet.</li>
-        <li>Hand baggage is one piece up to 7 kg, including a laptop bag, purse, or duty-free bag. Size is 55 × 35 × 25 cm (115 cm) on Boeing flights and 50 × 35 × 23 cm (108 cm) on Q400 flights.</li>
-      </ul>
-      <p><a href="https://corporate.spicejet.com/baggage.aspx">Official baggage page</a> · <a href="https://www.spicejet.com/WebCheckIn.aspx">Official web check-in</a></p>
+      <p>Hosts also forward this address to the baggage guide. If you are still reading this, use the links above.</p>
     </div>
   </section>
 </Base>

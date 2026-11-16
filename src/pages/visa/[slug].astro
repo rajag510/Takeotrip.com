@@ -83,8 +83,12 @@ if (faqs.length) jsonLd.push(faqPageLd(faqs));
         <section>
           <h2>Documents named by the official source</h2>
           <ul>{found.documents.map((item) => <li>{item}</li>)}</ul>
+          {['united-arab-emirates', 'thailand', 'cambodia', 'vietnam', 'indonesia', 'malaysia', 'philippines'].includes(found.slug) && (
+            <p><a href={`/tools/visa-checklist/${found.slug}`}>Tick these off on a checklist</a></p>
+          )}
         </section>
       )}
+      <p><a href="/currency-converter">Currency converter</a></p>
       {found.processingTime && (
         <section>
           <h2>Processing time</h2>
