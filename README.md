@@ -74,7 +74,7 @@ Credits, photographers, and licences: `IMAGE_CREDITS.md`. Originals are in `imag
 
 ## Posts
 
-Create `src/content/blog/my-slug.md`. The filename is the URL slug.
+Create `src/content/blog/my-slug.md`. The filename is the slug published at `/traveljournal/my-slug`.
 
 ```yaml
 ---
@@ -92,7 +92,7 @@ placeholderFares: true
 ---
 ```
 
-The blog is English only. `lang` stays `en`. Do not invent fare statistics. Link to a route page, or mark the number as a sample.
+The Travel Journal is English only. `lang` stays `en`. Do not invent fare statistics. Link to a route page, or mark the number as a sample. The public URL is `/traveljournal/<slug>`.
 
 ## Trust copy
 
@@ -105,11 +105,11 @@ The blog is English only. `lang` stays `en`. Do not invent fare statistics. Link
 
 ## Keyword and content guide
 
-The keyword map is `docs/SEO-KEYWORDS.md`. One primary keyword per public URL. The site language is `en-IN`. The blog and the route pages are English. The blog URL is `/blog`.
+The keyword map is `docs/SEO-KEYWORDS.md`. One primary keyword per public URL. The site language is `en-IN`. The Travel Journal and the route pages are English. The Travel Journal URL is `/traveljournal`.
 
 `npm run build` runs `scripts/check-seo.mjs` after the static build. The build fails if any page has a missing or duplicate title, a missing or duplicate meta description, a title over 60 characters, a description over 155 characters, more than one H1, an image without alt text, or a leftover FAQ block.
 
-Long-tail stories still belong in the blog: “cheapest flights Delhi to Goa”, “affordable months to fly to Dubai”. Do not invent fare statistics. Link to a route page, or mark the number as a sample.
+Long-tail stories still belong in the Travel Journal: “cheapest flights Delhi to Goa”, “affordable months to fly to Dubai”. Do not invent fare statistics. Link to a route page, or mark the number as a sample.
 
 Publish seasonal stories two to three months before the holiday (Diwali notes in July or August, Christmas in September, summer breaks in February or March). Refresh posts about once a quarter.
 
@@ -119,7 +119,7 @@ Travelpayouts says its AI optimization tool, available after signup, can raise c
 
 ## Travelpayouts Drive
 
-Public pages load the owner’s Drive snippet from `https://tpembars.com` as the last element in `<body>`. The inner loader still appends its script to `document.head`. It is not loaded on `/admin` (blog admin or visa desk), `/visa/<country>/apply`, or `/visa/track`. Those pages collect passport numbers and scans. The layout prop is `allowThirdPartyMonetization`, default true, and the layout also turns it off when the path is one of those routes.
+Public pages load the owner’s Drive snippet from `https://tpembars.com` as the last element in `<body>`. The inner loader still appends its script to `document.head`. It is not loaded on `/admin` (Travel Journal admin or visa desk), `/visa/<country>/apply`, or `/visa/track`. Those pages collect passport numbers and scans. The layout prop is `allowThirdPartyMonetization`, default true, and the layout also turns it off when the path is one of those routes.
 
 To disable it everywhere, set the default of `allowThirdPartyMonetization` to `false` in `src/layouts/Base.astro`, or delete that script block. Brands, widgets, and any extra excluded pages are managed in the Travelpayouts dashboard, not in this repo. Dashboard exclusions do not replace the code flag on the visa form.
 

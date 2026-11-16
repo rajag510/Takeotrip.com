@@ -41,16 +41,6 @@
       "permanent": true
     },
     {
-      "source": "/blog/delhi-se-goa-sasta-ticket",
-      "destination": "/blog/cheapest-flights-delhi-to-goa",
-      "permanent": true
-    },
-    {
-      "source": "/blog/thailand-visa-kaise-apply-kare",
-      "destination": "/visa/thailand",
-      "permanent": true
-    },
-    {
       "source": "/hi/flights/:path*",
       "destination": "/flights",
       "permanent": true

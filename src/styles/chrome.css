@@ -11,6 +11,12 @@
 .dlinks { display: flex; gap: 24px; font-family: Manrope, Inter, sans-serif; font-size: 14px; font-weight: 700; color: #272a45; }
 .chrome-tools .dlinks { gap: 8px; }
 .dlinks a { text-decoration: none; color: inherit; }
+.dlinks a[href="/traveljournal"] { text-decoration: none; border-bottom: 0; }
+.dlinks a[href="/traveljournal"]::before,
+.dlinks a[href="/traveljournal"]::after { content: none; border: 0; }
+.dlinks a[href="/traveljournal"]:hover,
+.dlinks a[href="/traveljournal"]:focus-visible,
+.dlinks a[href="/traveljournal"].active { text-decoration: none; color: #1a4fbf; }
 .chrome-tools .dlinks a { padding: 9px 12px; border-radius: 10px; }
 .dnav .dlinks a.active { color: #1a4fbf; }
 .dhead .dlinks a.active, .dhead .dlinks a:hover { background: #e7ecf8; color: #1a1f71; }

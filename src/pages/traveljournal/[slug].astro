@@ -3,6 +3,7 @@ import { getCollection, render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import { readingMinutes } from '../../lib/format';
 import { siteOrigin } from '../../lib/env';
+import { journalPostPath } from '../../lib/journal';
 
 export async function getStaticPaths() {
   const posts = await getCollection('blog');
@@ -12,6 +13,7 @@ const { post } = Astro.props;
 const { Content } = await render(post);
 const origin = siteOrigin(Astro.site);
 const minutes = readingMinutes(post.body || '');
+const postPath = journalPostPath(post.id);
 const article = {
   '@type': 'Article',
   headline: post.data.title,
@@ -21,17 +23,17 @@ const article = {
   inLanguage: 'en-IN',
   author: { '@type': 'Person', name: post.data.author, url: `${origin}/about` },
   publisher: { '@type': 'Organization', name: 'Takeotrip.com', logo: { '@type': 'ImageObject', url: `${origin}/brand/logo-color.png` } },
-  mainEntityOfPage: `${origin}/blog/${post.id}`,
+  mainEntityOfPage: `${origin}${postPath}`,
 };
 ---
-<Base title={post.data.title} description={post.data.description} path={`/blog/${post.id}`} jsonLd={[article]}>
+<Base title={post.data.title} description={post.data.description} path={postPath} jsonLd={[article]}>
   <article class="section">
     <div class="wrap prose">
       <p class="note">{post.data.category} · {post.data.author} · {minutes} min</p>
       <h1>{post.data.title}</h1>
       {post.data.placeholderFares && <p class="notice">Fare figures are not invented here. Use the linked route page. Sample badges are not quotes.</p>}
       <Content />
-      <p>Share: <a href={`https://wa.me/?text=${encodeURIComponent(post.data.title + ' ' + origin + '/blog/' + post.id)}`}>WhatsApp</a></p>
+      <p>Share: <a href={`https://wa.me/?text=${encodeURIComponent(post.data.title + ' ' + origin + postPath)}`}>WhatsApp</a></p>
       {post.data.relatedRoutes.length > 0 && (
         <>
           <h2>Routes</h2>

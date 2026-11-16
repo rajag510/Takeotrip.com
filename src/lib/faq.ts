@@ -132,24 +132,24 @@ export const visaHubFaqs: FaqItem[] = [
 
 export const blogFaqs: FaqItem[] = [
   {
-    q: 'What does the Takeotrip Blog cover?',
-    a: 'The blog is English only. Posts cover route notes, seasons, and how to read a cached fare without an invented average. You will find pieces on cheap flights such as Delhi to Goa, when to look at Dubai, and a Mumbai to Bangkok weekend. They link to the route page for the number. They are not ticket desks. Language on the site is English for India, en-IN.',
+    q: 'What does the Travel Journal cover?',
+    a: 'Travel Journal is English only. Posts cover route notes, seasons, and how to read a cached fare without an invented average. You will find pieces on cheap flights such as Delhi to Goa, when to look at Dubai, and a Mumbai to Bangkok weekend. They link to the route page for the number. They are not ticket desks. Language on the site is English for India, en-IN.',
   },
   {
-    q: 'Does the blog publish live flight prices?',
+    q: 'Does the Travel Journal publish live flight prices?',
     a: 'No. If a post needs a fare, it points at the route page, where the card is a cached fare or a labelled sample. The article itself does not invent an average or a percent off. A placeholder note means the figures are not quotes. Prices can change before you pay the airline or Aviasales. Use the search for your own dates instead of treating a sentence as a fare.',
   },
   {
-    q: 'Can I read visa steps in the blog?',
-    a: 'A post can explain where to look, then it links the visa page for the sourced rules. The blog is not the application and not the embassy. Filing, when a visa is required, happens on the country apply page. Do not put a passport number in a comment or a message on a post. For Thailand, the UAE, and the other launch countries, start from the visa directory.',
+    q: 'Can I read visa steps in the Travel Journal?',
+    a: 'A post can explain where to look, then it links the visa page for the sourced rules. Travel Journal is not the application and not the embassy. Filing, when a visa is required, happens on the country apply page. Do not put a passport number in a comment or a message on a post. For Thailand, the UAE, and the other launch countries, start from the visa directory.',
   },
   {
-    q: 'Who writes the Takeotrip blog?',
+    q: 'Who writes the Travel Journal?',
     a: 'Posts are written for travellers in India and published as Markdown on this site. The byline is on each article. There is no separate Hindi edition. Old Hinglish addresses redirect to the closest English page. Topics stay practical: airports, seasons, and how this site shows fares. We do not invent reviews. If a number matters, it has to come from the linked route or be marked as a sample.',
   },
   {
-    q: 'How should I use a blog post before booking?',
-    a: 'Read the route note, then open the flight page and search your dates. The post can tell you which airport code matters. It cannot hold a seat. Booking still finishes with the airline or on Aviasales, and the price can change. If the trip needs a visa, open that country page before you pay for a ticket you cannot refund. The blog does not approve entry.',
+    q: 'How should I use a Travel Journal post before booking?',
+    a: 'Read the route note, then open the flight page and search your dates. The post can tell you which airport code matters. It cannot hold a seat. Booking still finishes with the airline or on Aviasales, and the price can change. If the trip needs a visa, open that country page before you pay for a ticket you cannot refund. Travel Journal does not approve entry.',
   },
 ];
 
