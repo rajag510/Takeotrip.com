@@ -26,8 +26,6 @@ function devApi() {
           '/guides/baggage-web-check-in': '/baggage',
           '/hi/flights/delhi-se-dubai': '/flights/delhi-to-dubai',
           '/hi/flights/delhi-se-goa': '/flights/delhi-to-goa',
-          '/blog/delhi-se-goa-sasta-ticket': '/blog/cheapest-flights-delhi-to-goa',
-          '/blog/thailand-visa-kaise-apply-kare': '/visa/thailand',
           '/tools/currency': '/currency-converter',
           '/tools/budget': '/trip-budget-calculator',
         };

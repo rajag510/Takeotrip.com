@@ -52,20 +52,20 @@ Rules:
 | `/holidays/thailand-tour-package` | Thailand tour package from India | Bangkok Phuket, visa |
 | `/holidays/dubai-holiday-package` | Dubai holiday package | Dubai hotels, UAE visa |
 
-## Blog
+## Travel Journal
 
-The blog is English only. Page language is `en-IN`. The canonical path is `/blog`. There is no `/journal` route.
+The Travel Journal is English only. Page language is `en-IN`. The canonical path is `/traveljournal`. `/blog` is not a route.
 
 | URL | Primary | Secondary |
 | --- | --- | --- |
-| `/blog` | India travel blog | route notes |
-| `/blog/cheapest-flights-delhi-to-goa` | cheapest flights Delhi to Goa | GOI GOX, when to look |
-| `/blog/affordable-months-fly-dubai` | affordable months to fly to Dubai | season, not a discount |
-| `/blog/bengaluru-singapore-when-to-book` | Bengaluru to Singapore, when to book | school holidays |
-| `/blog/mumbai-bangkok-long-weekend` | Mumbai to Bangkok long weekend | short trip |
-| `/blog/how-takeotrip-shows-fares` | how Takeotrip shows fares | cached fare, sample |
+| `/traveljournal` | Travel Journal | route notes |
+| `/traveljournal/cheapest-flights-delhi-to-goa` | cheapest flights Delhi to Goa | GOI GOX, when to look |
+| `/traveljournal/affordable-months-fly-dubai` | affordable months to fly to Dubai | season, not a discount |
+| `/traveljournal/bengaluru-singapore-when-to-book` | Bengaluru to Singapore, when to book | school holidays |
+| `/traveljournal/mumbai-bangkok-long-weekend` | Mumbai to Bangkok long weekend | short trip |
+| `/traveljournal/how-takeotrip-shows-fares` | how Takeotrip shows fares | cached fare, sample |
 
-Flights, hotels, holidays, the visa directory, the seven launch country pages, and the blog each have one FAQ block. The homepage does not. Book flights FAQs sit in the flights page header. Questions are unique. Answers are 40 to 80 words. Visa answers use only the figures already stored for that country. Anything missing says to verify with the official source.
+Flights, hotels, holidays, the visa directory, the seven launch country pages, and the Travel Journal each have one FAQ block. The homepage does not. Book flights FAQs sit in the flights page header. Questions are unique. Answers are 40 to 80 words. Visa answers use only the figures already stored for that country. Anything missing says to verify with the official source.
 
 ## Other public pages
 

@@ -4,6 +4,7 @@ import { routes } from '../data/routes';
 import { fromCities } from '../data/from-cities';
 import { visaCountries } from '../lib/visa';
 import { siteOrigin } from '../lib/env';
+import { journalBase, journalGroups, journalPostPath } from '../lib/journal';
 
 const visaChecklists = ['united-arab-emirates', 'thailand', 'cambodia', 'vietnam', 'indonesia', 'malaysia', 'philippines'];
 
@@ -35,10 +36,10 @@ export const GET: APIRoute = async () => {
     '/esim',
     '/hotels/dubai',
     '/hotels/bangkok',
-    '/blog',
-    '/blog/news',
-    '/blog/guides',
-    '/blog/tips',
+    journalBase,
+    journalGroups.news.path,
+    journalGroups.guides.path,
+    journalGroups.tips.path,
     '/about',
     '/privacy',
     '/terms',
@@ -57,7 +58,7 @@ export const GET: APIRoute = async () => {
   const dated = [
     ...urls.map((path) => ({ path, lastmod })),
     ...posts.filter((post) => !post.data.draft).map((post) => ({
-      path: `/blog/${post.id}`,
+      path: journalPostPath(post.id),
       lastmod: (post.data.updatedDate || post.data.pubDate).toISOString().slice(0, 10),
     })),
   ];

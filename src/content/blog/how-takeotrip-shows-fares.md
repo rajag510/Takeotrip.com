@@ -28,4 +28,4 @@ A 429 means Aviasales is limiting requests. The function retries with a short ba
 
 ## What we will not write
 
-No average fare, no “prices drop 40% in September”, no reviews we did not receive. The blog points at route pages. The route pages point at the cache.
+No average fare, no “prices drop 40% in September”, no reviews we did not receive. The Travel Journal points at route pages. The route pages point at the cache.

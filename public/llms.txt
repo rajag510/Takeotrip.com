@@ -15,4 +15,4 @@ Flight and hotel results are affiliate searches. The traveller pays the airline,
 - https://takeotrip.com/visa-map — Indian-passport visa categories. Uncertain countries stay as check the official source. Filing is open for seven countries only.
 - https://takeotrip.com/trip-budget-calculator — Cached or sample flight fare plus illustrative hotel, food, and local amounts you can edit. Not a quote.
 - https://takeotrip.com/deals — Cached round trips from an Indian city, and Friday to Sunday or Saturday to Monday trips for the next four weekends. Empty when the fare token is unset. No sample fares and no discounts.
-- https://takeotrip.com/blog — Takeotrip Blog: travel tips and route guides. It does not invent fare averages.
+- https://takeotrip.com/traveljournal — Travel Journal: travel tips and route guides. It does not invent fare averages.

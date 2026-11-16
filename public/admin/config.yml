@@ -6,8 +6,9 @@ media_folder: public/images/blog
 public_folder: /images/blog
 collections:
   - name: blog
-    label: Blog
+    label: Travel Journal
     folder: src/content/blog
+    preview_path: "traveljournal/{{slug}}"
     create: true
     slug: "{{slug}}"
     extension: md

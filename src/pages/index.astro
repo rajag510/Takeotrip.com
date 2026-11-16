@@ -217,7 +217,7 @@ const utility = [
         </section>
         <section class="journal-section" aria-labelledby="journal-title">
           <div class="journal-head">
-            <div><h2 id="journal-title"><a href="/blog">Travel Journal</a></h2><p>Guides, travel news and useful tips for your next trip. <a href="/blog">Read the blog</a>.</p></div>
+            <div><h2 id="journal-title"><a href="/traveljournal">Travel Journal</a></h2><p>Guides, travel news and useful tips for your next trip. <a href="/traveljournal">Read the Travel Journal</a>.</p></div>
             <nav class="journal-filters" aria-label="Travel Journal categories">
               <button type="button" data-journal-filter="all" aria-pressed="true">All stories</button>
               <button type="button" data-journal-filter="guides" aria-pressed="false">Guides</button>
@@ -227,7 +227,7 @@ const utility = [
           </div>
           <div class="journal-grid">
             {posts.map((post) => (
-              <a class="journal-card" data-journal-category={post.group} href={`/blog/${post.id}`}>
+              <a class="journal-card" data-journal-category={post.group} href={`/traveljournal/${post.id}`}>
                 <img class="journal-photo" src={post.photo} alt={post.photoAlt} loading="lazy" />
                 <div class="journal-body">
                   <div class="journal-meta"><span class="journal-category">{post.label}</span><span class="journal-read">{post.when}</span></div>

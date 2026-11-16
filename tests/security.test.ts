@@ -379,6 +379,19 @@ test('airline notes cite an official page and city pages stay free of sample far
   assert.equal(readFileSync('src/pages/sitemap.xml.ts', 'utf8').includes('artifacts/'), false);
 });
 
+test('old /blog URLs are removed instead of redirected', () => {
+  const vercel = JSON.parse(readFileSync('vercel.json', 'utf8'));
+  const blogRedirects = vercel.redirects.filter((item) => item.source === '/blog' || item.source.startsWith('/blog/'));
+  assert.deepEqual(blogRedirects, []);
+  const cf = readFileSync('public/_redirects', 'utf8');
+  assert.equal(cf.includes('/blog'), false);
+  const dev = readFileSync('astro.config.mjs', 'utf8');
+  assert.equal(dev.includes("'/blog'"), false);
+  assert.equal(dev.includes('/blog/'), false);
+  assert.equal(readFileSync('src/pages/sitemap.xml.ts', 'utf8').includes("'/blog'"), false);
+  assert.equal(readFileSync('public/admin/config.yml', 'utf8').includes('preview_path: "traveljournal/{{slug}}"'), true);
+});
+
 test('Drive stays off admin, apply, and track routes', () => {
   assert.equal(driveAllowed('/'), true);
   assert.equal(driveAllowed('/visa/thailand'), true);

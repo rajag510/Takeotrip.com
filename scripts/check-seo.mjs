@@ -64,7 +64,7 @@ for (const file of await htmlFiles(root)) {
     '/visa/indonesia',
     '/visa/malaysia',
     '/visa/philippines',
-    '/blog',
+    '/traveljournal',
     '/flight-status',
     '/currency-converter',
     '/visa-map',

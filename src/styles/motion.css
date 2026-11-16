@@ -32,8 +32,10 @@
 .motion-home .style-strip{gap:18px}
 .motion-home .style-card{height:248px;border-radius:22px}
 .motion-home .style-label{left:16px;bottom:16px;gap:10px;font-size:17px}
-.motion-home .journal-head h2 a,.motion-home .journal-head p a{color:inherit}
-.motion-home .journal-head h2 a{text-decoration:underline;text-underline-offset:3px}
+.motion-home .journal-head h2 a,.motion-home .journal-head p a{color:inherit;text-decoration:none;border-bottom:0}
+.motion-home .journal-head h2 a::before,.motion-home .journal-head h2 a::after,.motion-home .journal-head p a::before,.motion-home .journal-head p a::after{content:none;border:0}
+.motion-home .journal-head h2 a:hover,.motion-home .journal-head h2 a:focus-visible,.motion-home .journal-head p a:hover,.motion-home .journal-head p a:focus-visible{color:var(--blue);text-decoration:none}
+.motion-home .journal-head h2 a:focus-visible,.motion-home .journal-head p a:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
 .motion-home .date-native{position:absolute;width:1px;height:1px;margin:0;padding:0;opacity:0;pointer-events:none;overflow:hidden}
 .motion-home .date-face{cursor:pointer}
 .date-pop{position:fixed;z-index:40;width:292px;padding:12px;border:1px solid #dce2ef;border-radius:16px;background:#fff;box-shadow:0 16px 36px #1216522e}

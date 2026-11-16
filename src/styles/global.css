@@ -95,6 +95,45 @@ button, input, select, textarea { font: inherit; color: inherit; }
   border-bottom-color: transparent;
   box-shadow: inset 0 1px 0 #fff, 0 3px 0 #9aa6d8;
 }
+.nav a[href="/traveljournal"],
+.site-footer a[href="/traveljournal"],
+.journal-page h1,
+#journal-title,
+#journal-title a {
+  text-decoration: none;
+  border-bottom: 0;
+  box-shadow: none;
+}
+.nav a[href="/traveljournal"]::before,
+.nav a[href="/traveljournal"]::after,
+.site-footer a[href="/traveljournal"]::before,
+.site-footer a[href="/traveljournal"]::after,
+.journal-page h1::before,
+.journal-page h1::after,
+#journal-title::before,
+#journal-title::after,
+#journal-title a::before,
+#journal-title a::after {
+  content: none;
+  border: 0;
+}
+.nav a[href="/traveljournal"][aria-current="page"] {
+  color: var(--navy);
+  background: linear-gradient(180deg, #ffffff 0%, #e7ecf8 100%);
+  border-bottom: 0;
+  text-decoration: none;
+  box-shadow: inset 0 1px 0 #fff;
+}
+.nav a[href="/traveljournal"]:hover,
+.nav a[href="/traveljournal"]:focus-visible,
+.site-footer a[href="/traveljournal"]:hover,
+.site-footer a[href="/traveljournal"]:focus-visible {
+  text-decoration: none;
+}
+.site-footer a[href="/traveljournal"]:hover,
+.site-footer a[href="/traveljournal"]:focus-visible {
+  color: #d5ddff;
+}
 .nav-toggle {
   display: none; min-width: 44px; min-height: 44px; border: 0; border-radius: 12px; cursor: pointer;
   background: linear-gradient(180deg, #ffffff 0%, #e7ecf8 100%);

@@ -77,17 +77,13 @@ const redirects = [
   ['/tools/budget/', '/trip-budget-calculator', 301],
   ['/hi/flights/delhi-se-dubai', '/flights/delhi-to-dubai', 301],
   ['/hi/flights/delhi-se-goa', '/flights/delhi-to-goa', 301],
-  ['/blog/delhi-se-goa-sasta-ticket', '/blog/cheapest-flights-delhi-to-goa', 301],
-  ['/blog/thailand-visa-kaise-apply-kare', '/visa/thailand', 301],
   ['/favicon.ico', '/brand/favicon.ico', 200],
   ['/hi/flights/*', '/flights', 301],
   ['/visa/track/*', '/visa/track', 200],
 ];
 
 function vercelSource(pattern) {
-  if (pattern === '/hi/flights/*') return '/hi/flights/:path*';
-  if (pattern === '/visa/track/*') return '/visa/track/:path*';
-  return pattern;
+  return pattern.replace(/\/\*$/, '/:path*').replaceAll(':splat', ':path*');
 }
 
 function cloudflareRule(pattern, target, status) {
@@ -100,7 +96,7 @@ const proxied = redirects.filter((item) => item[2] === 200);
 const vercel = {
   redirects: permanent.map(([source, destination]) => ({
     source: vercelSource(source),
-    destination,
+    destination: vercelSource(destination),
     permanent: true,
   })),
   rewrites: [
