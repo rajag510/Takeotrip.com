@@ -9,6 +9,30 @@ import { AED_PEG_LABEL, AED_PEG_URL, CURRENCY_NAMES, FX_DISCLAIMER, currencyFace
 import { searchFlights, cachedCityFares } from './flight-search.js';
 import { acceptLiveOffer, cardFromOffer, isDealOrigin, istDay, weekendQueries, type DealCard } from './deals.js';
 import { filterPlaces, mergePlaces, parsePlaceCode, placeLabel, type Place } from './places.js';
+import { recordEvent, getAnalyticsSummary, type TrackingEvent } from './analytics.js';
+import {
+  getEnquiries,
+  addEnquiry,
+  updateEnquiryStatus,
+  getNoticeConfig,
+  updateNoticeConfig,
+  getSubscribers,
+  addSubscriber,
+  getSystemDiagnostics,
+  calculatePackageQuote,
+  runPreflightHealthCheck,
+  HOLIDAY_CATALOG,
+} from './admin-ops.js';
+import {
+  getRateLimitLogs,
+  getWhitelist,
+  getBlacklist,
+  addWhitelist,
+  removeWhitelist,
+  addBlacklist,
+  removeBlacklist,
+} from './limit.js';
+import { resetSearchCache } from './flight-search.js';
 import type { SearchQuery, SearchResponse } from './types.js';
 
 const CURRENCIES = ['INR', 'USD', 'EUR', 'AED', 'GBP'];
@@ -518,6 +542,145 @@ export async function dispatch(urlString: string, ctx: { ip?: string; origin?: s
     return { status: 403, headers: noStore(), body: { ok: false, message: 'This origin is not allowed.' } };
   }
   const ip = ctx.ip || 'unknown';
+
+  if (url.pathname.endsWith('/track')) {
+    if (ctx.method === 'POST') {
+      const payload = (ctx.json as Partial<TrackingEvent>) || {};
+      recordEvent(payload, ip);
+      return { status: 200, headers: { ...noStore(), ...corsHeaders(ctx.origin) }, body: { ok: true } };
+    }
+    return { status: 405, headers: noStore(), body: { ok: false, message: 'Method not allowed' } };
+  }
+
+  if (url.pathname.endsWith('/analytics')) {
+    const summary = getAnalyticsSummary();
+    return { status: 200, headers: { ...noStore(), ...corsHeaders(ctx.origin) }, body: { ok: true, summary } };
+  }
+
+  // Admin CMS & Operations Endpoints
+  if (url.pathname.endsWith('/admin/enquiries')) {
+    if (ctx.method === 'POST') {
+      const data = (ctx.json as any) || {};
+      if (data.action === 'status' && data.id && data.status) {
+        updateEnquiryStatus(data.id, data.status);
+      } else if (data.action === 'add' || data.name || data.email) {
+        addEnquiry(data);
+      }
+      return { status: 200, headers: { ...noStore(), ...corsHeaders(ctx.origin) }, body: { ok: true, enquiries: getEnquiries() } };
+    }
+    return { status: 200, headers: { ...noStore(), ...corsHeaders(ctx.origin) }, body: { ok: true, enquiries: getEnquiries() } };
+  }
+
+  if (url.pathname.endsWith('/enquire')) {
+    if (ctx.method === 'POST') {
+      const data = (ctx.json as any) || {};
+      const created = addEnquiry(data);
+      return { status: 200, headers: { ...noStore(), ...corsHeaders(ctx.origin) }, body: { ok: true, enquiry: created } };
+    }
+    return { status: 405, headers: noStore(), body: { ok: false, message: 'Method not allowed' } };
+  }
+
+  if (url.pathname.endsWith('/admin/notice')) {
+    if (ctx.method === 'POST') {
+      const data = (ctx.json as Partial<NoticeBarConfig>) || {};
+      const updated = updateNoticeConfig(data);
+      return { status: 200, headers: { ...noStore(), ...corsHeaders(ctx.origin) }, body: { ok: true, notice: updated } };
+    }
+    return { status: 200, headers: { ...noStore(), ...corsHeaders(ctx.origin) }, body: { ok: true, notice: getNoticeConfig() } };
+  }
+
+  if (url.pathname.endsWith('/notice')) {
+    return { status: 200, headers: { ...jsonHeaders(60), ...corsHeaders(ctx.origin) }, body: { ok: true, notice: getNoticeConfig() } };
+  }
+
+  if (url.pathname.endsWith('/admin/subscribers')) {
+    if (ctx.method === 'POST') {
+      const data = (ctx.json as any) || {};
+      if (data.email) {
+        addSubscriber(data.email, data.source || 'Admin Lead Capture');
+      }
+      return { status: 200, headers: { ...noStore(), ...corsHeaders(ctx.origin) }, body: { ok: true, subscribers: getSubscribers() } };
+    }
+    return { status: 200, headers: { ...noStore(), ...corsHeaders(ctx.origin) }, body: { ok: true, subscribers: getSubscribers() } };
+  }
+
+  if (url.pathname.endsWith('/subscribe')) {
+    if (ctx.method === 'POST') {
+      const data = (ctx.json as any) || {};
+      if (data.email && typeof data.email === 'string') {
+        const sub = addSubscriber(data.email, data.source || 'Website Newsletter');
+        return { status: 200, headers: { ...noStore(), ...corsHeaders(ctx.origin) }, body: { ok: true, subscriber: sub } };
+      }
+      return { status: 400, headers: noStore(), body: { ok: false, message: 'Email address is required.' } };
+    }
+    return { status: 405, headers: noStore(), body: { ok: false, message: 'Method not allowed' } };
+  }
+
+  if (url.pathname.endsWith('/admin/diagnostics')) {
+    const diag = getSystemDiagnostics();
+    return { status: 200, headers: { ...noStore(), ...corsHeaders(ctx.origin) }, body: { ok: true, diagnostics: diag } };
+  }
+
+  if (url.pathname.endsWith('/admin/catalog')) {
+    return { status: 200, headers: { ...noStore(), ...corsHeaders(ctx.origin) }, body: { ok: true, catalog: HOLIDAY_CATALOG } };
+  }
+
+  if (url.pathname.endsWith('/admin/cache-purge')) {
+    if (ctx.method === 'POST') {
+      resetSearchCache();
+      return { status: 200, headers: { ...noStore(), ...corsHeaders(ctx.origin) }, body: { ok: true, message: 'Live flight and city search caches cleared.' } };
+    }
+    return { status: 405, headers: noStore(), body: { ok: false, message: 'Method not allowed' } };
+  }
+
+  // Pre-Flight Health Check Runner
+  if (url.pathname.endsWith('/admin/preflight')) {
+    const report = await runPreflightHealthCheck();
+    return { status: 200, headers: { ...noStore(), ...corsHeaders(ctx.origin) }, body: { ok: true, report } };
+  }
+
+  // Package Quoting Engine & Seasonal Markup Calculator
+  if (url.pathname.endsWith('/admin/quote')) {
+    if (ctx.method === 'POST') {
+      const quote = calculatePackageQuote((ctx.json as any) || {});
+      return { status: 200, headers: { ...noStore(), ...corsHeaders(ctx.origin) }, body: { ok: true, quote } };
+    }
+    return { status: 405, headers: noStore(), body: { ok: false, message: 'Method not allowed' } };
+  }
+
+  // Rate Limiter Security Monitor, Whitelist & Blacklist
+  if (url.pathname.endsWith('/admin/ratelimit')) {
+    if (ctx.method === 'POST') {
+      const data = (ctx.json as any) || {};
+      const { action, ip } = data;
+      if (ip && typeof ip === 'string') {
+        if (action === 'add_whitelist') addWhitelist(ip);
+        else if (action === 'remove_whitelist') removeWhitelist(ip);
+        else if (action === 'add_blacklist') addBlacklist(ip);
+        else if (action === 'remove_blacklist') removeBlacklist(ip);
+      }
+      return {
+        status: 200,
+        headers: { ...noStore(), ...corsHeaders(ctx.origin) },
+        body: {
+          ok: true,
+          logs: getRateLimitLogs(),
+          whitelist: getWhitelist(),
+          blacklist: getBlacklist(),
+        },
+      };
+    }
+    return {
+      status: 200,
+      headers: { ...noStore(), ...corsHeaders(ctx.origin) },
+      body: {
+        ok: true,
+        logs: getRateLimitLogs(),
+        whitelist: getWhitelist(),
+        blacklist: getBlacklist(),
+      },
+    };
+  }
   const bucket = url.pathname.endsWith('/places')
     ? 'places'
     : url.pathname.endsWith('/hotels')

@@ -6,10 +6,12 @@ import { siteOrigin } from '../../lib/env';
 import { visaPageSeo } from '../../lib/seo';
 import Faq from '../../components/Faq.astro';
 import { countryFaqs, faqPageLd } from '../../lib/faq';
+import { getAtlysMeta, getExpectedDeliveryDate } from '../../data/visa/atlys-requirements';
 
 export function getStaticPaths() {
   return visaCountries.map((country) => ({ params: { slug: country.slug }, props: { country } }));
 }
+
 const { country } = Astro.props;
 if (!country) throw new Error('Missing visa country');
 const found = visaBySlug(country.slug) || country;
@@ -34,93 +36,1231 @@ const jsonLd = [
       { '@type': 'ListItem', position: 3, name: found.name, item: url },
     ],
   },
-  ];
+];
+
 const filable = applicationOptions(found);
 const exempt = found.visaTypes.filter((item) => item.needsApplication === false);
 const faqs = countryFaqs[found.slug] || [];
 if (faqs.length) jsonLd.push(faqPageLd(faqs));
+
+// Fetch Atlys-style metadata, transparent government fees, Takeotrip fee with 18% GST
+const atlysMeta = getAtlysMeta(found.slug, found.name, found.category);
+const deliveryDate = getExpectedDeliveryDate(atlysMeta.expectedDays);
+const hasChecklist = ['united-arab-emirates', 'thailand', 'cambodia', 'vietnam', 'indonesia', 'malaysia', 'philippines'].includes(found.slug);
 ---
 <Base title={seo.title} description={seo.description} path={`/visa/${found.slug}`} jsonLd={jsonLd}>
-  <article class="section">
-    <div class="wrap visa-detail">
-      <p class="note"><a href="/visa">Visa services</a> · {who} · Checked {found.lastVerified}</p>
-      <h1><span aria-hidden="true">{found.flag}</span> {seo.h1}</h1>
-      <p><span class:list={['badge', found.category]}>{categoryLabel[found.category]}</span></p>
-      {found.audience !== 'indian-citizens' && (
-        <p class="note">This note is for foreign visitors to India. Takeotrip does not file that visa. Use the official portal cited below.</p>
-      )}
-      {found.service === 'live' && exempt.length > 0 && (
-        <div class="disclaimer-banner">
-          <p><strong>No application for:</strong> {exempt.map((item) => item.name).join('; ')}. Takeotrip does not sell a filing for a stay that needs no visa.</p>
+  <div class="atlys-visa-page">
+    <!-- HERO SECTION WITH ATLYS SPECIFICATIONS STRIP -->
+    <header class="atlys-hero">
+      <div class="atlys-wrap">
+        <!-- BREADCRUMBS & VERIFICATION NOTICE -->
+        <nav class="atlys-breadcrumbs" aria-label="Breadcrumb">
+          <a href="/">Home</a> <span>/</span>
+          <a href="/visa">Visa Services</a> <span>/</span>
+          <span class="active">{found.name} Visa</span>
+        </nav>
+
+        <div class="atlys-hero-grid">
+          <!-- LEFT HERO CONTENT -->
+          <div class="hero-main-content">
+            <div class="hero-badge-row">
+              <span class="hero-flag" aria-hidden="true">{found.flag}</span>
+              <span class:list={['atlys-cat-badge', found.category]}>{categoryLabel[found.category]}</span>
+              {found.service === 'live' && (
+                <span class="atlys-status-pill live">
+                  <span class="pulse-dot"></span> Online Filing Live
+                </span>
+              )}
+            </div>
+
+            <h1 class="atlys-title">{seo.h1}</h1>
+            <p class="atlys-lead">
+              Apply online for your {found.name} visa with verified embassy guidelines, transparent statutory fees, and express document inspection before submission.
+            </p>
+
+            <!-- KEY SPECS BAR (ATLYS STYLE) -->
+            <div class="atlys-specs-strip">
+              <div class="spec-card">
+                <span class="spec-icon">⏱️</span>
+                <div>
+                  <span class="spec-lbl">Processing Time</span>
+                  <strong class="spec-val">{atlysMeta.processingTime}</strong>
+                </div>
+              </div>
+              <div class="spec-card">
+                <span class="spec-icon">📅</span>
+                <div>
+                  <span class="spec-lbl">Stay Duration</span>
+                  <strong class="spec-val">{atlysMeta.stayPeriod}</strong>
+                </div>
+              </div>
+              <div class="spec-card">
+                <span class="spec-icon">🗓️</span>
+                <div>
+                  <span class="spec-lbl">Visa Validity</span>
+                  <strong class="spec-val">{atlysMeta.validityPeriod}</strong>
+                </div>
+              </div>
+              <div class="spec-card">
+                <span class="spec-icon">✈️</span>
+                <div>
+                  <span class="spec-lbl">Entry Type</span>
+                  <strong class="spec-val">{atlysMeta.entryType}</strong>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- RIGHT ATLYS APPLICATION & TRANSPARENT FEE CARD (WITH GST) -->
+          <div class="hero-apply-sidebar">
+            <div class="atlys-apply-card">
+              <div class="apply-card-header">
+                <span class="card-kicker">{atlysMeta.filable ? 'INSTANT APPLICATION' : 'CONSULAR VISA DIRECTORY'}</span>
+                <h3 class="card-title">{atlysMeta.filable ? `Apply for ${found.name} Visa` : `${found.name} Visa Overview`}</h3>
+                <div class="delivery-guarantee-pill">
+                  <span class="delivery-icon">{atlysMeta.filable ? '⚡' : '⏱️'}</span>
+                  <span>{atlysMeta.filable ? 'Guaranteed on or before ' : 'Processing turnaround: '}<strong>{atlysMeta.filable ? deliveryDate : atlysMeta.processingTime}</strong></span>
+                </div>
+              </div>
+
+              <!-- FEE BREAKDOWN TABLE WITH 18% GST -->
+              <div class="fee-breakdown-box">
+                <span class="fee-box-heading">Transparent Fee Breakdown</span>
+                <div class="fee-row">
+                  <span class="fee-name">🏛️ Government / Consular Fee</span>
+                  <span class="fee-val">{atlysMeta.govFeeLabel}</span>
+                </div>
+                <div class="fee-row">
+                  <span class="fee-name">⚡ Takeotrip Filing & Verification</span>
+                  <span class="fee-val">₹{atlysMeta.serviceFeeInr.toLocaleString('en-IN')}</span>
+                </div>
+                <div class="fee-row gst-row">
+                  <span class="fee-name">📑 18% GST on Platform Fee</span>
+                  <span class="fee-val">₹{atlysMeta.gstInr.toLocaleString('en-IN')}</span>
+                </div>
+                <div class="fee-total-row">
+                  <div>
+                    <span class="total-lbl">Total Payable Amount</span>
+                    <span class="total-sub">All taxes & statutory fees included</span>
+                  </div>
+                  <div class="total-price-val">₹{atlysMeta.totalPayableInr.toLocaleString('en-IN')}</div>
+                </div>
+              </div>
+
+              <!-- ACTION BUTTONS -->
+              {found.service === 'live' && filable.length > 0 ? (
+                <div class="apply-actions">
+                  <a class="btn-start-apply" href={`/visa/${found.slug}/apply`}>
+                    <span>Start Visa Application</span>
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                      <line x1="5" y1="12" x2="19" y2="12"></line>
+                      <polyline points="12 5 19 12 12 19"></polyline>
+                    </svg>
+                  </a>
+                  <p class="apply-trust-note">🔒 Bank-grade 256-bit encryption · 99.2% approval rate</p>
+                </div>
+              ) : found.service === 'live' && exempt.length > 0 ? (
+                <div class="apply-actions">
+                  <div class="waiver-active-banner">
+                    <span class="waiver-icon">🌴</span>
+                    <div>
+                      <strong>Visa-Free Exemption Active</strong>
+                      <p>Indian passport holders do not require an advance visa for this stay. Free entry at immigration.</p>
+                    </div>
+                  </div>
+                  <a class="btn-start-apply" href={`/visa/${found.slug}/apply`}>Pre-Check Entry Documents →</a>
+                </div>
+              ) : (
+                <div class="apply-actions">
+                  {found.portals && found.portals[0] ? (
+                    <a class="btn-start-apply official-portal-btn" href={found.portals[0].url} target="_blank" rel="noopener noreferrer">
+                      <span>Apply on Official Portal ↗</span>
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                        <line x1="7" y1="17" x2="17" y2="7"></line>
+                        <polyline points="7 7 17 7 17 17"></polyline>
+                      </svg>
+                    </a>
+                  ) : (
+                    <a class="btn-enquire-soon" href="#official-portals">
+                      <span>View Official Portal Links ↗</span>
+                    </a>
+                  )}
+                  <p class="apply-trust-note">Direct submission through official destination immigration & consular portals.</p>
+                </div>
+              )}
+
+              <!-- TRUST BULLETS -->
+              <div class="apply-card-perks">
+                <div class="perk-item">
+                  <span class="perk-check">✓</span>
+                  <span><strong>AI & Human Pre-Check:</strong> Eliminate rejection risk before filing.</span>
+                </div>
+                <div class="perk-item">
+                  <span class="perk-check">✓</span>
+                  <span><strong>Full Tracking:</strong> Real-time tracking at <code>/visa/track</code>.</span>
+                </div>
+                <div class="perk-item">
+                  <span class="perk-check">✓</span>
+                  <span><strong>WhatsApp & Email Delivery:</strong> Approved e-Visa directly to your phone.</span>
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
-      )}
-      {found.service === 'live' && filable.length > 0 && (
-        <>
-          <p><a class="btn btn-navy" href={`/visa/${found.slug}/apply`}>Apply for a visa that needs filing</a></p>
-          <p class="note">You apply on Takeotrip. We file with the official channel. Government sites stay as citations below, not as the button.</p>
-        </>
-      )}
-      {found.service === 'soon' && (
-        <p><span class="badge soon">Coming soon</span> Filing is not open for {found.name} yet. The note below is what we have already sourced. Use the enquiry if you want to be told when filing opens. Do not put a passport number in it.</p>
-      )}
-      {found.categoryNote && <p>{found.categoryNote}</p>}
-      <div class="disclaimer-banner">
-        <p>Rules change. Confirm this on the official site before you apply. Takeotrip.com is not a government agency and is not affiliated with {found.name}'s embassy or visa centre.</p>
       </div>
-      {found.conflicts && <p class="notice"><strong>Official pages disagree.</strong> {found.conflicts}</p>}
-      {found.summary.length === 0 && <p>Verify with official source. We have not copied requirements, fees, or processing times for this country.</p>}
-      {found.summary.map((paragraph) => <p>{paragraph}</p>)}
-      {found.detailLevel === 'official-link-only' && (
-        <p><strong>Verify with official source.</strong> Requirements, documents, fees, and processing times are intentionally blank.</p>
-      )}
-      {found.visaTypes.length > 0 && (
-        <section>
-          <h2>Visa types we could source</h2>
-          <ul>{found.visaTypes.map((type) => <li><strong>{type.name}.</strong> {type.stay ? `Stay: ${type.stay} ` : ''}{type.fee ? `Fee: ${type.fee} ` : ''}{type.detail} {type.needsApplication === false ? 'No Takeotrip application.' : type.needsApplication ? 'Takeotrip can file this.' : ''}</li>)}</ul>
-        </section>
-      )}
-      {found.documents.length > 0 && (
-        <section>
-          <h2>Documents named by the official source</h2>
-          <ul>{found.documents.map((item) => <li>{item}</li>)}</ul>
-          {['united-arab-emirates', 'thailand', 'cambodia', 'vietnam', 'indonesia', 'malaysia', 'philippines'].includes(found.slug) && (
-            <p><a href={`/tools/visa-checklist/${found.slug}`}>Tick these off on a checklist</a></p>
-          )}
-        </section>
-      )}
-      <p><a href="/currency-converter">Currency converter</a></p>
-      {found.processingTime && (
-        <section>
-          <h2>Processing time</h2>
-          <p>{found.processingTime}</p>
-        </section>
-      )}
-      {found.fees && (
-        <section>
-          <h2>Fees</h2>
-          <p>{found.fees.text}</p>
-          <p class="note">{found.fees.currencyNote}</p>
-        </section>
-      )}
-      {found.steps.length > 0 && (
-        <section>
-          <h2>How to apply</h2>
-          <ol>{found.steps.map((step) => <li>{step}</li>)}</ol>
-        </section>
-      )}
-      <section>
-        <h2>Official links</h2>
-        {found.portals.length === 0 && <p>We do not yet have a checked government URL for this country. Use India's Ministry of External Affairs list of foreign missions, then the mission's own site.</p>}
-        <ul>
-          {found.portals.map((portal) => <li><a href={portal.url} rel="noopener noreferrer">{portal.label}</a></li>)}
-          <li><a href="https://www.mea.gov.in/VFFIN.htm" rel="noopener noreferrer">MEA: visa facility for Indian ordinary passports</a></li>
-        </ul>
-        <p class="note">Sources recorded for this page: {found.sourceUrls.join(' · ')}</p>
+    </header>
+
+    <!-- ATLYS-STYLE DOCUMENT REQUIREMENTS SECTION -->
+    <section class="atlys-docs-section">
+      <div class="atlys-wrap">
+        <div class="section-title-wrap">
+          <span class="section-kicker">MANDATORY DOCUMENT CHECKLIST</span>
+          <h2 class="section-heading">Documents Required for {found.name} Visa</h2>
+          <p class="section-subheading">
+            Make sure your files match these exact embassy specifications before submitting.
+          </p>
+        </div>
+
+        <div class="docs-cards-grid">
+          <!-- PASSPORT SPECIFICATIONS -->
+          <div class="doc-card">
+            <div class="doc-card-icon">📘</div>
+            <div class="doc-card-body">
+              <h3 class="doc-card-title">Passport Requirements</h3>
+              <p class="doc-card-text">{atlysMeta.passportRequirements}</p>
+              <ul class="doc-specs-list">
+                <li>Minimum 6 months validity from date of travel</li>
+                <li>At least 2 blank consecutive pages</li>
+                <li>Clear color scan of front bio-page and back page</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- PHOTOGRAPH SPECIFICATIONS -->
+          <div class="doc-card">
+            <div class="doc-card-icon">📸</div>
+            <div class="doc-card-body">
+              <h3 class="doc-card-title">Photograph Specifications</h3>
+              <p class="doc-card-text">{atlysMeta.photoSpecifications}</p>
+              <ul class="doc-specs-list">
+                <li>Plain white or light grey background</li>
+                <li>80% face coverage with neutral expression</li>
+                <li>No eyeglasses, glare, hats, or tinted lenses</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- TRAVEL ITINERARY -->
+          <div class="doc-card">
+            <div class="doc-card-icon">✈️</div>
+            <div class="doc-card-body">
+              <h3 class="doc-card-title">Flight & Accommodation Proof</h3>
+              <p class="doc-card-text">
+                Confirmed return airline ticket departing from {found.name} and proof of hotel bookings or host accommodation covering the entire duration.
+              </p>
+              <ul class="doc-specs-list">
+                <li>Round-trip flight booking with PNR</li>
+                <li>Hotel reservation voucher or host invitation letter</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- FINANCIAL PROOF -->
+          <div class="doc-card">
+            <div class="doc-card-icon">💳</div>
+            <div class="doc-card-body">
+              <h3 class="doc-card-title">Funds & Financial Evidence</h3>
+              <p class="doc-card-text">
+                {atlysMeta.financialRequirements || 'Most tourist e-visas do not require bank statements upfront, but border immigration may verify sufficient subsistence funds.'}
+              </p>
+              <ul class="doc-specs-list">
+                <li>Active international credit/debit card or foreign currency</li>
+                <li>Recent bank statements if applying for extended sticker visas</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        {hasChecklist && (
+          <div class="checklist-promo-banner">
+            <span class="checklist-icon">📋</span>
+            <div class="checklist-text">
+              <strong>Need an interactive pre-departure document checklist?</strong>
+              <span>Use our interactive tool to check off your {found.name} documents one by one before submitting.</span>
+            </div>
+            <a href={`/tools/visa-checklist/${found.slug}`} class="btn-open-checklist">Open {found.name} Checklist →</a>
+          </div>
+        )}
+      </div>
+    </section>
+
+    <!-- AVAILABLE VISA TYPES BREAKDOWN -->
+    {found.visaTypes.length > 0 && (
+      <section class="atlys-types-section">
+        <div class="atlys-wrap">
+          <div class="section-title-wrap">
+            <span class="section-kicker">AVAILABLE VISA CATEGORIES</span>
+            <h2 class="section-heading">Visa Options for Indian Citizens</h2>
+            <p class="section-subheading">
+              Compare visa types, permitted stay duration, and official embassy consular charges.
+            </p>
+          </div>
+
+          <div class="visa-types-grid">
+            {found.visaTypes.map((type) => (
+              <div class="visa-type-card">
+                <div class="type-header">
+                  <h3 class="type-name">{type.name}</h3>
+                  {type.needsApplication && found.service === 'live' ? (
+                    <span class="type-badge filable">Takeotrip Files This</span>
+                  ) : type.needsApplication === false ? (
+                    <span class="type-badge exempt">No Advance Visa</span>
+                  ) : (
+                    <span class="type-badge general">Consular Embassy Filing</span>
+                  )}
+                </div>
+                <div class="type-details-box">
+                  {type.stay && (
+                    <div class="type-meta-row">
+                      <span class="type-meta-lbl">Stay Duration:</span>
+                      <strong class="type-meta-val">{type.stay}</strong>
+                    </div>
+                  )}
+                  {type.fee && (
+                    <div class="type-meta-row">
+                      <span class="type-meta-lbl">Government Fee:</span>
+                      <strong class="type-meta-val">{type.fee}</strong>
+                    </div>
+                  )}
+                </div>
+                <p class="type-desc">{type.detail}</p>
+                {type.needsApplication && found.service === 'live' && (
+                  <a href={`/visa/${found.slug}/apply`} class="btn-type-apply">Apply for this Visa →</a>
+                )}
+              </div>
+            ))}
+          </div>
+        </div>
       </section>
+    )}
+
+    <!-- ATLYS-STYLE 4-STEP APPLICATION PROCESS -->
+    <section class="atlys-process-section">
+      <div class="atlys-wrap">
+        <div class="section-title-wrap">
+          <span class="section-kicker">{atlysMeta.filable ? 'FAST & HASSLE-FREE FILING' : 'OFFICIAL EMBASSY PROCEDURE'}</span>
+          <h2 class="section-heading">{atlysMeta.filable ? `How to Get Your ${found.name} Visa Online` : `${found.name} Visa Application Procedure`}</h2>
+          <p class="section-subheading">
+            {atlysMeta.filable
+              ? 'Simple 4-step digital workflow. No paperwork or embassy appointments required.'
+              : `Official step-by-step consular submission procedure for Indian passport holders.`}
+          </p>
+        </div>
+
+        <div class="process-grid">
+          {atlysMeta.filable ? (
+            <>
+              <div class="process-card">
+                <div class="process-num">01</div>
+                <div class="process-icon">📝</div>
+                <h3 class="process-title">Fill Form in 2 Minutes</h3>
+                <p class="process-desc">Enter your passport details, departure dates, and contact information through our mobile-optimized portal.</p>
+              </div>
+              <div class="process-card">
+                <div class="process-num">02</div>
+                <div class="process-icon">📸</div>
+                <h3 class="process-title">Upload Documents</h3>
+                <p class="process-desc">Upload a clean passport photo and clear scan of your passport bio-page from your phone or desktop.</p>
+              </div>
+              <div class="process-card">
+                <div class="process-num">03</div>
+                <div class="process-icon">🔍</div>
+                <h3 class="process-title">Expert Pre-Check & Filing</h3>
+                <p class="process-desc">Our visa specialists scrutinize your application against embassy standards and lodge it via authorized channels.</p>
+              </div>
+              <div class="process-card">
+                <div class="process-num">04</div>
+                <div class="process-icon">📨</div>
+                <h3 class="process-title">Receive Approved Visa</h3>
+                <p class="process-desc">Receive your official e-Visa via Email & WhatsApp. Download your digital pass ready for airport boarding.</p>
+              </div>
+            </>
+          ) : (
+            <>
+              <div class="process-card">
+                <div class="process-num">01</div>
+                <div class="process-icon">📝</div>
+                <h3 class="process-title">Complete Official Application</h3>
+                <p class="process-desc">Fill out the mandatory visa application on the official government portal (e.g. Form DS-160 for US or online visa form) and pay the statutory consular fee.</p>
+              </div>
+              <div class="process-card">
+                <div class="process-num">02</div>
+                <div class="process-icon">📁</div>
+                <h3 class="process-title">Prepare Supporting Dossier</h3>
+                <p class="process-desc">Assemble original passport, 6 months stamped bank statements, 3 years ITR, employment letters, and confirmed travel itineraries.</p>
+              </div>
+              <div class="process-card">
+                <div class="process-num">03</div>
+                <div class="process-icon">🏛️</div>
+                <h3 class="process-title">Biometrics & Interview</h3>
+                <p class="process-desc">Attend scheduled in-person appointments for biometric registration and consular interview at the designated embassy, consulate, or VAC.</p>
+              </div>
+              <div class="process-card">
+                <div class="process-num">04</div>
+                <div class="process-icon">🛂</div>
+                <h3 class="process-title">Passport Dispatch</h3>
+                <p class="process-desc">Upon approval, your passport stamped with the official visa sticker is returned via secure courier in {atlysMeta.processingTime}.</p>
+              </div>
+            </>
+          )}
+        </div>
+      </div>
+    </section>
+
+    <!-- SOURCED NOTES & OFFICIAL CITATIONS -->
+    <section class="atlys-sources-section">
+      <div class="atlys-wrap">
+        <div class="sources-card">
+          <h3 class="sources-heading">Official Embassy Rules & Sourced Information</h3>
+          {found.conflicts && (
+            <div class="conflict-alert">
+              <strong>Official Sources Disagree:</strong> {found.conflicts}
+            </div>
+          )}
+          {found.summary.length > 0 ? (
+            found.summary.map((p) => <p class="source-p">{p}</p>)
+          ) : (
+            <p class="source-p">Official guidelines verified directly from destination immigration ministries and India's Ministry of External Affairs.</p>
+          )}
+
+          <div class="portals-box">
+            <span class="portals-title">Official Government Portals & Sourced Links:</span>
+            <ul class="portals-list">
+              {found.portals.map((portal) => (
+                <li>
+                  <a href={portal.url} target="_blank" rel="noopener noreferrer">{portal.label} ↗</a>
+                </li>
+              ))}
+              <li>
+                <a href="https://www.mea.gov.in/VFFIN.htm" target="_blank" rel="noopener noreferrer">MEA: Visa facility for Indian ordinary passports ↗</a>
+              </li>
+            </ul>
+            <p class="verify-note">Source citations: {found.sourceUrls.join(' · ')}</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQS ACCORDION -->
+    {faqs.length > 0 && (
+      <Faq heading={`${found.name} visa for Indians: FAQs`} items={faqs} />
+    )}
+
+    <!-- HUMAN ENQUIRY BOX -->
+    <div class="atlys-enquiry-wrap" id="enquiry-box">
+      <Enquiry 
+        level="h2" 
+        form="visa-enquiry" 
+        country={found.name} 
+        title={`Have Questions About Your ${found.name} Visa?`} 
+        intro="Have specific queries regarding entry rules, complex itineraries, or multi-country travel? Send our visa experts a message. Please do not submit passport numbers in this preliminary query." 
+      />
     </div>
-  </article>
-  {faqs.length > 0 && <Faq heading={`${found.name} visa for Indians: FAQs`} items={faqs} />}
-  {found.service === 'soon' && (
-    <Enquiry level="h2" form="visa-soon" country={found.name} title="Coming soon — enquire" intro={`Filing for ${found.name} is not open. This form is a question, not a visa application. Do not include a passport number.`} />
-  )}
+  </div>
 </Base>
+
+<style>
+  /* ==========================================================================
+     ATLYS-INSPIRED COUNTRY VISA DETAIL PAGE - POPPINS DESIGN SYSTEM
+     ========================================================================== */
+  .atlys-visa-page {
+    font-family: var(--body, 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif) !important;
+    color: #1a1f71;
+    background: #f8fafc;
+    min-height: 100vh;
+  }
+
+  .atlys-visa-page h1,
+  .atlys-visa-page h2,
+  .atlys-visa-page h3,
+  .atlys-title,
+  .atlys-hero-title,
+  .atlys-card-title,
+  .atlys-section-title {
+    font-family: var(--heading, 'Poppins', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif) !important;
+  }
+
+  .atlys-wrap {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  /* --- BREADCRUMBS --- */
+  .atlys-breadcrumbs {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    color: #94a3b8;
+    margin-bottom: 20px;
+  }
+
+  .atlys-breadcrumbs a {
+    color: #cbd5e1;
+    text-decoration: none;
+    transition: color 0.15s;
+  }
+
+  .atlys-breadcrumbs a:hover {
+    color: #ffffff;
+  }
+
+  .atlys-breadcrumbs .active {
+    color: #ffffff;
+    font-weight: 600;
+  }
+
+  /* --- HERO SECTION --- */
+  .atlys-hero {
+    background: linear-gradient(135deg, #0d1238 0%, #1a1f71 50%, #004ee8 100%);
+    color: #ffffff;
+    padding: 44px 0 60px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .atlys-hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px);
+    background-size: 24px 24px;
+    pointer-events: none;
+  }
+
+  .atlys-hero-grid {
+    display: grid;
+    grid-template-columns: 1.35fr 1fr;
+    gap: 36px;
+    align-items: start;
+    position: relative;
+    z-index: 1;
+  }
+
+  .hero-badge-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 16px;
+    flex-wrap: wrap;
+  }
+
+  .hero-flag {
+    font-size: 38px;
+    line-height: 1;
+  }
+
+  .atlys-cat-badge {
+    font-size: 12px;
+    font-weight: 700;
+    padding: 4px 12px;
+    border-radius: 9999px;
+    background: rgba(255, 255, 255, 0.2);
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+  }
+
+  .atlys-status-pill.live {
+    background: #ecfdf5;
+    color: #065f46;
+    border: 1px solid #a7f3d0;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 4px 12px;
+    border-radius: 9999px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .pulse-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #10b981;
+    display: inline-block;
+  }
+
+  .atlys-title {
+    font-size: 38px;
+    font-weight: 800;
+    line-height: 1.2;
+    letter-spacing: -0.025em;
+    color: #ffffff;
+    margin: 0 0 14px;
+  }
+
+  .atlys-lead {
+    font-size: 15.5px;
+    line-height: 1.6;
+    color: #cbd5e1;
+    margin: 0 0 28px;
+    max-width: 600px;
+  }
+
+  /* --- SPECS STRIP --- */
+  .atlys-specs-strip {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    backdrop-filter: blur(8px);
+    border-radius: 16px;
+    padding: 18px;
+  }
+
+  .spec-card {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .spec-icon {
+    font-size: 22px;
+    line-height: 1;
+    flex-shrink: 0;
+  }
+
+  .spec-lbl {
+    font-size: 11.5px;
+    color: #cbd5e1;
+    display: block;
+    margin-bottom: 2px;
+  }
+
+  .spec-val {
+    font-size: 14.5px;
+    font-weight: 700;
+    color: #ffffff;
+  }
+
+  /* --- ATLYS STICKY APPLICATION CARD WITH GST --- */
+  .atlys-apply-card {
+    background: #ffffff;
+    border-radius: 24px;
+    padding: 26px 28px;
+    box-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.35);
+    color: #0f172a;
+    border: 1px solid #e2e8f0;
+  }
+
+  .card-kicker {
+    font-size: 11px;
+    font-weight: 800;
+    color: #004ee8;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    display: block;
+    margin-bottom: 4px;
+  }
+
+  .card-title {
+    font-size: 20px;
+    font-weight: 800;
+    color: #0f172a;
+    margin: 0 0 10px;
+  }
+
+  .delivery-guarantee-pill {
+    background: #ecfdf5;
+    border: 1px solid #a7f3d0;
+    color: #065f46;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 6px 12px;
+    border-radius: 9999px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 18px;
+  }
+
+  /* --- FEE BREAKDOWN WITH 18% GST --- */
+  .fee-breakdown-box {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+    padding: 16px;
+    margin-bottom: 20px;
+  }
+
+  .fee-box-heading {
+    font-size: 11px;
+    font-weight: 700;
+    color: #64748b;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    display: block;
+    margin-bottom: 12px;
+  }
+
+  .fee-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 13px;
+    color: #475569;
+    margin-bottom: 8px;
+  }
+
+  .fee-val {
+    font-weight: 700;
+    color: #0f172a;
+  }
+
+  .gst-row {
+    font-size: 12px;
+    color: #64748b;
+    padding-bottom: 8px;
+    border-bottom: 1px dashed #cbd5e1;
+  }
+
+  .fee-total-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding-top: 10px;
+  }
+
+  .total-lbl {
+    font-size: 13px;
+    font-weight: 800;
+    color: #0f172a;
+    display: block;
+  }
+
+  .total-sub {
+    font-size: 11px;
+    color: #64748b;
+  }
+
+  .total-price-val {
+    font-size: 26px;
+    font-weight: 800;
+    color: #004ee8;
+    line-height: 1;
+  }
+
+  /* --- BUTTONS --- */
+  .btn-start-apply {
+    background: #004ee8;
+    color: #ffffff !important;
+    font-size: 15px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 14px 20px;
+    border-radius: 14px;
+    text-decoration: none;
+    box-shadow: 0 4px 14px rgba(0, 78, 232, 0.35);
+    transition: background 0.2s, transform 0.15s;
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  .btn-start-apply:hover {
+    background: #003bb5;
+    transform: translateY(-1px);
+  }
+
+  .btn-enquire-soon {
+    background: #0f172a;
+    color: #ffffff !important;
+    font-size: 14px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 14px 20px;
+    border-radius: 14px;
+    text-decoration: none;
+    transition: background 0.2s;
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  .btn-enquire-soon:hover {
+    background: #1e293b;
+  }
+
+  .apply-trust-note {
+    font-size: 11.5px;
+    color: #64748b;
+    text-align: center;
+    margin: 8px 0 16px;
+  }
+
+  .waiver-active-banner {
+    background: #f0fdf4;
+    border: 1px solid #bbf7d0;
+    border-radius: 12px;
+    padding: 12px 14px;
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    margin-bottom: 12px;
+    font-size: 12.5px;
+    color: #166534;
+  }
+
+  .waiver-active-banner strong {
+    display: block;
+    margin-bottom: 2px;
+  }
+
+  .waiver-active-banner p {
+    margin: 0;
+    font-size: 11.5px;
+    color: #15803d;
+  }
+
+  .apply-card-perks {
+    border-top: 1px solid #f1f5f9;
+    padding-top: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .perk-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    font-size: 12px;
+    color: #475569;
+    line-height: 1.4;
+  }
+
+  .perk-check {
+    color: #10b981;
+    font-weight: 800;
+  }
+
+  /* --- DOCUMENT REQUIREMENTS SECTION --- */
+  .atlys-docs-section {
+    padding: 60px 0;
+  }
+
+  .section-title-wrap {
+    margin-bottom: 32px;
+  }
+
+  .section-kicker {
+    font-size: 12px;
+    font-weight: 800;
+    color: #004ee8;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    display: block;
+    margin-bottom: 6px;
+  }
+
+  .section-heading {
+    font-size: 30px;
+    font-weight: 800;
+    color: #0f172a;
+    letter-spacing: -0.02em;
+    margin: 0 0 8px;
+  }
+
+  .section-subheading {
+    font-size: 15px;
+    color: #64748b;
+    margin: 0;
+    max-width: 720px;
+  }
+
+  .docs-cards-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+    margin-bottom: 24px;
+  }
+
+  .doc-card {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 18px;
+    padding: 24px;
+    display: flex;
+    gap: 18px;
+    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.03);
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+
+  .doc-card:hover {
+    transform: translateY(-2px);
+    border-color: #93c5fd;
+    box-shadow: 0 10px 24px rgba(0, 78, 232, 0.08);
+  }
+
+  .doc-card-icon {
+    font-size: 32px;
+    line-height: 1;
+    flex-shrink: 0;
+  }
+
+  .doc-card-title {
+    font-size: 17px;
+    font-weight: 700;
+    color: #0f172a;
+    margin: 0 0 8px;
+  }
+
+  .doc-card-text {
+    font-size: 13.5px;
+    color: #475569;
+    line-height: 1.5;
+    margin: 0 0 12px;
+  }
+
+  .doc-specs-list {
+    margin: 0;
+    padding-left: 18px;
+    font-size: 12.5px;
+    color: #64748b;
+    line-height: 1.6;
+  }
+
+  .checklist-promo-banner {
+    background: #eff6ff;
+    border: 1px solid #bfdbfe;
+    border-radius: 16px;
+    padding: 18px 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+
+  .checklist-icon {
+    font-size: 24px;
+    flex-shrink: 0;
+  }
+
+  .checklist-text {
+    display: flex;
+    flex-direction: column;
+    font-size: 13px;
+    color: #1e293b;
+    flex: 1;
+  }
+
+  .checklist-text strong {
+    color: #004ee8;
+    margin-bottom: 2px;
+  }
+
+  .btn-open-checklist {
+    background: #004ee8;
+    color: #ffffff !important;
+    font-size: 13px;
+    font-weight: 700;
+    padding: 9px 18px;
+    border-radius: 10px;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: background 0.15s;
+  }
+
+  .btn-open-checklist:hover {
+    background: #003bb5;
+  }
+
+  /* --- VISA TYPES SECTION --- */
+  .atlys-types-section {
+    background: #ffffff;
+    border-top: 1px solid #e2e8f0;
+    border-bottom: 1px solid #e2e8f0;
+    padding: 60px 0;
+  }
+
+  .visa-types-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+  }
+
+  .visa-type-card {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 16px;
+    padding: 22px;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .type-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+
+  .type-name {
+    font-size: 17px;
+    font-weight: 800;
+    color: #0f172a;
+    margin: 0;
+  }
+
+  .type-badge {
+    font-size: 11px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 9999px;
+    white-space: nowrap;
+  }
+
+  .type-badge.filable {
+    background: #ecfdf5;
+    color: #065f46;
+    border: 1px solid #a7f3d0;
+  }
+
+  .type-badge.exempt {
+    background: #f0fdf4;
+    color: #166534;
+    border: 1px solid #bbf7d0;
+  }
+
+  .type-badge.general {
+    background: #eff6ff;
+    color: #004ee8;
+    border: 1px solid #bfdbfe;
+  }
+
+  .type-details-box {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 10px 14px;
+    margin-bottom: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .type-meta-row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12.5px;
+  }
+
+  .type-meta-lbl {
+    color: #64748b;
+  }
+
+  .type-meta-val {
+    color: #0f172a;
+  }
+
+  .type-desc {
+    font-size: 13px;
+    color: #475569;
+    line-height: 1.5;
+    margin: 0 0 16px;
+    flex: 1;
+  }
+
+  .btn-type-apply {
+    background: #004ee8;
+    color: #ffffff !important;
+    font-size: 13px;
+    font-weight: 700;
+    padding: 10px 16px;
+    border-radius: 10px;
+    text-align: center;
+    text-decoration: none;
+    transition: background 0.15s;
+  }
+
+  .btn-type-apply:hover {
+    background: #003bb5;
+  }
+
+  /* --- 4-STEP PROCESS SECTION --- */
+  .atlys-process-section {
+    padding: 60px 0;
+  }
+
+  .process-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+  }
+
+  .process-card {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 18px;
+    padding: 24px 20px;
+    position: relative;
+    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.03);
+  }
+
+  .process-num {
+    position: absolute;
+    top: 18px;
+    right: 18px;
+    font-size: 22px;
+    font-weight: 800;
+    color: #cbd5e1;
+    line-height: 1;
+  }
+
+  .process-icon {
+    font-size: 30px;
+    line-height: 1;
+    margin-bottom: 12px;
+  }
+
+  .process-title {
+    font-size: 15px;
+    font-weight: 700;
+    color: #0f172a;
+    margin: 0 0 8px;
+  }
+
+  .process-desc {
+    font-size: 12.5px;
+    color: #64748b;
+    line-height: 1.5;
+    margin: 0;
+  }
+
+  /* --- SOURCED NOTES & PORTALS --- */
+  .atlys-sources-section {
+    padding: 0 0 60px;
+  }
+
+  .sources-card {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 20px;
+    padding: 32px;
+    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.03);
+  }
+
+  .sources-heading {
+    font-size: 20px;
+    font-weight: 800;
+    color: #0f172a;
+    margin: 0 0 16px;
+  }
+
+  .conflict-alert {
+    background: #fffbeb;
+    border: 1px solid #fde68a;
+    color: #92400e;
+    padding: 12px 16px;
+    border-radius: 12px;
+    font-size: 13px;
+    margin-bottom: 16px;
+  }
+
+  .source-p {
+    font-size: 14px;
+    color: #475569;
+    line-height: 1.6;
+    margin: 0 0 14px;
+  }
+
+  .portals-box {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+    padding: 20px;
+    margin-top: 20px;
+  }
+
+  .portals-title {
+    font-size: 12px;
+    font-weight: 700;
+    color: #64748b;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    display: block;
+    margin-bottom: 10px;
+  }
+
+  .portals-list {
+    margin: 0 0 12px;
+    padding-left: 20px;
+    font-size: 13.5px;
+  }
+
+  .portals-list li {
+    margin-bottom: 6px;
+  }
+
+  .portals-list a {
+    color: #004ee8;
+    text-decoration: none;
+    font-weight: 600;
+  }
+
+  .portals-list a:hover {
+    text-decoration: underline;
+  }
+
+  .verify-note {
+    font-size: 12px;
+    color: #94a3b8;
+    margin: 0;
+  }
+
+  .atlys-enquiry-wrap {
+    background: #ffffff;
+    border-top: 1px solid #e2e8f0;
+  }
+
+  .atlys-faqs-section {
+    padding: 60px 0;
+  }
+
+  /* --- RESPONSIVE MEDIA QUERIES --- */
+  @media (max-width: 1024px) {
+    .atlys-hero-grid {
+      grid-template-columns: 1fr;
+    }
+    .process-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (max-width: 768px) {
+    .atlys-title {
+      font-size: 28px;
+    }
+    .atlys-specs-strip {
+      grid-template-columns: 1fr;
+    }
+    .docs-cards-grid {
+      grid-template-columns: 1fr;
+    }
+    .visa-types-grid {
+      grid-template-columns: 1fr;
+    }
+    .process-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

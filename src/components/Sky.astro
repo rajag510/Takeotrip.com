@@ -1,28 +1,150 @@
 <svg class="sky" viewBox="0 0 1440 720" preserveAspectRatio="xMidYMid slice" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
-        <defs>
-            <linearGradient id="planeBody" x2="0" y2="1"><stop stop-color="#ffffff"/><stop offset=".28" stop-color="#f5f8ff"/><stop offset=".62" stop-color="#c6d5f2"/><stop offset="1" stop-color="#718bbd"/></linearGradient>
-          <linearGradient id="wingVolume" x2="0" y2="1"><stop stop-color="#f9fbff"/><stop offset=".42" stop-color="#c8d8f4"/><stop offset="1" stop-color="#7592c7"/></linearGradient>
-          <linearGradient id="tailVolume" x2="0" y2="1"><stop stop-color="#4e79d3"/><stop offset=".55" stop-color="#1a4fbf"/><stop offset="1" stop-color="#142d77"/></linearGradient>
-          <linearGradient id="engineVolume" x2="0" y2="1"><stop stop-color="#f7faff"/><stop offset=".48" stop-color="#b8c9e8"/><stop offset="1" stop-color="#607bad"/></linearGradient>
-          <radialGradient id="glow"><stop stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
-        </defs>
-        <path id="flightPath" d="M760 460 C 900 430, 1040 340, 1160 240 S 1360 80, 1500 28" fill="none" stroke="none"/>
-        <g class="animated-plane">
-          <animateMotion dur="14s" repeatCount="indefinite" rotate="auto" calcMode="linear">
-            <mpath href="#flightPath" xlink:href="#flightPath"/>
-          </animateMotion>
-          <g transform="scale(1.05)">
-            <path d="M-8-4-29-27q-3-4 1-5L12-8 30-5 8 1z" fill="url(#wingVolume)" stroke="#1a4fbf" stroke-width="1.1" stroke-linejoin="round"/>
-            <path d="M-8 3-28 27q-3 4 1 5L15 9 35 5 9-1z" fill="url(#wingVolume)" stroke="#1a4fbf" stroke-width="1.1" stroke-linejoin="round"/>
-            <path d="M-45-4-57-12l4-1 20 7M-44 4-56 11l4 1 18-6z" fill="url(#tailVolume)" stroke="#121652" stroke-width=".9" stroke-linejoin="round"/>
-            <path d="M-44-4-34-27q2-4 7-3l11 2-15 25z" fill="url(#tailVolume)" stroke="#121652" stroke-width="1.1" stroke-linejoin="round"/>
-            <path d="M-5 7c-5 2-7 8-4 12 2 3 8 4 13 3l8-2c5-2 6-7 3-11-2-3-6-4-10-3z" fill="url(#engineVolume)" stroke="#1a1f71" stroke-width="1.2"/>
-            <path d="M-2 10c-3 1-4 5-2 8 2 2 5 2 8 1" fill="none" stroke="#1a4fbf" stroke-width="1.4"/><path d="M9 12q4 2 2 6" fill="none" stroke="#fff" stroke-width="1.4" stroke-linecap="round"/>
-            <path d="M-58 1Q-49-2-40-4L-22-6 27-6Q48-5 63-1Q69 0 63 2 48 6 27 6L-22 6Q-43 5-58 1Z" fill="url(#planeBody)" stroke="#121652" stroke-width="1.5" stroke-linejoin="round"/>
-            <path d="M-48-2Q-10-7 30-5 49-4 61-1" fill="none" stroke="#fff" stroke-width="1.4" stroke-linecap="round" opacity=".9"/><path d="M-38 3Q-5 5 28 3 48 2 62 0" fill="none" stroke="#1a4fbf" stroke-width="2.2" stroke-linecap="round"/>
-            <path d="M-28-2h2M-21-2h2M-14-2h2M-7-2h2M0-2h2M7-2h2M14-2h2M21-2h2M28-2h2M35-2h2M42-2h2" stroke="#1a4fbf" stroke-width="1.4" stroke-linecap="round"/>
-            <path d="M48-3q7 0 12 2-5 2-12 2z" fill="#121652"/>
-            <g class="landing-gear" fill="none" stroke="#121652" stroke-width="1.5" stroke-linecap="round"><path d="M-27 5v8m0 0-4 4m4-4 4 4M18 5v8m0 0-4 4m4-4 4 4"/><circle cx="-31" cy="18" r="2" fill="#fff"/><circle cx="-23" cy="18" r="2" fill="#fff"/><circle cx="-15" cy="14" r="2" fill="#fff"/><circle cx="14" cy="18" r="2" fill="#fff"/><circle cx="22" cy="18" r="2" fill="#fff"/><animate attributeName="opacity" dur="12s" repeatCount="indefinite" keyTimes="0;.56;.64;1" values="1;1;0;0"/></g>
-          </g>
-        </g>
-      </svg>
+  <style>
+    @media (prefers-reduced-motion: reduce) {
+      .animated-plane animateMotion,
+      .animated-plane animate,
+      .beacon-strobe animate {
+        display: none !important;
+      }
+    }
+    .contrail-line {
+      stroke-dasharray: 12 16;
+      animation: dashStream 2s linear infinite;
+    }
+    @keyframes dashStream {
+      to {
+        stroke-dashoffset: -56;
+      }
+    }
+  </style>
+
+  <defs>
+    <!-- Contrail Gradient (fades from bottom-left to vanishing in the clouds) -->
+    <linearGradient id="contrailGrad" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0" />
+      <stop offset="25%" stop-color="#ffffff" stop-opacity="0.35" />
+      <stop offset="70%" stop-color="#ffffff" stop-opacity="0.65" />
+      <stop offset="100%" stop-color="#93c5fd" stop-opacity="0.8" />
+    </linearGradient>
+
+    <!-- Aircraft Shading Gradients -->
+    <linearGradient id="fuselageGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" />
+      <stop offset="45%" stop-color="#f8fafc" />
+      <stop offset="75%" stop-color="#e2e8f0" />
+      <stop offset="100%" stop-color="#94a3b8" />
+    </linearGradient>
+
+    <linearGradient id="wingGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" />
+      <stop offset="50%" stop-color="#cbd5e1" />
+      <stop offset="100%" stop-color="#64748b" />
+    </linearGradient>
+
+    <linearGradient id="tailLivery" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#3b82f6" />
+      <stop offset="60%" stop-color="#1d4ed8" />
+      <stop offset="100%" stop-color="#0f172a" />
+    </linearGradient>
+
+    <linearGradient id="engineGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#64748b" />
+      <stop offset="40%" stop-color="#f1f5f9" />
+      <stop offset="85%" stop-color="#94a3b8" />
+      <stop offset="100%" stop-color="#334155" />
+    </linearGradient>
+
+    <radialGradient id="exhaustGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#60a5fa" stop-opacity="0.9" />
+      <stop offset="50%" stop-color="#3b82f6" stop-opacity="0.4" />
+      <stop offset="100%" stop-color="#3b82f6" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+
+  <!-- Flight Takeoff Ascent Path: High stratosphere glide arc completely clear of all hero badges and typography -->
+  <path id="takeoffPath" d="M -120 180 C 260 115, 560 60, 840 45 S 1220 35, 1600 25" fill="none" stroke="none" />
+
+  <!-- Visible Jet Contrail Stream -->
+  <path
+    class="contrail-line"
+    d="M -120 180 C 260 115, 560 60, 840 45 S 1220 35, 1600 25"
+    fill="none"
+    stroke="url(#contrailGrad)"
+    stroke-width="2.5"
+    stroke-linecap="round"
+  />
+
+  <!-- Modern Commercial Airliner (Takeoff Ascent) -->
+  <g class="animated-plane" style="filter: drop-shadow(0 14px 18px rgba(10, 20, 50, 0.42));">
+    <animateMotion dur="10s" repeatCount="indefinite" rotate="auto" calcMode="spline" keyTimes="0; 1" keySplines="0.25 0.1 0.25 1">
+      <mpath href="#takeoffPath" xlink:href="#takeoffPath" />
+    </animateMotion>
+
+    <!-- Scale and Orient Aircraft with nose pointing forward along path -->
+    <g transform="scale(1.15) rotate(0)">
+      <!-- Left (Port) Main Wing -->
+      <path d="M -10 -4 L -32 -38 Q -35 -42 -30 -43 L 8 -12 L 28 -7 L 6 0 Z" fill="url(#wingGrad)" stroke="#475569" stroke-width="0.8" stroke-linejoin="round" />
+      <!-- Left Winglet -->
+      <path d="M -32 -38 L -36 -46 L -31 -44 Z" fill="url(#tailLivery)" />
+      <!-- Port Navigation Red Light -->
+      <circle cx="-35" cy="-44" r="2.2" fill="#ef4444" opacity="0.9" />
+
+      <!-- Right (Starboard) Main Wing -->
+      <path d="M -10 4 L -32 38 Q -35 42 -30 43 L 8 12 L 28 7 L 6 0 Z" fill="url(#wingGrad)" stroke="#475569" stroke-width="0.8" stroke-linejoin="round" />
+      <!-- Right Winglet -->
+      <path d="M -32 38 L -36 46 L -31 44 Z" fill="url(#tailLivery)" />
+      <!-- Starboard Navigation Green Light -->
+      <circle cx="-35" cy="44" r="2.2" fill="#10b981" opacity="0.9" />
+
+      <!-- Jet Engine (Port Side) -->
+      <ellipse cx="-4" cy="-18" rx="14" ry="4.5" fill="url(#engineGrad)" stroke="#334155" stroke-width="0.8" />
+      <ellipse cx="-18" cy="-18" rx="2" ry="4" fill="#0f172a" />
+      <!-- Engine Exhaust Glow -->
+      <ellipse cx="-20" cy="-18" rx="6" ry="3.5" fill="url(#exhaustGlow)" />
+
+      <!-- Jet Engine (Starboard Side) -->
+      <ellipse cx="-4" cy="18" rx="14" ry="4.5" fill="url(#engineGrad)" stroke="#334155" stroke-width="0.8" />
+      <ellipse cx="-18" cy="18" rx="2" ry="4" fill="#0f172a" />
+      <ellipse cx="-20" cy="18" rx="6" ry="3.5" fill="url(#exhaustGlow)" />
+
+      <!-- Horizontal Tail Stabilizers -->
+      <path d="M -50 -3 L -66 -16 L -61 -17 L -44 -4 Z" fill="url(#wingGrad)" stroke="#475569" stroke-width="0.8" />
+      <path d="M -50 3 L -66 16 L -61 17 L -44 4 Z" fill="url(#wingGrad)" stroke="#475569" stroke-width="0.8" />
+
+      <!-- Vertical Tail Fin (Takeotrip Blue Livery) -->
+      <path d="M -48 -1 L -68 -1 Q -72 -22 -62 -26 L -52 -25 L -36 -2 Z" fill="url(#tailLivery)" stroke="#0f172a" stroke-width="0.9" stroke-linejoin="round" />
+      <path d="M -60 -21 L -53 -21 L -42 -2 L -48 -2 Z" fill="#60a5fa" opacity="0.8" />
+
+      <!-- Main Fuselage Body -->
+      <path d="M -68 0 Q -58 -6 -35 -7 L 25 -7 Q 55 -6 70 -1 Q 76 0 70 1 Q 55 6 25 7 L -35 7 Q -58 6 -68 0 Z" fill="url(#fuselageGrad)" stroke="#334155" stroke-width="1.2" stroke-linejoin="round" />
+
+      <!-- Cockpit Windshield -->
+      <path d="M 54 -4 Q 65 -2 68 0 Q 65 2 54 4 Q 57 0 54 -4 Z" fill="#091428" />
+
+      <!-- Cabin Passenger Windows (Row of sleek windows) -->
+      <g fill="#0284c7" opacity="0.85">
+        <rect x="-35" y="-3" width="2.2" height="1.6" rx="0.5" />
+        <rect x="-29" y="-3" width="2.2" height="1.6" rx="0.5" />
+        <rect x="-23" y="-3" width="2.2" height="1.6" rx="0.5" />
+        <rect x="-17" y="-3" width="2.2" height="1.6" rx="0.5" />
+        <rect x="-11" y="-3" width="2.2" height="1.6" rx="0.5" />
+        <rect x="-5" y="-3" width="2.2" height="1.6" rx="0.5" />
+        <rect x="1" y="-3" width="2.2" height="1.6" rx="0.5" />
+        <rect x="7" y="-3" width="2.2" height="1.6" rx="0.5" />
+        <rect x="13" y="-3" width="2.2" height="1.6" rx="0.5" />
+        <rect x="19" y="-3" width="2.2" height="1.6" rx="0.5" />
+        <rect x="25" y="-3" width="2.2" height="1.6" rx="0.5" />
+        <rect x="31" y="-3" width="2.2" height="1.6" rx="0.5" />
+        <rect x="37" y="-3" width="2.2" height="1.6" rx="0.5" />
+      </g>
+
+      <!-- Fuselage Livery Accent Stripe -->
+      <path d="M -45 1 Q 0 3 45 1" stroke="#004ee8" stroke-width="1.5" stroke-linecap="round" fill="none" opacity="0.9" />
+
+      <!-- Fuselage White Strobe Beacon Light -->
+      <circle class="beacon-strobe" cx="0" cy="0" r="2.5" fill="#ffffff">
+        <animate attributeName="opacity" values="0.2; 1; 0.2" dur="0.8s" repeatCount="indefinite" />
+      </circle>
+    </g>
+  </g>
+</svg>

@@ -118,7 +118,7 @@ export function visaPageSeo(input: { name: string; slug: string; audience: strin
   }
   const h1 = visaStem(input.name, input.slug);
   const description = launchDescriptions[input.slug]
-    || `${h1}. Sourced notes for Indian passports, checked ${input.lastVerified}. Confirm the official site before you book.`;
+    || `${h1}. Sourced notes for Indian passports. Confirm the official site before you book.`;
   return { title: brandTitle(h1), description: metaDescription(description), h1 };
 }
 

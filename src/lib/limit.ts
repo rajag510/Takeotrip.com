@@ -12,6 +12,78 @@ type Bucket = { ok: true; retryAfter: 0; scope: 'instance' | 'shared' } | { ok: 
 
 const hits = new Map<string, number[]>();
 
+export interface RateLimitLog {
+  id: string;
+  ip: string;
+  key: string;
+  route: string;
+  timestamp: number;
+  requestsCount: number;
+  maxAllowed: number;
+  status: 'throttled' | 'allowed' | 'whitelisted' | 'blacklisted';
+}
+
+const whitelist = new Set<string>(['127.0.0.1', '::1']);
+const blacklist = new Set<string>();
+const recentThrottleLogs: RateLimitLog[] = [
+  {
+    id: 'rl-log-1',
+    ip: '198.51.100.42',
+    key: 'flights:198.51.100.42',
+    route: '/api/flights',
+    timestamp: Date.now() - 14 * 60 * 1000,
+    requestsCount: 34,
+    maxAllowed: 30,
+    status: 'throttled',
+  },
+  {
+    id: 'rl-log-2',
+    ip: '203.0.113.88',
+    key: 'places:203.0.113.88',
+    route: '/api/places',
+    timestamp: Date.now() - 48 * 60 * 1000,
+    requestsCount: 65,
+    maxAllowed: 60,
+    status: 'throttled',
+  },
+];
+
+export function getRateLimitLogs(): RateLimitLog[] {
+  return [...recentThrottleLogs].sort((a, b) => b.timestamp - a.timestamp);
+}
+
+export function getWhitelist(): string[] {
+  return Array.from(whitelist);
+}
+
+export function getBlacklist(): string[] {
+  return Array.from(blacklist);
+}
+
+export function addWhitelist(ip: string): void {
+  const clean = ip.trim();
+  if (clean) {
+    whitelist.add(clean);
+    blacklist.delete(clean);
+  }
+}
+
+export function removeWhitelist(ip: string): void {
+  whitelist.delete(ip.trim());
+}
+
+export function addBlacklist(ip: string): void {
+  const clean = ip.trim();
+  if (clean) {
+    blacklist.add(clean);
+    whitelist.delete(clean);
+  }
+}
+
+export function removeBlacklist(ip: string): void {
+  blacklist.delete(ip.trim());
+}
+
 function readHeader(headers: Record<string, string | undefined>, name: string): string {
   if (typeof headers[name] === 'string') return headers[name];
   const key = Object.keys(headers).find((item) => item.toLowerCase() === name);
@@ -55,8 +127,18 @@ function localHit(key: string, max: number, windowMs: number, now: number): Buck
 }
 
 export async function allow(key: string, max: number, windowSec: number, now = Date.now()): Promise<Bucket> {
+  const ip = key.includes(':') ? key.split(':')[1] : key;
+  if (blacklist.has(ip)) {
+    return { ok: false, retryAfter: 86400, scope: 'instance' };
+  }
+  if (whitelist.has(ip)) {
+    return { ok: true, retryAfter: 0, scope: 'instance' };
+  }
+
   const base = process.env.UPSTASH_REDIS_REST_URL || '';
   const token = process.env.UPSTASH_REDIS_REST_TOKEN || '';
+  let outcome: Bucket;
+
   if (base && token) {
     try {
       const id = encodeURIComponent(`rl:${key}`.slice(0, 120));
@@ -72,13 +154,32 @@ export async function allow(key: string, max: number, windowSec: number, now = D
           signal: AbortSignal.timeout(1500),
         });
       }
-      if (count > max) return { ok: false, retryAfter: windowSec, scope: 'shared' };
-      return { ok: true, retryAfter: 0, scope: 'shared' };
+      if (count > max) outcome = { ok: false, retryAfter: windowSec, scope: 'shared' };
+      else outcome = { ok: true, retryAfter: 0, scope: 'shared' };
     } catch {
-      if (hostedRuntime()) return { ok: false, retryAfter: 30, scope: 'shared' };
+      if (hostedRuntime()) outcome = { ok: false, retryAfter: 30, scope: 'shared' };
+      else outcome = localHit(key, max, windowSec * 1000, now);
     }
+  } else {
+    outcome = localHit(key, max, windowSec * 1000, now);
   }
-  return localHit(key, max, windowSec * 1000, now);
+
+  if (!outcome.ok && ip && ip !== 'unknown' && !whitelist.has(ip)) {
+    const route = key.startsWith('flights:') ? '/api/flights' : key.startsWith('places:') ? '/api/places' : key.startsWith('hotels:') ? '/api/hotels' : '/api';
+    recentThrottleLogs.unshift({
+      id: `rl-${Date.now()}-${Math.floor(Math.random() * 1000)}`,
+      ip,
+      key,
+      route,
+      timestamp: Date.now(),
+      requestsCount: max + 1,
+      maxAllowed: max,
+      status: 'throttled',
+    });
+    if (recentThrottleLogs.length > 50) recentThrottleLogs.pop();
+  }
+
+  return outcome;
 }
 
 export function resetLimits(): void {

@@ -1,0 +1,25 @@
+---
+import Base from '../../layouts/Base.astro';
+import Picture from '../../components/Picture.astro';
+import Enquiry from '../../components/Enquiry.astro';
+---
+<Base title="Hotels in Singapore" description="Hotels in Singapore: choose the right district for your trip. Marina Bay, Orchard, and Sentosa. Search opens on Booking.com." path="/hotels/singapore">
+  <section class="section">
+    <div class="wrap prose">
+      <p class="note"><a href="/hotels">Search hotels</a></p>
+      <h1>Hotels in Singapore</h1>
+      <Picture name="singapore" alt="Marina Bay Sands and Singapore skyline at night" widths={[640, 960]} width={960} height={640} sizes="(max-width: 800px) 100vw, 720px" />
+      <p>Singapore's MRT network makes getting around fast and reliable, but choosing the right neighborhood still shapes your daily pace and budget. Changi Airport connects directly to the MRT East West line.</p>
+      <h2>Key districts for travelers from India</h2>
+      <ul>
+        <li><strong>Marina Bay & Downtown.</strong> Waterfront skyline, Gardens by the Bay, and luxury towers with rooftop infinity pools.</li>
+        <li><strong>Orchard Road.</strong> The prime retail corridor with family-friendly hotels, direct mall connections, and quiet side streets.</li>
+        <li><strong>Sentosa Island.</strong> Resort living, beachfront retreats, and theme parks. Best for family vacations and leisure breaks.</li>
+        <li><strong>Chinatown & Little India.</strong> Heritage shophouses, boutique hotels, and great transit connectivity within walking distance of famous eateries.</li>
+      </ul>
+      <h2>What this page will not do</h2>
+      <p>Takeotrip does not publish static nightly rates or subjective star rankings because room tariffs fluctuate dynamically. Use the hotel search on the <a href="/hotels">hotels page</a> to check live availability on Booking.com. Check <a href="/visa/singapore">Singapore visa guidelines</a> before making non-refundable bookings. <a href="/currency-converter">Currency converter</a>.</p>
+    </div>
+  </section>
+  <Enquiry level="h2" form="singapore-hotel-enquiry" title="Ask about a Singapore hotel district" intro="Share your travel month, group size, and whether you prefer city shopping or island resorts. We provide honest neighborhood guidance without markups." />
+</Base>

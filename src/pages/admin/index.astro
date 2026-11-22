@@ -1,0 +1,4522 @@
+---
+import Base from '../../layouts/Base.astro';
+---
+<Base title="Operations Hub | Takeotrip.com" description="Internal operations, customer enquiries, live visitor tracking, and catalog management." path="/admin" noindex allowThirdPartyMonetization={false}>
+  <div class="admin-shell">
+    
+    <!-- Top Cockpit Command Header -->
+    <header class="cockpit-header">
+      <div class="cockpit-header-inner">
+        <div class="cockpit-brand">
+          <div class="brand-shield-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+          </div>
+          <div>
+            <div class="brand-title-row">
+              <h1 class="brand-title">Takeotrip Console</h1>
+              <span class="badge-env">Production</span>
+            </div>
+            <div class="brand-breadcrumbs">
+              <span>Admin</span>
+              <span class="breadcrumb-sep">/</span>
+              <span id="active-breadcrumb" class="breadcrumb-active">Live Telemetry</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="cockpit-actions">
+          <div class="system-status-indicator" title="System operational and enforcing rate limits">
+            <span class="status-pulse-beacon"></span>
+            <span class="status-label-text">Edge Core Online</span>
+          </div>
+
+          <button id="quick-purge-btn" class="btn-top-action" type="button" title="Flush flight and city search caches">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>
+            <span>Flush Cache</span>
+          </button>
+
+          <button id="refresh-all-btn" class="btn-top-action highlight" type="button" title="Fetch fresh data across all operational endpoints">
+            <svg class="refresh-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M23 4v6h-6M1 20v-6h6M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
+            <span>Refresh Data</span>
+          </button>
+
+          <a href="/" target="_blank" class="btn-top-link" title="Open live public Takeotrip website in new tab">
+            <span>Live Site ↗</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Two-Column Cockpit Workspace -->
+    <div class="cockpit-workspace">
+      
+      <!-- Left Dashboard Sidebar Navigation -->
+      <aside class="cockpit-sidebar">
+        <div class="sidebar-inner">
+          <div class="nav-group-title">Traffic & Intelligence</div>
+          <nav class="sidebar-nav" role="tablist">
+            <button type="button" class="nav-item active" data-tab="tracking">
+              <div class="nav-icon-wrap">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+              </div>
+              <span class="nav-label">Live Telemetry</span>
+              <span class="live-dot-badge" title="Streaming real-time visitor events"></span>
+            </button>
+          </nav>
+
+          <div class="nav-group-title">Operations & Sales</div>
+          <nav class="sidebar-nav" role="tablist">
+            <button type="button" class="nav-item" data-tab="enquiries">
+              <div class="nav-icon-wrap">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1-0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+              </div>
+              <span class="nav-label">Enquiries Desk</span>
+              <span class="nav-counter-pill" id="tab-enquiries-badge">0</span>
+            </button>
+
+            <button type="button" class="nav-item" data-tab="subscribers">
+              <div class="nav-icon-wrap">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+              </div>
+              <span class="nav-label">Audience List</span>
+              <span class="nav-counter-pill" id="tab-subscribers-badge">0</span>
+            </button>
+          </nav>
+
+          <div class="nav-group-title">Storefront Content</div>
+          <nav class="sidebar-nav" role="tablist">
+            <button type="button" class="nav-item" data-tab="notice">
+              <div class="nav-icon-wrap">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.73 21a2 2 0 0 1-3.46 0"></path></svg>
+              </div>
+              <span class="nav-label">Notice Banner</span>
+              <span class="nav-status-pill green">Active</span>
+            </button>
+
+            <button type="button" class="nav-item" data-tab="catalog">
+              <div class="nav-icon-wrap">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><path d="m4.93 4.93 4.24 4.24"></path><path d="m14.83 9.17 4.24-4.24"></path><path d="m14.83 14.83 4.24 4.24"></path><path d="m9.17 14.83-4.24 4.24"></path><circle cx="12" cy="12" r="4"></circle></svg>
+              </div>
+              <span class="nav-label">Holiday Catalog</span>
+              <span class="nav-counter-pill">6</span>
+            </button>
+          </nav>
+
+          <div class="nav-group-title">System & Infrastructure</div>
+          <nav class="sidebar-nav" role="tablist">
+            <button type="button" class="nav-item" data-tab="diagnostics">
+              <div class="nav-icon-wrap">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+              </div>
+              <span class="nav-label">System Health</span>
+            </button>
+
+            <button type="button" class="nav-item" data-tab="portals">
+              <div class="nav-icon-wrap">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>
+              </div>
+              <span class="nav-label">Partner Portals</span>
+            </button>
+          </nav>
+
+          <!-- Sidebar Footer Card -->
+          <div class="sidebar-footer-card">
+            <div class="operator-profile">
+              <div class="operator-avatar">OP</div>
+              <div class="operator-info">
+                <span class="operator-name">Operations Operator</span>
+                <span class="operator-role">Global Takeotrip Desk</span>
+              </div>
+            </div>
+            <a href="/admin/visa" class="sidebar-visa-link">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+              <span>Encrypted Visa Desk →</span>
+            </a>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Right Main Stage Content Area -->
+      <main class="cockpit-main">
+        
+        <!-- Flash Alert Notification Banner -->
+        <div id="cockpit-toast" class="cockpit-toast" style="display:none;">
+          <div class="toast-content">
+            <span class="toast-icon">✓</span>
+            <span id="toast-text" class="toast-text">Operation completed successfully.</span>
+          </div>
+        </div>
+
+        <!-- ==========================================
+             PANEL 1: LIVE VISITOR TELEMETRY & TRACKING
+             ========================================== -->
+        <section id="tab-tracking" class="cockpit-panel active">
+          
+          <!-- Top Metric KPI Cards -->
+          <div class="kpi-hero-grid">
+            <div class="kpi-card kpi-live">
+              <div class="kpi-top">
+                <span class="kpi-label">Active Travelers Now</span>
+                <span class="live-dot-pulse"></span>
+              </div>
+              <div class="kpi-main">
+                <span id="m-live-visitors" class="kpi-number">--</span>
+                <div class="kpi-trend positive">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"></polyline><polyline points="17 6 23 6 23 12"></polyline></svg>
+                  <span>Real-Time (5m)</span>
+                </div>
+              </div>
+              <div class="kpi-sub">Browsing flights & vacation guides</div>
+            </div>
+
+            <div class="kpi-card">
+              <div class="kpi-top">
+                <span class="kpi-label">Total Pageviews</span>
+                <span class="kpi-icon-pill">👁️</span>
+              </div>
+              <div class="kpi-main">
+                <span id="m-pageviews" class="kpi-number">--</span>
+                <span class="kpi-badge-neutral">All Pages</span>
+              </div>
+              <div class="kpi-sub">Direct, organic, and affiliate referrers</div>
+            </div>
+
+            <div class="kpi-card">
+              <div class="kpi-top">
+                <span class="kpi-label">Unique Travelers</span>
+                <span class="kpi-icon-pill">👤</span>
+              </div>
+              <div class="kpi-main">
+                <span id="m-unique-visitors" class="kpi-number">--</span>
+                <span class="kpi-badge-safe">SHA-256</span>
+              </div>
+              <div class="kpi-sub">100% privacy-first first-party hash</div>
+            </div>
+
+            <div class="kpi-card kpi-conversions">
+              <div class="kpi-top">
+                <span class="kpi-label">Affiliate Handoffs</span>
+                <span class="kpi-icon-pill">⚡</span>
+              </div>
+              <div class="kpi-main">
+                <span id="m-affiliate-clicks" class="kpi-number">--</span>
+                <div class="kpi-trend positive">
+                  <span>Conversions</span>
+                </div>
+              </div>
+              <div class="kpi-sub">Aviasales, Booking.com & Atlys clicks</div>
+            </div>
+          </div>
+
+          <!-- 2-Column Analytics Split -->
+          <div class="analytics-split-layout">
+            <!-- Left: Flight Routes Demand & Top Pages -->
+            <div class="content-box">
+              <div class="box-head">
+                <div>
+                  <h3 class="box-title">🔥 Live Flight Search Demand</h3>
+                  <p class="box-desc">Routes actively queried by users via flight search inputs.</p>
+                </div>
+                <span class="badge-accent">High Demand</span>
+              </div>
+              <div id="top-searches-list" class="ranked-routes-list">
+                <div class="loading-state-pulse">Loading search queries...</div>
+              </div>
+
+              <div class="box-divider"></div>
+
+              <div class="box-head">
+                <div>
+                  <h4 class="box-subtitle">📄 Top Landing Pages</h4>
+                  <p class="box-desc">Most frequented directory routes across Takeotrip.</p>
+                </div>
+              </div>
+              <div id="top-pages-list" class="ranked-routes-list">
+                <div class="loading-state-pulse">Loading top pages...</div>
+              </div>
+            </div>
+
+            <!-- Right: Devices, Acquisition & Partner Handoffs -->
+            <div class="content-box">
+              <div class="box-head">
+                <div>
+                  <h3 class="box-title">📱 Device Platforms & Hardware</h3>
+                  <p class="box-desc">Breakdown of operating platforms and screen formats.</p>
+                </div>
+                <span class="badge-accent">Platform</span>
+              </div>
+              <div id="devices-progress-list" class="device-bars-container">
+                <div class="loading-state-pulse">Loading device telemetry...</div>
+              </div>
+
+              <div class="box-divider"></div>
+
+              <div class="box-head">
+                <div>
+                  <h4 class="box-subtitle">🌐 Acquisition Sources</h4>
+                  <p class="box-desc">Top referrer domains routing to Takeotrip.</p>
+                </div>
+              </div>
+              <div id="referrers-list" class="ranked-routes-list">
+                <div class="loading-state-pulse">Loading sources...</div>
+              </div>
+
+              <div class="box-divider"></div>
+
+              <div class="box-head">
+                <div>
+                  <h4 class="box-subtitle">🎯 Outbound Partner Clicks</h4>
+                  <p class="box-desc">Affiliate commercial handoffs.</p>
+                </div>
+              </div>
+              <div id="partners-list" class="ranked-routes-list">
+                <div class="loading-state-pulse">Loading partners...</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Real-Time Activity Feed -->
+          <div class="content-box feed-box">
+            <div class="box-head feed-head-wrap">
+              <div>
+                <h3 class="box-title">📡 Real-Time Traveler Activity Feed</h3>
+                <p class="box-desc">Live chronological telemetry of user navigation, flight queries, and booking handoffs.</p>
+              </div>
+              <div class="feed-filter-bar">
+                <button type="button" class="feed-chip active" data-filter="all">All Events</button>
+                <button type="button" class="feed-chip" data-filter="affiliate_click">Affiliate Clicks</button>
+                <button type="button" class="feed-chip" data-filter="search">Flight Queries</button>
+                <button type="button" class="feed-chip" data-filter="pageview">Pageviews</button>
+              </div>
+            </div>
+
+            <div class="activity-feed-scroll">
+              <div id="events-stream-list" class="activity-feed-stream">
+                <div class="loading-state-pulse">Connecting to live event telemetry stream...</div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==========================================
+             PANEL 2: CUSTOMER ENQUIRIES DESK
+             ========================================== -->
+        <section id="tab-enquiries" class="cockpit-panel" hidden>
+          <div class="panel-header-row">
+            <div>
+              <h2 class="panel-heading">Customer Enquiries & Tour Leads</h2>
+              <p class="panel-subtext">Manage incoming traveler inquiries for custom luxury holidays, itineraries, and bookings.</p>
+            </div>
+            <button type="button" id="toggle-add-enquiry-btn" class="btn-primary-action">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+              <span>+ Log Manual Lead</span>
+            </button>
+          </div>
+
+          <!-- Metrics summary row for leads -->
+          <div class="leads-summary-strip">
+            <div class="lead-stat-pill">
+              <span class="stat-count" id="count-all">0</span>
+              <span class="stat-name">Total Leads</span>
+            </div>
+            <div class="lead-stat-pill highlight-blue">
+              <span class="stat-count" id="count-new">0</span>
+              <span class="stat-name">New Enquiries</span>
+            </div>
+            <div class="lead-stat-pill highlight-amber">
+              <span class="stat-count" id="count-contacted">0</span>
+              <span class="stat-name">Contacted</span>
+            </div>
+            <div class="lead-stat-pill highlight-purple">
+              <span class="stat-count" id="count-quoted">0</span>
+              <span class="stat-name">Proposal Sent</span>
+            </div>
+            <div class="lead-stat-pill highlight-emerald">
+              <span class="stat-count" id="count-booked">0</span>
+              <span class="stat-name">Closed & Booked</span>
+            </div>
+          </div>
+
+          <!-- Collapsible Manual Lead Entry Form -->
+          <div id="add-enquiry-box" class="content-box form-drawer" style="display:none;">
+            <div class="form-drawer-head">
+              <h3>Log New Customer Lead</h3>
+              <p>Add a lead received over phone, direct email, or partner referral.</p>
+            </div>
+            <form id="new-enquiry-form" class="admin-input-grid">
+              <div class="input-cell">
+                <label for="lead-name">Customer Full Name</label>
+                <input id="lead-name" name="name" required placeholder="e.g. Vikram Mehta" />
+              </div>
+              <div class="input-cell">
+                <label for="lead-phone">Phone / WhatsApp Number</label>
+                <input id="lead-phone" name="phone" required placeholder="+91 98201 44521" />
+              </div>
+              <div class="input-cell">
+                <label for="lead-email">Email Address</label>
+                <input id="lead-email" name="email" type="email" placeholder="customer@domain.com" />
+              </div>
+              <div class="input-cell">
+                <label for="lead-city">Departure City</label>
+                <input id="lead-city" name="city" placeholder="Mumbai, Delhi, Bengaluru..." />
+              </div>
+              <div class="input-cell full">
+                <label for="lead-dest">Requested Expedition or Destination</label>
+                <input id="lead-dest" name="destination" required placeholder="e.g. Dubai Luxury Oasis (5D/4N)" />
+              </div>
+              <div class="input-cell full">
+                <label for="lead-msg">Special Requests & Preferences</label>
+                <textarea id="lead-msg" name="message" rows="2" placeholder="Pax count, preferred travel dates, hotel grade, private transfers..."></textarea>
+              </div>
+              <div class="form-btn-bar full">
+                <button type="submit" class="btn-primary-action">Save Lead to CRM</button>
+                <button type="button" id="cancel-add-enquiry" class="btn-secondary-action">Cancel</button>
+              </div>
+            </form>
+          </div>
+
+          <!-- Enquiries Search & Status Filter Toolbar -->
+          <div class="toolbar-strip">
+            <div class="status-chip-row" id="enquiry-status-filters">
+              <button type="button" class="filter-chip active" data-status="all">All</button>
+              <button type="button" class="filter-chip chip-new" data-status="new">● New</button>
+              <button type="button" class="filter-chip chip-contacted" data-status="contacted">● Contacted</button>
+              <button type="button" class="filter-chip chip-quoted" data-status="quoted">● Quoted</button>
+              <button type="button" class="filter-chip chip-booked" data-status="booked">● Booked</button>
+              <button type="button" class="filter-chip chip-archived" data-status="archived">Archived</button>
+            </div>
+            <div class="search-input-wrap">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+              <input type="text" id="enquiry-search-input" placeholder="Search customer, destination, city, or phone..." />
+            </div>
+          </div>
+
+          <!-- =========================================================
+               DYNAMIC SEASONAL PACKAGE QUOTING ENGINE (Drawer / Modal)
+               ========================================================= -->
+          <div id="quote-calculator-drawer" class="content-box quote-drawer-card" style="display: none;">
+            <div class="drawer-header-row">
+              <div class="drawer-title-group">
+                <span class="drawer-badge">💰 Commercial & Monetization Engine</span>
+                <h3 class="drawer-title">Dynamic Seasonal Package Quoting Engine</h3>
+                <p class="drawer-desc">Generate precision profit-optimized vacation proposals with automated seasonal multipliers, per-person margins, and instant WhatsApp dispatch.</p>
+              </div>
+              <button type="button" id="btn-close-quote-calc" class="btn-icon-close" title="Close Quoting Engine">✕</button>
+            </div>
+
+            <div class="quote-calculator-grid">
+              <!-- Left: Parameters Form -->
+              <div class="quote-inputs-column">
+                <div class="quote-field-group">
+                  <span class="group-title">1. Traveler & Expedition Details</span>
+                  <div class="grid-2-col">
+                    <div class="admin-input-cell">
+                      <label for="qc-name">Customer Name</label>
+                      <input id="qc-name" placeholder="Customer Name" value="Vikram Mehta" />
+                    </div>
+                    <div class="admin-input-cell">
+                      <label for="qc-phone">WhatsApp Phone</label>
+                      <input id="qc-phone" placeholder="+91 98201 44521" value="+91 98201 44521" />
+                    </div>
+                  </div>
+                  <div class="grid-2-col">
+                    <div class="admin-input-cell">
+                      <label for="qc-dest">Package Destination</label>
+                      <input id="qc-dest" placeholder="e.g. Dubai Luxury Oasis" value="Dubai Luxury Oasis" />
+                    </div>
+                    <div class="admin-input-cell">
+                      <label for="qc-origin">Origin City</label>
+                      <input id="qc-origin" placeholder="DEL / BOM / BLR" value="DEL" />
+                    </div>
+                  </div>
+                </div>
+
+                <div class="quote-field-group">
+                  <span class="group-title">2. Base Costs & Sizing</span>
+                  <div class="grid-2-col">
+                    <div class="admin-input-cell">
+                      <label for="qc-pax">Travelers (Adults)</label>
+                      <input id="qc-pax" type="number" min="1" max="20" value="2" />
+                    </div>
+                    <div class="admin-input-cell">
+                      <label for="qc-nights">Hotel Nights</label>
+                      <input id="qc-nights" type="number" min="1" max="30" value="4" />
+                    </div>
+                  </div>
+                  <div class="grid-2-col">
+                    <div class="admin-input-cell">
+                      <label for="qc-flight">Flight Cost / Pax (₹)</label>
+                      <input id="qc-flight" type="number" min="0" step="500" value="18000" />
+                    </div>
+                    <div class="admin-input-cell">
+                      <label for="qc-hotel">Hotel Cost / Night (₹)</label>
+                      <input id="qc-hotel" type="number" min="0" step="500" value="8500" />
+                    </div>
+                  </div>
+                  <div class="grid-2-col">
+                    <div class="admin-input-cell">
+                      <label for="qc-transfers">Private Transfers & Tours (₹)</label>
+                      <input id="qc-transfers" type="number" min="0" step="500" value="6000" />
+                    </div>
+                    <div class="admin-input-cell">
+                      <label for="qc-visa">Visa & Insurance / Pax (₹)</label>
+                      <input id="qc-visa" type="number" min="0" step="250" value="3500" />
+                    </div>
+                  </div>
+                </div>
+
+                <div class="quote-field-group">
+                  <span class="group-title">3. Dynamic Seasonality & Profit Margin</span>
+                  <div class="grid-2-col">
+                    <div class="admin-input-cell">
+                      <label for="qc-season">Seasonal Multiplier Tier</label>
+                      <select id="qc-season">
+                        <option value="off_peak">Off-Peak Season (0.90x Multiplier)</option>
+                        <option value="regular" selected>Regular Standard Season (1.00x)</option>
+                        <option value="high_season">High Season / Festival (1.15x Multiplier)</option>
+                        <option value="holiday_peak">Peak Holiday / New Year (1.25x Multiplier)</option>
+                      </select>
+                    </div>
+                    <div class="admin-input-cell">
+                      <label for="qc-fixed-margin">Agency Booking Fee / Pax (₹)</label>
+                      <input id="qc-fixed-margin" type="number" min="0" step="500" value="1000" />
+                    </div>
+                  </div>
+                  <div class="markup-slider-cell">
+                    <div class="slider-header-row">
+                      <label for="qc-markup">Dynamic Margin Percentage: <strong id="qc-markup-val">15%</strong></label>
+                    </div>
+                    <input id="qc-markup" type="range" min="5" max="40" step="1" value="15" />
+                  </div>
+                </div>
+              </div>
+
+              <!-- Right: Real-Time Commercial Breakdown & WhatsApp Proposal -->
+              <div class="quote-results-column">
+                <div class="quote-breakdown-card">
+                  <div class="card-eyebrow">Financial Breakdown & Yield</div>
+                  <div class="breakdown-lines-list">
+                    <div class="b-row"><span>Total Net Supplier Cost:</span><strong id="qc-out-net">₹83,000</strong></div>
+                    <div class="b-row"><span>Season Multiplier:</span><strong id="qc-out-season">1.00x (Standard)</strong></div>
+                    <div class="b-row highlight-profit"><span>Commercial Margin (Profit):</span><strong id="qc-out-margin">₹14,450</strong></div>
+                    <div class="b-divider"></div>
+                    <div class="b-total-row">
+                      <div class="total-label">
+                        <span>Total Customer Price:</span>
+                        <small>All taxes & concierge fees included</small>
+                      </div>
+                      <div class="total-amount" id="qc-out-total">₹97,450</div>
+                    </div>
+                    <div class="b-per-pax-row">
+                      <span>Rate Per Person:</span>
+                      <strong id="qc-out-perpax">₹48,725 (~$567 USD)</strong>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="whatsapp-output-card">
+                  <div class="card-eyebrow">💬 Generated WhatsApp Proposal Copy</div>
+                  <textarea id="qc-out-message" rows="8" readonly class="whatsapp-preview-box"></textarea>
+                  <div class="quote-actions-row">
+                    <button type="button" id="qc-btn-copy" class="btn-copy-proposal">
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                      <span>Copy Proposal</span>
+                    </button>
+                    <a id="qc-btn-whatsapp" href="#" target="_blank" rel="noopener noreferrer" class="btn-send-whatsapp">
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.301-.15-1.78-.879-2.056-.98-.276-.1-.477-.15-.678.15-.201.3-.778.98-.953 1.18-.175.2-.351.226-.652.075-.301-.15-1.27-.468-2.42-1.493-.894-.798-1.498-1.784-1.674-2.085-.176-.301-.019-.464.132-.614.136-.135.301-.351.452-.527.15-.175.201-.301.301-.502.101-.2.05-.376-.025-.527-.075-.15-.678-1.633-.929-2.235-.245-.587-.494-.508-.678-.517l-.578-.01c-.2 0-.527.075-.803.376s-1.054 1.03-1.054 2.51 1.079 2.91 1.23 3.11c.15.2 2.122 3.24 5.14 4.542.718.31 1.278.495 1.714.633.72.228 1.375.196 1.893.118.578-.088 1.78-.727 2.03-1.43.25-.704.25-1.306.175-1.43-.075-.126-.276-.201-.577-.351zM12.04 2C6.544 2 2.08 6.46 2.08 11.956c0 1.99.585 3.844 1.597 5.412L2 22l4.805-1.57a9.92 9.92 0 0 0 5.235 1.482h.004c5.494 0 9.956-4.46 9.956-9.956 0-2.658-1.035-5.158-2.915-7.039C17.2 3.036 14.7 2 12.04 2z"/></svg>
+                      <span>Send to Client</span>
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Customer Lead Cards List -->
+          <div id="enquiries-container" class="enquiry-cards-stream">
+            <div class="loading-state-pulse">Loading customer enquiries...</div>
+          </div>
+        </section>
+
+        <!-- ==========================================
+             PANEL 3: TOP NOTICE BANNER MANAGER
+             ========================================== -->
+        <section id="tab-notice" class="cockpit-panel" hidden>
+          <div class="panel-header-row">
+            <div>
+              <h2 class="panel-heading">Top Notice Banner & Announcement Manager</h2>
+              <p class="panel-subtext">Configure the top notification banner displayed at the head of every page across Takeotrip.</p>
+            </div>
+          </div>
+
+          <div class="notice-editor-layout">
+            <!-- Left: Interactive Live Simulator -->
+            <div class="content-box preview-pane">
+              <div class="box-head">
+                <div>
+                  <h3 class="box-title">Live Announcement Simulator</h3>
+                  <p class="box-desc">How visitors currently see this ticker in the utility header.</p>
+                </div>
+                <span id="banner-active-pill" class="badge-status-green">DISPLAYING ON SITE</span>
+              </div>
+
+              <div class="simulator-stage">
+                <div class="mock-browser-header">
+                  <div class="dots"><span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span></div>
+                  <span class="mock-url">takeotrip.com</span>
+                </div>
+                <div class="mock-banner-canvas">
+                  <div id="notice-live-preview" class="mock-ticker-bar">
+                    <span id="preview-badge" class="mock-badge-pill">Notice</span>
+                    <span id="preview-text" class="mock-text-content">Welcome to Takeotrip 2026 · Use code <strong>FLY20</strong> for 20% off all global expeditions</span>
+                  </div>
+                  <div id="notice-preview-disabled" class="mock-disabled-state" style="display:none;">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="4.93" y1="4.93" x2="19.07" y2="19.07"></line></svg>
+                    <span>Announcement Banner is toggled OFF. The top bar will be hidden.</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="simulator-features">
+                <div class="sim-feature-item">
+                  <span class="feature-icon">⚡</span>
+                  <div>
+                    <strong>Instant Edge Sync</strong>
+                    <p>Changes publish immediately to all user sessions via `/api/admin/notice`.</p>
+                  </div>
+                </div>
+                <div class="sim-feature-item">
+                  <span class="feature-icon">📱</span>
+                  <div>
+                    <strong>Responsive Formatting</strong>
+                    <p>Clean single-line pill ticker gracefully adjusted for desktop and mobile.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right: Settings Form -->
+            <div class="content-box form-pane">
+              <div class="box-head">
+                <h3 class="box-title">Announcement Parameters</h3>
+              </div>
+              <form id="notice-config-form" class="notice-form-stack">
+                <div class="toggle-control-box">
+                  <div class="toggle-text">
+                    <strong>Enable Announcement Banner</strong>
+                    <p>Toggle display on or off without deleting the message copy.</p>
+                  </div>
+                  <label class="switch-ios">
+                    <input type="checkbox" id="notice-enabled" checked />
+                    <span class="slider-ios"></span>
+                  </label>
+                </div>
+
+                <div class="form-cell">
+                  <label for="notice-badge">Pill Badge Text</label>
+                  <input id="notice-badge" value="Notice" maxlength="20" placeholder="e.g. Notice, Flash Sale, Exclusive" />
+                </div>
+
+                <div class="form-cell">
+                  <label for="notice-message">Banner Announcement Copy</label>
+                  <textarea id="notice-message" rows="3" maxlength="220" placeholder="Write banner text..."></textarea>
+                  <span class="form-hint">Supports clear notifications, seasonal deals, or seasonal travel advisories.</span>
+                </div>
+
+                <div class="form-row-2">
+                  <div class="form-cell">
+                    <label for="notice-promocode">Promo Code</label>
+                    <input id="notice-promocode" value="FLY20" placeholder="FLY20" />
+                  </div>
+                  <div class="form-cell">
+                    <label for="notice-discount">Discount Tag</label>
+                    <input id="notice-discount" value="20% off" placeholder="20% off" />
+                  </div>
+                </div>
+
+                <div class="form-action-row">
+                  <button type="submit" id="save-notice-btn" class="btn-primary-action">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path><polyline points="17 21 17 13 7 13 7 21"></polyline><polyline points="7 3 7 8 15 8"></polyline></svg>
+                    <span>Save & Publish Live</span>
+                  </button>
+                  <span id="notice-save-toast" class="saved-indicator" style="display:none;">✓ Published Live to Site!</span>
+                </div>
+              </form>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==========================================
+             PANEL 4: HOLIDAY PACKAGES CATALOG CMS
+             ========================================== -->
+        <section id="tab-catalog" class="cockpit-panel" hidden>
+          <div class="panel-header-row">
+            <div>
+              <h2 class="panel-heading">Curated Holiday Packages Catalog</h2>
+              <p class="panel-subtext">Manage vacation packages, hotel tiers, inclusions, and transparent pricing in USD and INR.</p>
+            </div>
+            <a href="/holidays" target="_blank" class="btn-secondary-action">
+              <span>View Live /holidays ↗</span>
+            </a>
+          </div>
+
+          <div class="toolbar-strip">
+            <div class="search-input-wrap wide">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+              <input type="text" id="catalog-search-input" placeholder="Filter packages by destination, duration, or tier..." />
+            </div>
+            <span class="catalog-badge-total" id="catalog-count-badge">6 Active Packages</span>
+          </div>
+
+          <div id="catalog-grid" class="catalog-card-grid">
+            <div class="loading-state-pulse">Loading catalog packages...</div>
+          </div>
+        </section>
+
+        <!-- ==========================================
+             PANEL 5: AUDIENCE & SUBSCRIBERS
+             ========================================== -->
+        <section id="tab-subscribers" class="cockpit-panel" hidden>
+          <div class="panel-header-row">
+            <div>
+              <h2 class="panel-heading">Traveler Audience & Fare Alert Subscribers</h2>
+              <p class="panel-subtext">Subscribers collected via footer newsletter signups, route fare drop alerts, and enquiry desks.</p>
+            </div>
+            <button type="button" id="export-subscribers-btn" class="btn-primary-action">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+              <span>Export Audience CSV</span>
+            </button>
+          </div>
+
+          <!-- Add Subscriber Quick Form -->
+          <div class="content-box add-sub-box">
+            <form id="add-subscriber-form" class="inline-sub-form">
+              <div class="sub-input-cell">
+                <label for="new-sub-email">Email Address</label>
+                <input type="email" id="new-sub-email" required placeholder="name@example.com" />
+              </div>
+              <div class="sub-input-cell">
+                <label for="new-sub-source">Acquisition Channel</label>
+                <input type="text" id="new-sub-source" value="Admin Lead Capture" />
+              </div>
+              <button type="submit" class="btn-primary-action">+ Add Subscriber</button>
+            </form>
+          </div>
+
+          <div class="toolbar-strip">
+            <div class="search-input-wrap wide">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+              <input type="text" id="subscriber-search-input" placeholder="Search audience by email..." />
+            </div>
+          </div>
+
+          <!-- Subscribers Table -->
+          <div class="content-box table-card">
+            <table class="modern-data-table">
+              <thead>
+                <tr>
+                  <th>Subscriber Email</th>
+                  <th>Acquisition Source</th>
+                  <th>Registration Date</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody id="subscribers-table-body">
+                <tr><td colspan="4" class="loading-state-pulse">Loading audience records...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- ==========================================
+             PANEL 6: SYSTEM HEALTH & DIAGNOSTICS
+             ========================================== -->
+        <section id="tab-diagnostics" class="cockpit-panel" hidden>
+          <div class="panel-header-row">
+            <div>
+              <h2 class="panel-heading">System Diagnostics & Platform Health</h2>
+              <p class="panel-subtext">Real-time status of upstream partner APIs, rate limiter security shields, caching layers, and latency.</p>
+            </div>
+            <div class="panel-actions-group">
+              <button type="button" id="purge-cache-btn" class="btn-danger-action">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>
+                <span>Flush Search Cache</span>
+              </button>
+              <button type="button" id="run-health-ping-btn" class="btn-secondary-action">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline></svg>
+                <span>Run API Ping Test</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- 6 Diagnostics System Cards -->
+          <div class="diag-cards-grid">
+            <!-- 1. Aviasales -->
+            <div class="diag-item-card">
+              <div class="diag-item-head">
+                <div class="diag-item-title-row">
+                  <span class="diag-icon">✈️</span>
+                  <h4>Aviasales Flight Engine</h4>
+                </div>
+                <span id="diag-tp-badge" class="badge-status-green">ONLINE</span>
+              </div>
+              <p class="diag-item-desc">Queries live airline schedules and fares across 500+ commercial carriers.</p>
+              <div class="diag-specs">
+                <div class="spec-line"><span>Token Status:</span><strong id="diag-tp-token">Configured</strong></div>
+                <div class="spec-line"><span>Affiliate Marker:</span><code id="diag-tp-marker">takeotrip</code></div>
+                <div class="spec-line"><span>Booking Model:</span><strong>Direct Carrier Handoff</strong></div>
+              </div>
+            </div>
+
+            <!-- 2. Booking.com -->
+            <div class="diag-item-card">
+              <div class="diag-item-head">
+                <div class="diag-item-title-row">
+                  <span class="diag-icon">🏨</span>
+                  <h4>Booking.com Partner Network</h4>
+                </div>
+                <span id="diag-bk-badge" class="badge-status-green">ACTIVE</span>
+              </div>
+              <p class="diag-item-desc">Global hotel room searches and city neighbourhood recommendations.</p>
+              <div class="diag-specs">
+                <div class="spec-line"><span>Affiliate AID:</span><code id="diag-bk-aid">Connected</code></div>
+                <div class="spec-line"><span>Security Model:</span><strong>Zero Stored Cards</strong></div>
+                <div class="spec-line"><span>Coverage:</span><strong>Global City Guides</strong></div>
+              </div>
+            </div>
+
+            <!-- 3. European Central Bank FX -->
+            <div class="diag-item-card">
+              <div class="diag-item-head">
+                <div class="diag-item-title-row">
+                  <span class="diag-icon">💱</span>
+                  <h4>ECB Official Currency Feed</h4>
+                </div>
+                <span id="diag-fx-badge" class="badge-status-green">SYNCHRONIZED</span>
+              </div>
+              <p class="diag-item-desc">Daily official exchange rates reference from the European Central Bank.</p>
+              <div class="diag-specs">
+                <div class="spec-line"><span>Sync Cadence:</span><strong>Daily at 16:00 CET</strong></div>
+                <div class="spec-line"><span>Currencies:</span><strong>INR, USD, EUR, AED + 25</strong></div>
+                <div class="spec-line"><span>Auto Geolocation:</span><strong>Region Autodetected</strong></div>
+              </div>
+            </div>
+
+            <!-- 4. Rate Limiter Shield -->
+            <div class="diag-item-card">
+              <div class="diag-item-head">
+                <div class="diag-item-title-row">
+                  <span class="diag-icon">🛡️</span>
+                  <h4>Rate Limiting & Security Shield</h4>
+                </div>
+                <span id="diag-rate-badge" class="badge-status-green">ENFORCING</span>
+              </div>
+              <p class="diag-item-desc">Protects downstream flight and hotel APIs against automated abuse and scrapers.</p>
+              <div class="diag-specs">
+                <div class="spec-line"><span>Engine:</span><strong id="diag-rate-engine">Sliding Window Limiter</strong></div>
+                <div class="spec-line"><span>Flight Search Limit:</span><strong>30 req / hr / IP</strong></div>
+                <div class="spec-line"><span>Places Autocomplete:</span><strong>60 req / hr / IP</strong></div>
+              </div>
+            </div>
+
+            <!-- 5. Platform Runtime -->
+            <div class="diag-item-card">
+              <div class="diag-item-head">
+                <div class="diag-item-title-row">
+                  <span class="diag-icon">⚡</span>
+                  <h4>Server Runtime & Environment</h4>
+                </div>
+                <span class="badge-status-green">HEALTHY</span>
+              </div>
+              <p class="diag-item-desc">Execution environment on Vercel Edge / Fluid Compute platform.</p>
+              <div class="diag-specs">
+                <div class="spec-line"><span>Node Runtime:</span><code id="diag-node-ver">v22.x</code></div>
+                <div class="spec-line"><span>Uptime:</span><strong id="diag-uptime">--</strong></div>
+                <div class="spec-line"><span>Environment:</span><strong id="diag-env">production</strong></div>
+              </div>
+            </div>
+
+            <!-- 6. Latency Benchmark -->
+            <div class="diag-item-card">
+              <div class="diag-item-head">
+                <div class="diag-item-title-row">
+                  <span class="diag-icon">⏱️</span>
+                  <h4>Live API Latency Benchmark</h4>
+                </div>
+                <span id="diag-ping-badge" class="badge-status-neutral">READY</span>
+              </div>
+              <p class="diag-item-desc">Real-time latency tested against internal API handlers.</p>
+              <div class="diag-specs">
+                <div class="spec-line"><span>Airport Autocomplete:</span><strong id="ping-places-time">-- ms</strong></div>
+                <div class="spec-line"><span>ECB Currency Rates:</span><strong id="ping-fx-time">-- ms</strong></div>
+                <div class="spec-line"><span>Telemetry Ingestion:</span><strong id="ping-track-time">-- ms</strong></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- =========================================================
+               AUTOMATED PRE-FLIGHT HEALTH CHECK (Self-Test Runner)
+               ========================================================= -->
+          <div class="content-box preflight-box">
+            <div class="box-head">
+              <div>
+                <div class="preflight-badge-row">
+                  <span class="badge-accent">🛡️ Pre-Launch Verification</span>
+                  <span id="preflight-score-badge" class="badge-status-neutral">NOT TESTED YET</span>
+                </div>
+                <h3 class="box-title">Automated Pre-Flight System Self-Check</h3>
+                <p class="box-desc">Execute an instantaneous end-to-end audit across Autocomplete, European Central Bank FX, In-Memory Rate Limiting, AES-256 GCM Crypto, and XML Sitemaps.</p>
+              </div>
+              <button type="button" id="btn-run-preflight" class="btn-primary-action">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+                <span>Run Automated Pre-Flight Check</span>
+              </button>
+            </div>
+
+            <div id="preflight-results-container" class="preflight-results-wrap" style="display: none;">
+              <div class="preflight-metrics-summary">
+                <div class="pf-stat"><span class="pf-stat-label">Audit Result:</span><strong id="pf-overall-status">PASSED</strong></div>
+                <div class="pf-stat"><span class="pf-stat-label">Health Score:</span><strong id="pf-overall-score">100% READY</strong></div>
+                <div class="pf-stat"><span class="pf-stat-label">Total Execution Time:</span><strong id="pf-total-time">-- ms</strong></div>
+                <div class="pf-stat"><span class="pf-stat-label">Timestamp:</span><span id="pf-timestamp">Just now</span></div>
+              </div>
+              <div id="preflight-checklist" class="preflight-checklist-items">
+                <!-- Dynamically populated checklist items -->
+              </div>
+            </div>
+          </div>
+
+          <!-- =========================================================
+               RATE LIMITING LIVE MONITOR & IP WHITELIST/BLACKLIST
+               ========================================================= -->
+          <div class="content-box ratelimit-box">
+            <div class="box-head">
+              <div>
+                <div class="preflight-badge-row">
+                  <span class="badge-accent">🛡️ Platform Security Shield</span>
+                  <span class="badge-status-green">SLIDING WINDOW ENFORCEMENT</span>
+                </div>
+                <h3 class="box-title">Rate Limiting Live Monitor & IP Filter Control</h3>
+                <p class="box-desc">Inspect real-time throttled requests, manage bypass whitelists for trusted staff/office IPs, and enforce permanent security blacklists against abusive scrapers.</p>
+              </div>
+              <button type="button" id="btn-refresh-ratelimit" class="btn-secondary-action">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"></polyline><polyline points="1 20 1 14 7 14"></polyline><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path></svg>
+                <span>Refresh Logs</span>
+              </button>
+            </div>
+
+            <div class="ratelimit-split-grid">
+              <!-- Left: Live Throttled Logs Table -->
+              <div class="ratelimit-logs-pane">
+                <div class="pane-subtitle-row">
+                  <h4 class="pane-subheading">Live Throttled Requests (Sliding Window Log)</h4>
+                  <span id="ratelimit-logs-count" class="badge-count-pill">0 Incidents</span>
+                </div>
+                <div class="table-responsive-wrapper">
+                  <table class="ratelimit-table">
+                    <thead>
+                      <tr>
+                        <th>Time</th>
+                        <th>Client IP</th>
+                        <th>API Route</th>
+                        <th>Requests / Cap</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                      </tr>
+                    </thead>
+                    <tbody id="ratelimit-table-body">
+                      <tr><td colspan="6" class="loading-td">Loading rate limiter telemetry...</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+
+              <!-- Right: Whitelist & Blacklist Controls -->
+              <div class="ratelimit-controls-pane">
+                <!-- Whitelist Box -->
+                <div class="ip-manager-card">
+                  <div class="ip-card-head">
+                    <div>
+                      <h5 class="ip-title">IP Whitelist (Bypass Limiter)</h5>
+                      <p class="ip-desc">IPs granted unlimited throughput (admin machines, test harnesses).</p>
+                    </div>
+                  </div>
+                  <form id="form-add-whitelist" class="ip-add-row">
+                    <input id="input-whitelist-ip" placeholder="e.g. 192.168.1.100" required />
+                    <button type="submit" class="btn-ip-action btn-add-white">+ Whitelist</button>
+                  </form>
+                  <div id="whitelist-tags-list" class="ip-tags-cloud">
+                    <!-- Whitelisted IPs -->
+                  </div>
+                </div>
+
+                <!-- Blacklist Box -->
+                <div class="ip-manager-card">
+                  <div class="ip-card-head">
+                    <div>
+                      <h5 class="ip-title">IP Blacklist (Block Immediately)</h5>
+                      <p class="ip-desc">Hostile IP addresses rejected at edge before touching upstream APIs.</p>
+                    </div>
+                  </div>
+                  <form id="form-add-blacklist" class="ip-add-row">
+                    <input id="input-blacklist-ip" placeholder="e.g. 45.33.32.156" required />
+                    <button type="submit" class="btn-ip-action btn-add-black">+ Blacklist</button>
+                  </form>
+                  <div id="blacklist-tags-list" class="ip-tags-cloud">
+                    <!-- Blacklisted IPs -->
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==========================================
+             PANEL 7: PARTNER PORTALS & DESKS
+             ========================================== -->
+        <section id="tab-portals" class="cockpit-panel" hidden>
+          <div class="panel-header-row">
+            <div>
+              <h2 class="panel-heading">Partner Consoles & External Dashboards</h2>
+              <p class="panel-subtext">Quick single-click launch pads to internal authenticated desks and external affiliate portals.</p>
+            </div>
+          </div>
+
+          <div class="portals-card-grid">
+            <!-- 1. Visa Desk -->
+            <div class="portal-card highlight-visa">
+              <div class="portal-icon-box">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg>
+              </div>
+              <div class="portal-info">
+                <h3>Visa Applications Desk</h3>
+                <p>Secure, authenticated desk to process incoming applicant files, inspect encrypted documents, and update visa tracking states.</p>
+                <div class="portal-tags">
+                  <span class="portal-tag">Argon2 Auth</span>
+                  <span class="portal-tag">AES-256 GCM</span>
+                </div>
+              </div>
+              <a href="/admin/visa" class="btn-primary-action full-width">Launch Visa Desk →</a>
+            </div>
+
+            <!-- 2. Travelpayouts -->
+            <div class="portal-card">
+              <div class="portal-icon-box blue">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2.5 19h19M2 11l20-5-7 13-3-4-4 1z"/></svg>
+              </div>
+              <div class="portal-info">
+                <h3>Travelpayouts Flights Hub</h3>
+                <p>Monitor live Aviasales affiliate conversions, manage search API access tokens, and view monthly payouts for flights.</p>
+                <div class="portal-tags">
+                  <span class="portal-tag">Live API</span>
+                  <span class="portal-tag">500+ Airlines</span>
+                </div>
+              </div>
+              <a href="https://www.travelpayouts.com/" target="_blank" rel="noopener noreferrer" class="btn-secondary-action full-width">Travelpayouts Console ↗</a>
+            </div>
+
+            <!-- 3. Booking.com -->
+            <div class="portal-card">
+              <div class="portal-icon-box navy">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
+              </div>
+              <div class="portal-info">
+                <h3>Booking.com Affiliate Network</h3>
+                <p>Track hotel search handoffs, city guide referrals, commission rates, and room reservation earnings.</p>
+                <div class="portal-tags">
+                  <span class="portal-tag">Affiliate AID</span>
+                  <span class="portal-tag">Global Inventory</span>
+                </div>
+              </div>
+              <a href="https://partner.booking.com/" target="_blank" rel="noopener noreferrer" class="btn-secondary-action full-width">Booking.com Portal ↗</a>
+            </div>
+
+            <!-- 4. Vercel -->
+            <div class="portal-card">
+              <div class="portal-icon-box black">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 2 22 22 22"></polygon></svg>
+              </div>
+              <div class="portal-info">
+                <h3>Hosting & Production Logs</h3>
+                <p>Vercel edge functions, DNS configurations, Upstash Redis rate limiter stats, and deployment logs.</p>
+                <div class="portal-tags">
+                  <span class="portal-tag">Fluid Edge</span>
+                  <span class="portal-tag">Global CDN</span>
+                </div>
+              </div>
+              <a href="https://vercel.com/" target="_blank" rel="noopener noreferrer" class="btn-secondary-action full-width">Vercel Dashboard ↗</a>
+            </div>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+</Base>
+
+<script>
+  // STATE MANAGEMENT
+  let currentFilter = 'all';
+  let cachedEvents: any[] = [];
+  let cachedEnquiries: any[] = [];
+  let cachedSubscribers: any[] = [];
+  let cachedCatalog: any[] = [];
+  let enquiryStatusFilter = 'all';
+
+  const tabBreadcrumbs: Record<string, string> = {
+    tracking: 'Live Telemetry',
+    enquiries: 'Enquiries Desk',
+    notice: 'Notice Banner',
+    catalog: 'Holiday Catalog',
+    subscribers: 'Audience List',
+    diagnostics: 'System Health',
+    portals: 'Partner Portals',
+  };
+
+  // Toast Notification helper
+  function showToast(text: string) {
+    const toast = document.getElementById('cockpit-toast');
+    const toastText = document.getElementById('toast-text');
+    if (toast && toastText) {
+      toastText.textContent = text;
+      toast.style.display = 'block';
+      setTimeout(() => (toast.style.display = 'none'), 4000);
+    }
+  }
+
+  // Tab Navigation
+  document.querySelectorAll<HTMLButtonElement>('.nav-item').forEach((tab) => {
+    tab.addEventListener('click', () => {
+      document.querySelectorAll('.nav-item').forEach((t) => t.classList.remove('active'));
+      tab.classList.add('active');
+      const target = tab.dataset.tab || 'tracking';
+
+      // Update breadcrumb
+      const bcrumb = document.getElementById('active-breadcrumb');
+      if (bcrumb) bcrumb.textContent = tabBreadcrumbs[target] || 'Overview';
+
+      // Switch panels
+      document.querySelectorAll('.cockpit-panel').forEach((panel) => {
+        panel.classList.remove('active');
+        panel.setAttribute('hidden', '');
+      });
+      const activePanel = document.getElementById(`tab-${target}`);
+      if (activePanel) {
+        activePanel.classList.add('active');
+        activePanel.removeAttribute('hidden');
+      }
+
+      // Lazy load tab data
+      if (target === 'enquiries') fetchEnquiries();
+      if (target === 'notice') fetchNoticeConfig();
+      if (target === 'catalog') fetchCatalog();
+      if (target === 'subscribers') fetchSubscribers();
+      if (target === 'diagnostics') fetchDiagnostics();
+    });
+  });
+
+  // Relative timestamp formatter
+  function formatAgo(timestamp: number): string {
+    const diff = Math.max(0, Math.floor((Date.now() - timestamp) / 1000));
+    if (diff < 15) return 'Just now';
+    if (diff < 60) return `${diff}s ago`;
+    const mins = Math.floor(diff / 60);
+    if (mins < 60) return `${mins}m ago`;
+    const hrs = Math.floor(mins / 60);
+    if (hrs < 24) return `${hrs}h ago`;
+    const days = Math.floor(hrs / 24);
+    return `${days}d ago`;
+  }
+
+  // ==========================================
+  // TAB 1: VISITOR TRACKING TELEMETRY
+  // ==========================================
+  document.querySelectorAll<HTMLButtonElement>('.feed-chip').forEach((pill) => {
+    pill.addEventListener('click', () => {
+      document.querySelectorAll('.feed-chip').forEach((p) => p.classList.remove('active'));
+      pill.classList.add('active');
+      currentFilter = pill.dataset.filter || 'all';
+      renderEvents(cachedEvents);
+    });
+  });
+
+  async function fetchAnalytics() {
+    try {
+      const res = await fetch('/api/analytics');
+      if (!res.ok) throw new Error('Failed to fetch analytics');
+      const data = await res.json();
+      if (data.ok && data.summary) {
+        renderAnalytics(data.summary);
+      }
+    } catch (err) {
+      console.error('Error fetching analytics:', err);
+    }
+  }
+
+  function renderAnalytics(summary: any) {
+    const mLives = document.getElementById('m-live-visitors');
+    const mPvs = document.getElementById('m-pageviews');
+    const mUniq = document.getElementById('m-unique-visitors');
+    const mClicks = document.getElementById('m-affiliate-clicks');
+
+    if (mLives) mLives.textContent = String(summary.liveVisitors || 1);
+    if (mPvs) mPvs.textContent = Number(summary.totalPageviews || 0).toLocaleString();
+    if (mUniq) mUniq.textContent = Number(summary.uniqueVisitors || 0).toLocaleString();
+    if (mClicks) mClicks.textContent = Number(summary.affiliateClicks || 0).toLocaleString();
+
+    // Top searches
+    const searchesEl = document.getElementById('top-searches-list');
+    if (searchesEl) {
+      if (summary.topSearches && summary.topSearches.length > 0) {
+        searchesEl.innerHTML = summary.topSearches.map((s: any) => `
+          <div class="ranked-row">
+            <span class="route-badge">✈ ${s.route}</span>
+            <span class="rank-count">${s.count} searches</span>
+          </div>
+        `).join('');
+      } else {
+        searchesEl.innerHTML = '<div class="empty-state-card">No live queries recorded yet.</div>';
+      }
+    }
+
+    // Top pages
+    const pagesEl = document.getElementById('top-pages-list');
+    if (pagesEl) {
+      pagesEl.innerHTML = summary.topPages.map((p: any) => `
+        <div class="ranked-row">
+          <span class="page-path-text">${p.path}</span>
+          <span class="rank-count">${p.count} views</span>
+        </div>
+      `).join('');
+    }
+
+    // Devices progress
+    const devicesEl = document.getElementById('devices-progress-list');
+    if (devicesEl) {
+      devicesEl.innerHTML = summary.devices.map((d: any) => `
+        <div class="device-bar-item">
+          <div class="device-meta">
+            <strong>${d.device}</strong>
+            <span>${d.percentage}% (${d.count})</span>
+          </div>
+          <div class="bar-track">
+            <div class="bar-fill" style="width: ${d.percentage}%"></div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // Referrers
+    const referrersEl = document.getElementById('referrers-list');
+    if (referrersEl) {
+      referrersEl.innerHTML = summary.referrers.map((r: any) => `
+        <div class="ranked-row">
+          <span class="ref-source">🔗 ${r.source}</span>
+          <span class="rank-count">${r.count}</span>
+        </div>
+      `).join('');
+    }
+
+    // Partners
+    const partnersEl = document.getElementById('partners-list');
+    if (partnersEl) {
+      partnersEl.innerHTML = summary.topPartners.map((pr: any) => `
+        <div class="ranked-row">
+          <span class="partner-name">🎯 ${pr.partner}</span>
+          <span class="rank-count highlight">${pr.clicks} clicks</span>
+        </div>
+      `).join('');
+    }
+
+    cachedEvents = summary.recentEvents || [];
+    renderEvents(cachedEvents);
+  }
+
+  function renderEvents(events: any[]) {
+    const listEl = document.getElementById('events-stream-list');
+    if (!listEl) return;
+
+    const filtered = currentFilter === 'all'
+      ? events
+      : events.filter((e) => e.type === currentFilter);
+
+    if (filtered.length === 0) {
+      listEl.innerHTML = '<div class="empty-state-card">No events matching this filter.</div>';
+      return;
+    }
+
+    listEl.innerHTML = filtered.map((ev) => {
+      const typeBadgeClass = ev.type === 'affiliate_click'
+        ? 'badge-affiliate'
+        : ev.type === 'search'
+          ? 'badge-search'
+          : ev.type === 'enquiry'
+            ? 'badge-enquiry'
+            : 'badge-pv';
+
+      const typeLabel = ev.type === 'affiliate_click'
+        ? 'AFFILIATE'
+        : ev.type === 'search'
+          ? 'SEARCH'
+          : ev.type === 'enquiry'
+            ? 'ENQUIRY'
+            : 'PAGEVIEW';
+
+      const detailText = ev.details || ev.title || ev.path;
+
+      return `
+        <div class="stream-event-item">
+          <div class="stream-time-cell">
+            <span class="event-time">${formatAgo(ev.timestamp)}</span>
+            <span class="type-pill ${typeBadgeClass}">${typeLabel}</span>
+          </div>
+          <div class="stream-main-cell">
+            <strong class="event-title">${detailText}</strong>
+            <div class="event-meta-line">
+              <span>📍 ${ev.city || 'India'}</span>
+              <span>💻 ${ev.device} (${ev.browser})</span>
+              <span>🔗 <code>${ev.path}</code></span>
+            </div>
+          </div>
+        </div>
+      `;
+    }).join('');
+  }
+
+  // ==========================================
+  // TAB 2: CUSTOMER ENQUIRIES & LEADS DESK
+  // ==========================================
+  async function fetchEnquiries() {
+    try {
+      const res = await fetch('/api/admin/enquiries');
+      if (!res.ok) throw new Error('Failed to fetch enquiries');
+      const data = await res.json();
+      if (data.ok && data.enquiries) {
+        cachedEnquiries = data.enquiries;
+        renderEnquiries();
+      }
+    } catch (err) {
+      console.error('Error fetching enquiries:', err);
+    }
+  }
+
+  function getInitials(name: string): string {
+    return name.split(' ').map((n) => n[0]).slice(0, 2).join('').toUpperCase();
+  }
+
+  function renderEnquiries() {
+    const listEl = document.getElementById('enquiries-container');
+    if (!listEl) return;
+
+    // Counts
+    const counts = {
+      all: cachedEnquiries.length,
+      new: cachedEnquiries.filter((e) => e.status === 'new').length,
+      contacted: cachedEnquiries.filter((e) => e.status === 'contacted').length,
+      quoted: cachedEnquiries.filter((e) => e.status === 'quoted').length,
+      booked: cachedEnquiries.filter((e) => e.status === 'booked').length,
+    };
+
+    const cAll = document.getElementById('count-all');
+    const cNew = document.getElementById('count-new');
+    const cCont = document.getElementById('count-contacted');
+    const cQuot = document.getElementById('count-quoted');
+    const cBook = document.getElementById('count-booked');
+    const tBadge = document.getElementById('tab-enquiries-badge');
+
+    if (cAll) cAll.textContent = String(counts.all);
+    if (cNew) cNew.textContent = String(counts.new);
+    if (cCont) cCont.textContent = String(counts.contacted);
+    if (cQuot) cQuot.textContent = String(counts.quoted);
+    if (cBook) cBook.textContent = String(counts.booked);
+    if (tBadge) tBadge.textContent = String(counts.new);
+
+    // Filter by search & status
+    const searchVal = (document.getElementById('enquiry-search-input') as HTMLInputElement)?.value.toLowerCase() || '';
+
+    const filtered = cachedEnquiries.filter((e) => {
+      const matchesStatus = enquiryStatusFilter === 'all' || e.status === enquiryStatusFilter;
+      const matchesSearch = !searchVal ||
+        e.name.toLowerCase().includes(searchVal) ||
+        e.destination.toLowerCase().includes(searchVal) ||
+        e.city.toLowerCase().includes(searchVal) ||
+        (e.email && e.email.toLowerCase().includes(searchVal)) ||
+        (e.phone && e.phone.toLowerCase().includes(searchVal));
+      return matchesStatus && matchesSearch;
+    });
+
+    if (filtered.length === 0) {
+      listEl.innerHTML = '<div class="empty-state-card">No customer leads matching current filters.</div>';
+      return;
+    }
+
+    listEl.innerHTML = filtered.map((enq) => {
+      const phoneDigits = (enq.phone || '').replace(/[^0-9]/g, '');
+      const waMsg = encodeURIComponent(
+        `Hi ${enq.name}, thank you for contacting Takeotrip regarding your trip to ${enq.destination}! We would be delighted to assist you with the booking.`
+      );
+      const waLink = phoneDigits ? `https://wa.me/${phoneDigits}?text=${waMsg}` : '#';
+      const initials = getInitials(enq.name);
+
+      return `
+        <div class="lead-card status-border-${enq.status}">
+          <div class="lead-card-head">
+            <div class="lead-user-row">
+              <div class="lead-avatar">${initials}</div>
+              <div class="lead-user-meta">
+                <div class="lead-title-bar">
+                  <h3 class="lead-name">${enq.name}</h3>
+                  <span class="lead-id-tag">${enq.id}</span>
+                </div>
+                <div class="lead-contacts">
+                  ${enq.email ? `<a href="mailto:${enq.email}" class="contact-pill">✉ ${enq.email}</a>` : ''}
+                  ${enq.phone ? `<a href="tel:${enq.phone}" class="contact-pill">📞 ${enq.phone}</a>` : ''}
+                  <span class="origin-pill">📍 Origin: ${enq.city || 'India'}</span>
+                  <span class="lead-time">🕒 ${formatAgo(enq.timestamp)}</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="lead-status-wrapper">
+              <label class="sr-only">Status</label>
+              <select class="status-dropdown status-${enq.status}" data-id="${enq.id}">
+                <option value="new" ${enq.status === 'new' ? 'selected' : ''}>● New Lead</option>
+                <option value="contacted" ${enq.status === 'contacted' ? 'selected' : ''}>● Contacted</option>
+                <option value="quoted" ${enq.status === 'quoted' ? 'selected' : ''}>● Quoted</option>
+                <option value="booked" ${enq.status === 'booked' ? 'selected' : ''}>● Booked</option>
+                <option value="archived" ${enq.status === 'archived' ? 'selected' : ''}>● Archived</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="lead-card-body">
+            <div class="trip-destination-pill">
+              <span class="dest-icon">🏖️</span>
+              <div>
+                <span class="dest-eyebrow">Requested Vacation Package:</span>
+                <strong class="dest-title">${enq.destination}</strong>
+              </div>
+            </div>
+            ${enq.message ? `
+              <div class="trip-notes-quote">
+                <span class="quote-mark">“</span>
+                <p class="quote-text">${enq.message}</p>
+              </div>
+            ` : ''}
+          </div>
+
+          <div class="lead-card-foot">
+            <div class="foot-assist-label">
+              <span>Quick Concierge Actions:</span>
+            </div>
+            <div class="foot-actions-row">
+              ${phoneDigits ? `
+                <a href="${waLink}" target="_blank" rel="noopener noreferrer" class="btn-whatsapp-action">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.301-.15-1.78-.879-2.056-.98-.276-.1-.477-.15-.678.15-.201.3-.778.98-.953 1.18-.175.2-.351.226-.652.075-.301-.15-1.27-.468-2.42-1.493-.894-.798-1.498-1.784-1.674-2.085-.176-.301-.019-.464.132-.614.136-.135.301-.351.452-.527.15-.175.201-.301.301-.502.101-.2.05-.376-.025-.527-.075-.15-.678-1.633-.929-2.235-.245-.587-.494-.508-.678-.517l-.578-.01c-.2 0-.527.075-.803.376s-1.054 1.03-1.054 2.51 1.079 2.91 1.23 3.11c.15.2 2.122 3.24 5.14 4.542.718.31 1.278.495 1.714.633.72.228 1.375.196 1.893.118.578-.088 1.78-.727 2.03-1.43.25-.704.25-1.306.175-1.43-.075-.126-.276-.201-.577-.351zM12.04 2C6.544 2 2.08 6.46 2.08 11.956c0 1.99.585 3.844 1.597 5.412L2 22l4.805-1.57a9.92 9.92 0 0 0 5.235 1.482h.004c5.494 0 9.956-4.46 9.956-9.956 0-2.658-1.035-5.158-2.915-7.039C17.2 3.036 14.7 2 12.04 2z"/></svg>
+                  <span>Chat on WhatsApp</span>
+                </a>
+              ` : ''}
+              ${enq.email ? `
+                <a href="mailto:${enq.email}?subject=Your Takeotrip Travel Proposal: ${encodeURIComponent(enq.destination)}" class="btn-email-action">
+                  <span>Send Email Proposal</span>
+                </a>
+              ` : ''}
+              <button type="button" class="btn-quote-action btn-open-quote-calc"
+                data-name="${enq.name}"
+                data-phone="${enq.phone || ''}"
+                data-dest="${enq.destination}"
+                data-city="${enq.city || 'DEL'}">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
+                <span>⚡ Build Quote</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      `;
+    }).join('');
+
+    // Status change listener
+    listEl.querySelectorAll<HTMLSelectElement>('.status-dropdown').forEach((sel) => {
+      sel.addEventListener('change', async () => {
+        const id = sel.dataset.id;
+        const newStatus = sel.value;
+        try {
+          const res = await fetch('/api/admin/enquiries', {
+            method: 'POST',
+            headers: { 'content-type': 'application/json' },
+            body: JSON.stringify({ action: 'status', id, status: newStatus }),
+          });
+          const data = await res.json();
+          if (data.ok && data.enquiries) {
+            cachedEnquiries = data.enquiries;
+            showToast(`Lead ${id} status updated to "${newStatus}".`);
+            renderEnquiries();
+          }
+        } catch (err) {
+          console.error('Failed to update enquiry status:', err);
+        }
+      });
+    });
+
+    // Wire Build Quote buttons
+    listEl.querySelectorAll<HTMLButtonElement>('.btn-open-quote-calc').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const name = btn.dataset.name;
+        const phone = btn.dataset.phone;
+        const dest = btn.dataset.dest;
+        const city = btn.dataset.city;
+        openQuoteCalculator(name, phone, dest, city);
+      });
+    });
+  }
+
+  // Filter chips in enquiries
+  document.querySelectorAll<HTMLButtonElement>('.filter-chip').forEach((chip) => {
+    chip.addEventListener('click', () => {
+      document.querySelectorAll('.filter-chip').forEach((c) => c.classList.remove('active'));
+      chip.classList.add('active');
+      enquiryStatusFilter = chip.dataset.status || 'all';
+      renderEnquiries();
+    });
+  });
+
+  document.getElementById('enquiry-search-input')?.addEventListener('input', renderEnquiries);
+
+  // Manual Lead Toggle & Form Submission
+  const addBox = document.getElementById('add-enquiry-box');
+  document.getElementById('toggle-add-enquiry-btn')?.addEventListener('click', () => {
+    if (addBox) addBox.style.display = addBox.style.display === 'none' ? 'block' : 'none';
+  });
+  document.getElementById('cancel-add-enquiry')?.addEventListener('click', () => {
+    if (addBox) addBox.style.display = 'none';
+  });
+
+  document.getElementById('new-enquiry-form')?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const form = e.target as HTMLFormElement;
+    const formData = new FormData(form);
+    const payload = {
+      action: 'add',
+      name: formData.get('name'),
+      phone: formData.get('phone'),
+      email: formData.get('email'),
+      city: formData.get('city'),
+      destination: formData.get('destination'),
+      message: formData.get('message'),
+    };
+    try {
+      const res = await fetch('/api/admin/enquiries', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify(payload),
+      });
+      const data = await res.json();
+      if (data.ok && data.enquiries) {
+        cachedEnquiries = data.enquiries;
+        form.reset();
+        if (addBox) addBox.style.display = 'none';
+        showToast('New customer lead successfully recorded.');
+        renderEnquiries();
+      }
+    } catch (err) {
+      console.error('Error adding lead:', err);
+    }
+  });
+
+  // ==========================================
+  // TAB 3: NOTICE BAR CONFIGURATION
+  // ==========================================
+  async function fetchNoticeConfig() {
+    try {
+      const res = await fetch('/api/admin/notice');
+      if (!res.ok) throw new Error('Failed to fetch notice config');
+      const data = await res.json();
+      if (data.ok && data.notice) {
+        renderNoticeForm(data.notice);
+      }
+    } catch (err) {
+      console.error('Error fetching notice:', err);
+    }
+  }
+
+  function renderNoticeForm(cfg: any) {
+    const enabledInput = document.getElementById('notice-enabled') as HTMLInputElement | null;
+    const badgeInput = document.getElementById('notice-badge') as HTMLInputElement | null;
+    const msgInput = document.getElementById('notice-message') as HTMLTextAreaElement | null;
+    const promoInput = document.getElementById('notice-promocode') as HTMLInputElement | null;
+    const discInput = document.getElementById('notice-discount') as HTMLInputElement | null;
+
+    if (enabledInput) enabledInput.checked = Boolean(cfg.enabled);
+    if (badgeInput) badgeInput.value = cfg.badge || 'Notice';
+    if (msgInput) msgInput.value = cfg.message || '';
+    if (promoInput) promoInput.value = cfg.promoCode || 'FLY20';
+    if (discInput) discInput.value = cfg.discountText || '20% off';
+
+    updateLiveNoticePreview();
+  }
+
+  function updateLiveNoticePreview() {
+    const enabled = (document.getElementById('notice-enabled') as HTMLInputElement)?.checked;
+    const badge = (document.getElementById('notice-badge') as HTMLInputElement)?.value || 'Notice';
+    const message = (document.getElementById('notice-message') as HTMLTextAreaElement)?.value || '';
+
+    const previewBar = document.getElementById('notice-live-preview');
+    const disabledMsg = document.getElementById('notice-preview-disabled');
+    const badgeEl = document.getElementById('preview-badge');
+    const textEl = document.getElementById('preview-text');
+    const statusPill = document.getElementById('banner-active-pill');
+
+    if (badgeEl) badgeEl.textContent = badge;
+    if (textEl) textEl.textContent = message;
+
+    if (enabled) {
+      if (previewBar) previewBar.style.display = 'flex';
+      if (disabledMsg) disabledMsg.style.display = 'none';
+      if (statusPill) {
+        statusPill.className = 'badge-status-green';
+        statusPill.textContent = 'DISPLAYING ON SITE';
+      }
+    } else {
+      if (previewBar) previewBar.style.display = 'none';
+      if (disabledMsg) disabledMsg.style.display = 'flex';
+      if (statusPill) {
+        statusPill.className = 'badge-status-gray';
+        statusPill.textContent = 'CURRENTLY HIDDEN';
+      }
+    }
+  }
+
+  ['notice-enabled', 'notice-badge', 'notice-message', 'notice-promocode', 'notice-discount'].forEach((id) => {
+    document.getElementById(id)?.addEventListener('input', updateLiveNoticePreview);
+    document.getElementById(id)?.addEventListener('change', updateLiveNoticePreview);
+  });
+
+  document.getElementById('notice-config-form')?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const enabled = (document.getElementById('notice-enabled') as HTMLInputElement)?.checked;
+    const badge = (document.getElementById('notice-badge') as HTMLInputElement)?.value;
+    const message = (document.getElementById('notice-message') as HTMLTextAreaElement)?.value;
+    const promoCode = (document.getElementById('notice-promocode') as HTMLInputElement)?.value;
+    const discountText = (document.getElementById('notice-discount') as HTMLInputElement)?.value;
+
+    const payload = { enabled, badge, message, promoCode, discountText };
+
+    try {
+      const res = await fetch('/api/admin/notice', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify(payload),
+      });
+      const data = await res.json();
+      if (data.ok) {
+        localStorage.setItem('tot_notice_config', JSON.stringify(data.notice));
+        showToast('Top Notice Banner published live across Takeotrip.');
+        const toast = document.getElementById('notice-save-toast');
+        if (toast) {
+          toast.style.display = 'inline-block';
+          setTimeout(() => (toast.style.display = 'none'), 3500);
+        }
+      }
+    } catch (err) {
+      console.error('Error saving notice:', err);
+    }
+  });
+
+  // ==========================================
+  // TAB 4: HOLIDAY PACKAGES CATALOG CMS
+  // ==========================================
+  async function fetchCatalog() {
+    try {
+      const res = await fetch('/api/admin/catalog');
+      if (!res.ok) throw new Error('Failed to fetch catalog');
+      const data = await res.json();
+      if (data.ok && data.catalog) {
+        cachedCatalog = data.catalog;
+        renderCatalog();
+      }
+    } catch (err) {
+      console.error('Error fetching catalog:', err);
+    }
+  }
+
+  function renderCatalog() {
+    const gridEl = document.getElementById('catalog-grid');
+    if (!gridEl) return;
+
+    const searchVal = (document.getElementById('catalog-search-input') as HTMLInputElement)?.value.toLowerCase() || '';
+
+    const filtered = cachedCatalog.filter((pkg) => {
+      return !searchVal ||
+        pkg.name.toLowerCase().includes(searchVal) ||
+        pkg.destination.toLowerCase().includes(searchVal) ||
+        pkg.tier.toLowerCase().includes(searchVal);
+    });
+
+    const countEl = document.getElementById('catalog-count-badge');
+    if (countEl) countEl.textContent = `${filtered.length} Packages`;
+
+    if (filtered.length === 0) {
+      gridEl.innerHTML = '<div class="empty-state-card">No packages matching search filter.</div>';
+      return;
+    }
+
+    gridEl.innerHTML = filtered.map((pkg) => `
+      <div class="catalog-item-card">
+        <div class="catalog-image-header">
+          <img src="${pkg.image}" alt="${pkg.name}" class="catalog-img" loading="lazy" />
+          <div class="catalog-badge-overlay">
+            <span class="catalog-badge-pill">${pkg.badge}</span>
+            <span class="catalog-tier-pill">${pkg.tier}</span>
+          </div>
+        </div>
+        <div class="catalog-details">
+          <div class="catalog-meta">
+            <span>📍 ${pkg.destination}</span>
+            <span>⏳ ${pkg.duration}</span>
+          </div>
+          <h3 class="catalog-title">${pkg.name}</h3>
+          
+          <div class="catalog-pricing-strip">
+            <div class="price-box usd">
+              <span class="curr-symbol">$</span>
+              <strong class="curr-val">${pkg.priceUSD}</strong>
+              <span class="curr-code">USD</span>
+            </div>
+            <div class="price-box inr">
+              <span class="curr-symbol">₹</span>
+              <strong class="curr-val">${pkg.priceINR.toLocaleString('en-IN')}</strong>
+              <span class="curr-code">INR / Person</span>
+            </div>
+          </div>
+
+          <div class="catalog-inclusions">
+            ${pkg.inclusions.map((inc: string) => `<span class="inclusion-tag">✓ ${inc}</span>`).join('')}
+          </div>
+        </div>
+        <div class="catalog-card-footer">
+          <span class="active-dot-status">● Live in Catalog</span>
+          <a href="/holidays#holiday-enquiry?dest=${encodeURIComponent(pkg.name)}" target="_blank" class="btn-secondary-action sm">Preview on /holidays ↗</a>
+        </div>
+      </div>
+    `).join('');
+  }
+
+  document.getElementById('catalog-search-input')?.addEventListener('input', renderCatalog);
+
+  // ==========================================
+  // TAB 5: SUBSCRIBERS & AUDIENCE LIST
+  // ==========================================
+  async function fetchSubscribers() {
+    try {
+      const res = await fetch('/api/admin/subscribers');
+      if (!res.ok) throw new Error('Failed to fetch subscribers');
+      const data = await res.json();
+      if (data.ok && data.subscribers) {
+        cachedSubscribers = data.subscribers;
+        renderSubscribers();
+      }
+    } catch (err) {
+      console.error('Error fetching subscribers:', err);
+    }
+  }
+
+  function renderSubscribers() {
+    const tbody = document.getElementById('subscribers-table-body');
+    const badge = document.getElementById('tab-subscribers-badge');
+    if (badge) badge.textContent = String(cachedSubscribers.length);
+    if (!tbody) return;
+
+    const searchVal = (document.getElementById('subscriber-search-input') as HTMLInputElement)?.value.toLowerCase() || '';
+
+    const filtered = cachedSubscribers.filter((s) => !searchVal || s.email.toLowerCase().includes(searchVal));
+
+    if (filtered.length === 0) {
+      tbody.innerHTML = '<tr><td colspan="4" class="empty-state-card">No subscribers matching search.</td></tr>';
+      return;
+    }
+
+    tbody.innerHTML = filtered.map((s) => `
+      <tr>
+        <td>
+          <div class="subscriber-email-row">
+            <span class="sub-avatar-mini">${s.email[0].toUpperCase()}</span>
+            <strong class="sub-email">${s.email}</strong>
+          </div>
+        </td>
+        <td><span class="source-pill">${s.source}</span></td>
+        <td><span class="date-text">${new Date(s.subscribedAt).toLocaleDateString('en-GB')} (${formatAgo(s.subscribedAt)})</span></td>
+        <td><span class="badge-status-green">Subscribed</span></td>
+      </tr>
+    `).join('');
+  }
+
+  document.getElementById('subscriber-search-input')?.addEventListener('input', renderSubscribers);
+
+  // Add Subscriber Form
+  document.getElementById('add-subscriber-form')?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const emailEl = document.getElementById('new-sub-email') as HTMLInputElement;
+    const sourceEl = document.getElementById('new-sub-source') as HTMLInputElement;
+    if (!emailEl?.value) return;
+
+    try {
+      const res = await fetch('/api/admin/subscribers', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ email: emailEl.value, source: sourceEl?.value || 'Admin Lead Capture' }),
+      });
+      const data = await res.json();
+      if (data.ok && data.subscribers) {
+        cachedSubscribers = data.subscribers;
+        emailEl.value = '';
+        showToast('Subscriber added to audience.');
+        renderSubscribers();
+      }
+    } catch (err) {
+      console.error('Error adding subscriber:', err);
+    }
+  });
+
+  // Export CSV
+  document.getElementById('export-subscribers-btn')?.addEventListener('click', () => {
+    if (cachedSubscribers.length === 0) return;
+    const headers = ['ID', 'Email', 'Source', 'Subscribed_Date'];
+    const rows = cachedSubscribers.map((s) => [s.id, s.email, `"${s.source}"`, new Date(s.subscribedAt).toISOString()]);
+    const csvContent = 'data:text/csv;charset=utf-8,' + [headers.join(','), ...rows.map((e) => e.join(','))].join('\n');
+    const encodedUri = encodeURI(csvContent);
+    const link = document.createElement('a');
+    link.setAttribute('href', encodedUri);
+    link.setAttribute('download', `takeotrip-subscribers-${new Date().toISOString().slice(0, 10)}.csv`);
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    showToast('Audience CSV exported.');
+  });
+
+  // ==========================================
+  // TAB 6: SYSTEM HEALTH & CACHE PURGE
+  // ==========================================
+  async function fetchDiagnostics() {
+    try {
+      const res = await fetch('/api/admin/diagnostics');
+      if (!res.ok) throw new Error('Failed to fetch diagnostics');
+      const data = await res.json();
+      if (data.ok && data.diagnostics) {
+        renderDiagnostics(data.diagnostics);
+      }
+    } catch (err) {
+      console.error('Error fetching diagnostics:', err);
+    }
+  }
+
+  function renderDiagnostics(d: any) {
+    const tpToken = document.getElementById('diag-tp-token');
+    const tpMarker = document.getElementById('diag-tp-marker');
+    const bkAid = document.getElementById('diag-bk-aid');
+    const rateEng = document.getElementById('diag-rate-engine');
+    const nodeVer = document.getElementById('diag-node-ver');
+    const uptimeEl = document.getElementById('diag-uptime');
+    const envEl = document.getElementById('diag-env');
+
+    if (tpToken) tpToken.textContent = d.travelpayouts?.tokenConfigured ? 'Active Token Configured' : 'Fallback Samples Enabled';
+    if (tpMarker) tpMarker.textContent = d.travelpayouts?.marker || 'takeotrip';
+    if (bkAid) bkAid.textContent = d.bookingCom?.aid || 'takeotrip';
+    if (rateEng) rateEng.textContent = d.rateLimiter?.engine || 'Sliding Window Limiter';
+    if (nodeVer) nodeVer.textContent = d.platform?.nodeVersion || 'v22.x';
+    if (uptimeEl) {
+      const up = d.platform?.uptimeSecs || 0;
+      const m = Math.floor(up / 60);
+      uptimeEl.textContent = `${m} mins (${up}s)`;
+    }
+    if (envEl) envEl.textContent = d.platform?.environment || 'production';
+  }
+
+  // Purge Cache Button Handler
+  async function handlePurgeCache() {
+    try {
+      const res = await fetch('/api/admin/cache-purge', { method: 'POST' });
+      const data = await res.json();
+      if (data.ok) {
+        showToast('Flight search cache and city fares successfully cleared.');
+      }
+    } catch (err) {
+      console.error('Error flushing cache:', err);
+    }
+  }
+
+  document.getElementById('purge-cache-btn')?.addEventListener('click', handlePurgeCache);
+  document.getElementById('quick-purge-btn')?.addEventListener('click', handlePurgeCache);
+
+  // Run Health Ping Benchmark
+  document.getElementById('run-health-ping-btn')?.addEventListener('click', async () => {
+    const pingBadge = document.getElementById('diag-ping-badge');
+    const placesTime = document.getElementById('ping-places-time');
+    const fxTime = document.getElementById('ping-fx-time');
+    const trackTime = document.getElementById('ping-track-time');
+
+    if (pingBadge) {
+      pingBadge.className = 'badge-status-neutral';
+      pingBadge.textContent = 'TESTING...';
+    }
+
+    try {
+      const t0 = performance.now();
+      await fetch('/api/places?term=del');
+      const d0 = Math.round(performance.now() - t0);
+      if (placesTime) placesTime.textContent = `${d0} ms`;
+
+      const t1 = performance.now();
+      await fetch('/api/fx');
+      const d1 = Math.round(performance.now() - t1);
+      if (fxTime) fxTime.textContent = `${d1} ms`;
+
+      const t2 = performance.now();
+      await fetch('/api/analytics');
+      const d2 = Math.round(performance.now() - t2);
+      if (trackTime) trackTime.textContent = `${d2} ms`;
+
+      if (pingBadge) {
+        pingBadge.className = 'badge-status-green';
+        pingBadge.textContent = 'ALL ENDPOINTS RESPONDING';
+      }
+      showToast(`Ping completed: Autocomplete ${d0}ms, FX ${d1}ms.`);
+    } catch (err) {
+      console.error('Ping test error:', err);
+      if (pingBadge) {
+        pingBadge.className = 'badge-status-gray';
+        pingBadge.textContent = 'TEST ERROR';
+      }
+    }
+  });
+
+  // ==========================================
+  // DYNAMIC SEASONAL PACKAGE QUOTING ENGINE
+  // ==========================================
+  function openQuoteCalculator(name?: string, phone?: string, dest?: string, city?: string) {
+    const drawer = document.getElementById('quote-calculator-drawer');
+    if (!drawer) return;
+    if (name) (document.getElementById('qc-name') as HTMLInputElement).value = name;
+    if (phone) (document.getElementById('qc-phone') as HTMLInputElement).value = phone;
+    if (dest) (document.getElementById('qc-dest') as HTMLInputElement).value = dest;
+    if (city) (document.getElementById('qc-origin') as HTMLInputElement).value = city;
+    drawer.style.display = 'block';
+    drawer.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    recalculateQuote();
+  }
+
+  document.getElementById('btn-close-quote-calc')?.addEventListener('click', () => {
+    const drawer = document.getElementById('quote-calculator-drawer');
+    if (drawer) drawer.style.display = 'none';
+  });
+
+  async function recalculateQuote() {
+    const customerName = (document.getElementById('qc-name') as HTMLInputElement)?.value || 'Customer';
+    const phone = (document.getElementById('qc-phone') as HTMLInputElement)?.value || '';
+    const destination = (document.getElementById('qc-dest') as HTMLInputElement)?.value || 'Dubai Luxury Oasis';
+    const origin = (document.getElementById('qc-origin') as HTMLInputElement)?.value || 'DEL';
+    const paxCount = Number((document.getElementById('qc-pax') as HTMLInputElement)?.value) || 2;
+    const hotelNights = Number((document.getElementById('qc-nights') as HTMLInputElement)?.value) || 4;
+    const flightCostPerPaxINR = Number((document.getElementById('qc-flight') as HTMLInputElement)?.value) || 18000;
+    const hotelCostPerNightINR = Number((document.getElementById('qc-hotel') as HTMLInputElement)?.value) || 8500;
+    const transfersCostINR = Number((document.getElementById('qc-transfers') as HTMLInputElement)?.value) || 6000;
+    const visaCostPerPaxINR = Number((document.getElementById('qc-visa') as HTMLInputElement)?.value) || 3500;
+    const seasonTier = (document.getElementById('qc-season') as HTMLSelectElement)?.value || 'regular';
+    const markupPercent = Number((document.getElementById('qc-markup') as HTMLInputElement)?.value) || 15;
+    const fixedMarginINR = Number((document.getElementById('qc-fixed-margin') as HTMLInputElement)?.value) || 1000;
+
+    const markupValEl = document.getElementById('qc-markup-val');
+    if (markupValEl) markupValEl.textContent = `${markupPercent}%`;
+
+    const payload = {
+      customerName,
+      destination,
+      paxCount,
+      hotelNights,
+      flightCostPerPaxINR,
+      hotelCostPerNightINR,
+      transfersCostINR,
+      visaCostPerPaxINR,
+      seasonTier,
+      markupPercent,
+      fixedMarginINR,
+    };
+
+    try {
+      const res = await fetch('/api/admin/quote', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify(payload),
+      });
+      const data = await res.json();
+      if (data.ok && data.quote) {
+        const q = data.quote;
+        const netEl = document.getElementById('qc-out-net');
+        const seasonEl = document.getElementById('qc-out-season');
+        const marginEl = document.getElementById('qc-out-margin');
+        const totalEl = document.getElementById('qc-out-total');
+        const perpaxEl = document.getElementById('qc-out-perpax');
+        const msgEl = document.getElementById('qc-out-message') as HTMLTextAreaElement | null;
+        const waLink = document.getElementById('qc-btn-whatsapp') as HTMLAnchorElement | null;
+
+        if (netEl) netEl.textContent = `₹${q.netBaseTotalINR.toLocaleString('en-IN')}`;
+        if (seasonEl) {
+          const tierNames: Record<string, string> = {
+            off_peak: '0.90x (Off-Peak)',
+            regular: '1.00x (Standard)',
+            high_season: '1.15x (High Season)',
+            holiday_peak: '1.25x (Peak Holiday)',
+          };
+          seasonEl.textContent = tierNames[seasonTier] || `${q.seasonMultiplier}x`;
+        }
+        if (marginEl) marginEl.textContent = `₹${q.markupAmountINR.toLocaleString('en-IN')}`;
+        if (totalEl) totalEl.textContent = `₹${q.finalTotalINR.toLocaleString('en-IN')}`;
+        if (perpaxEl) perpaxEl.textContent = `₹${q.perPersonINR.toLocaleString('en-IN')} (~$${q.perPersonUSD} USD)`;
+        if (msgEl) msgEl.value = q.whatsappMessage;
+
+        const cleanPhone = phone.replace(/[^0-9]/g, '');
+        if (waLink) {
+          waLink.href = cleanPhone
+            ? `https://wa.me/${cleanPhone}?text=${encodeURIComponent(q.whatsappMessage)}`
+            : `https://wa.me/?text=${encodeURIComponent(q.whatsappMessage)}`;
+        }
+      }
+    } catch (err) {
+      console.error('Error calculating quote:', err);
+    }
+  }
+
+  [
+    'qc-name', 'qc-phone', 'qc-dest', 'qc-origin', 'qc-pax', 'qc-nights',
+    'qc-flight', 'qc-hotel', 'qc-transfers', 'qc-visa', 'qc-season',
+    'qc-markup', 'qc-fixed-margin'
+  ].forEach((id) => {
+    document.getElementById(id)?.addEventListener('input', recalculateQuote);
+    document.getElementById(id)?.addEventListener('change', recalculateQuote);
+  });
+
+  document.getElementById('qc-btn-copy')?.addEventListener('click', () => {
+    const msgEl = document.getElementById('qc-out-message') as HTMLTextAreaElement | null;
+    if (msgEl && msgEl.value) {
+      navigator.clipboard.writeText(msgEl.value);
+      showToast('WhatsApp proposal copied to clipboard!');
+    }
+  });
+
+  // ==========================================
+  // TAB 6: PRE-FLIGHT HEALTH CHECK
+  // ==========================================
+  async function runPreflightCheck() {
+    const btn = document.getElementById('btn-run-preflight');
+    const badge = document.getElementById('preflight-score-badge');
+    const wrap = document.getElementById('preflight-results-container');
+    const statusEl = document.getElementById('pf-overall-status');
+    const scoreEl = document.getElementById('pf-overall-score');
+    const timeEl = document.getElementById('pf-total-time');
+    const stampEl = document.getElementById('pf-timestamp');
+    const listEl = document.getElementById('preflight-checklist');
+
+    if (btn) btn.classList.add('spinning');
+    if (badge) {
+      badge.className = 'badge-status-neutral';
+      badge.textContent = 'AUDITING SYSTEM...';
+    }
+
+    try {
+      const t0 = performance.now();
+      const res = await fetch('/api/admin/preflight');
+      const duration = Math.round(performance.now() - t0);
+      const data = await res.json();
+
+      if (data.ok && data.report) {
+        const r = data.report;
+        if (wrap) wrap.style.display = 'block';
+        if (badge) {
+          badge.className = r.ok ? 'badge-status-green' : 'badge-status-amber';
+          badge.textContent = r.score;
+        }
+        if (statusEl) {
+          statusEl.textContent = r.ok ? 'PASSED (PRODUCTION READY)' : 'WARNINGS DETECTED';
+          statusEl.style.color = r.ok ? '#10b981' : '#f59e0b';
+        }
+        if (scoreEl) scoreEl.textContent = r.score;
+        if (timeEl) timeEl.textContent = `${duration} ms`;
+        if (stampEl) stampEl.textContent = new Date(r.timestamp).toLocaleTimeString();
+
+        if (listEl && Array.isArray(r.checks)) {
+          listEl.innerHTML = r.checks.map((chk: any) => {
+            const isPass = chk.status === 'pass';
+            const icon = isPass ? '✅' : chk.status === 'warn' ? '⚠️' : '❌';
+            const pillClass = isPass ? 'badge-status-green' : chk.status === 'warn' ? 'badge-status-amber' : 'badge-status-red';
+            return `
+              <div class="pf-check-item">
+                <div class="pf-item-head">
+                  <div class="pf-item-title-group">
+                    <span class="pf-check-icon">${icon}</span>
+                    <div>
+                      <span class="pf-item-category">${chk.category}</span>
+                      <h4 class="pf-item-name">${chk.name}</h4>
+                    </div>
+                  </div>
+                  <div class="pf-item-meta">
+                    <span class="pf-latency">${chk.latencyMs} ms</span>
+                    <span class="${pillClass}">${chk.status.toUpperCase()}</span>
+                  </div>
+                </div>
+                <p class="pf-item-msg">${chk.message}</p>
+              </div>
+            `;
+          }).join('');
+        }
+        showToast(`Pre-flight test completed: ${r.score}`);
+      }
+    } catch (err) {
+      console.error('Pre-flight error:', err);
+      showToast('Failed to complete pre-flight check.');
+    } finally {
+      if (btn) btn.classList.remove('spinning');
+    }
+  }
+
+  document.getElementById('btn-run-preflight')?.addEventListener('click', runPreflightCheck);
+
+  // ==========================================
+  // TAB 6: RATE LIMITING LIVE MONITOR
+  // ==========================================
+  async function fetchRateLimitData() {
+    try {
+      const res = await fetch('/api/admin/ratelimit');
+      const data = await res.json();
+      if (data.ok) {
+        renderRateLimitData(data);
+      }
+    } catch (err) {
+      console.error('Error fetching rate limit data:', err);
+    }
+  }
+
+  function renderRateLimitData(data: any) {
+    const tableBody = document.getElementById('ratelimit-table-body');
+    const logsCount = document.getElementById('ratelimit-logs-count');
+    const whiteList = document.getElementById('whitelist-tags-list');
+    const blackList = document.getElementById('blacklist-tags-list');
+
+    const logs = data.logs || [];
+    if (logsCount) logsCount.textContent = `${logs.length} Throttled`;
+
+    if (tableBody) {
+      if (logs.length === 0) {
+        tableBody.innerHTML = `<tr><td colspan="6" class="empty-td">No active throttled IPs. Traffic flowing normally.</td></tr>`;
+      } else {
+        tableBody.innerHTML = logs.map((log: any) => `
+          <tr>
+            <td class="time-col">${formatAgo(log.timestamp)}</td>
+            <td class="ip-col"><code>${log.ip}</code></td>
+            <td class="route-col"><span class="route-badge">${log.route}</span></td>
+            <td class="count-col"><strong>${log.requestsCount}</strong> / ${log.maxAllowed} req/hr</td>
+            <td class="status-col"><span class="badge-status-red">THROTTLED</span></td>
+            <td class="actions-col">
+              <button type="button" class="btn-micro-action btn-add-wl" data-ip="${log.ip}" title="Whitelist this IP">Allow</button>
+              <button type="button" class="btn-micro-action btn-add-bl" data-ip="${log.ip}" title="Blacklist this IP">Block</button>
+            </td>
+          </tr>
+        `).join('');
+
+        tableBody.querySelectorAll<HTMLButtonElement>('.btn-add-wl').forEach((btn) => {
+          btn.addEventListener('click', () => mutateRateLimit('add_whitelist', btn.dataset.ip || ''));
+        });
+        tableBody.querySelectorAll<HTMLButtonElement>('.btn-add-bl').forEach((btn) => {
+          btn.addEventListener('click', () => mutateRateLimit('add_blacklist', btn.dataset.ip || ''));
+        });
+      }
+    }
+
+    if (whiteList) {
+      const wList = data.whitelist || [];
+      if (wList.length === 0) {
+        whiteList.innerHTML = `<span class="empty-tags-note">No IPs whitelisted.</span>`;
+      } else {
+        whiteList.innerHTML = wList.map((ip: string) => `
+          <span class="ip-tag tag-white">
+            <code>${ip}</code>
+            <button type="button" class="btn-remove-tag" data-action="remove_whitelist" data-ip="${ip}" title="Remove IP">×</button>
+          </span>
+        `).join('');
+      }
+    }
+
+    if (blackList) {
+      const bList = data.blacklist || [];
+      if (bList.length === 0) {
+        blackList.innerHTML = `<span class="empty-tags-note">No IPs blacklisted.</span>`;
+      } else {
+        blackList.innerHTML = bList.map((ip: string) => `
+          <span class="ip-tag tag-black">
+            <code>${ip}</code>
+            <button type="button" class="btn-remove-tag" data-action="remove_blacklist" data-ip="${ip}" title="Remove IP">×</button>
+          </span>
+        `).join('');
+      }
+    }
+
+    document.querySelectorAll<HTMLButtonElement>('.btn-remove-tag').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const action = btn.dataset.action;
+        const ip = btn.dataset.ip;
+        if (action && ip) mutateRateLimit(action, ip);
+      });
+    });
+  }
+
+  async function mutateRateLimit(action: string, ip: string) {
+    try {
+      const res = await fetch('/api/admin/ratelimit', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ action, ip }),
+      });
+      const data = await res.json();
+      if (data.ok) {
+        renderRateLimitData(data);
+        showToast(`IP ${ip} updated (${action}).`);
+      }
+    } catch (err) {
+      console.error('Rate limit mutation error:', err);
+    }
+  }
+
+  document.getElementById('form-add-whitelist')?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const inp = document.getElementById('input-whitelist-ip') as HTMLInputElement | null;
+    const ip = inp?.value.trim();
+    if (ip) {
+      mutateRateLimit('add_whitelist', ip);
+      if (inp) inp.value = '';
+    }
+  });
+
+  document.getElementById('form-add-blacklist')?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const inp = document.getElementById('input-blacklist-ip') as HTMLInputElement | null;
+    const ip = inp?.value.trim();
+    if (ip) {
+      mutateRateLimit('add_blacklist', ip);
+      if (inp) inp.value = '';
+    }
+  });
+
+  document.getElementById('btn-refresh-ratelimit')?.addEventListener('click', fetchRateLimitData);
+
+  // Refresh All Data Button
+  document.getElementById('refresh-all-btn')?.addEventListener('click', () => {
+    const btn = document.getElementById('refresh-all-btn');
+    btn?.classList.add('spinning');
+    Promise.all([fetchAnalytics(), fetchEnquiries(), fetchNoticeConfig(), fetchCatalog(), fetchSubscribers(), fetchDiagnostics(), fetchRateLimitData()])
+      .finally(() => {
+        setTimeout(() => {
+          btn?.classList.remove('spinning');
+          showToast('All operational data refreshed.');
+        }, 500);
+      });
+  });
+
+  // Initial load
+  fetchAnalytics();
+  fetchEnquiries();
+  fetchNoticeConfig();
+  fetchRateLimitData();
+  setInterval(fetchAnalytics, 10000);
+</script>
+
+<style is:global>
+  /* ==========================================================================
+     GLOBAL ADMIN COCKPIT ARCHITECTURE (SaaS Grade)
+     ========================================================================== */
+  :root {
+    --adm-navy: #0b132b;
+    --adm-navy-light: #1c2541;
+    --adm-blue: #2563eb;
+    --adm-blue-hover: #1d4ed8;
+    --adm-bg: #f8fafc;
+    --adm-card-bg: #ffffff;
+    --adm-border: #e2e8f0;
+    --adm-border-hover: #cbd5e1;
+    --adm-text: #0f172a;
+    --adm-text-muted: #64748b;
+    --adm-text-sub: #94a3b8;
+    --adm-radius: 12px;
+    --adm-radius-sm: 8px;
+    --adm-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.05), 0 1px 2px -1px rgba(0, 0, 0, 0.05);
+    --adm-shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -2px rgba(0, 0, 0, 0.05);
+  }
+
+  .admin-shell {
+    background: var(--adm-bg);
+    min-height: 90vh;
+    font-family: var(--font-sans, 'Inter', -apple-system, BlinkMacSystemFont, sans-serif);
+    color: var(--adm-text);
+  }
+
+  /* Cockpit Command Header */
+  .cockpit-header {
+    background: var(--adm-card-bg);
+    border-bottom: 1px solid var(--adm-border);
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    backdrop-filter: blur(8px);
+    background: rgba(255, 255, 255, 0.95);
+  }
+  .cockpit-header-inner {
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 12px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .cockpit-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .brand-shield-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%);
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 2px 6px rgba(37, 99, 235, 0.25);
+  }
+  .brand-title-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .brand-title {
+    font-size: 15px;
+    font-weight: 800;
+    color: var(--adm-text);
+    letter-spacing: -0.02em;
+    font-family: var(--heading, 'Poppins', sans-serif);
+  }
+  .badge-env {
+    background: #eff6ff;
+    color: #1d4ed8;
+    border: 1px solid #bfdbfe;
+    font-size: 10px;
+    font-weight: 700;
+    padding: 1px 7px;
+    border-radius: 999px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+  .brand-breadcrumbs {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    color: var(--adm-text-muted);
+  }
+  .breadcrumb-sep {
+    color: var(--adm-text-sub);
+  }
+  .breadcrumb-active {
+    color: var(--adm-text);
+    font-weight: 600;
+  }
+
+  .cockpit-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .system-status-indicator {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 6px 12px;
+    border-radius: 999px;
+    background: #ecfdf5;
+    border: 1px solid #a7f3d0;
+    color: #047857;
+    font-size: 12px;
+    font-weight: 700;
+  }
+  .status-pulse-beacon {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #10b981;
+    box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7);
+    animation: beaconPulse 1.8s infinite;
+  }
+  @keyframes beaconPulse {
+    0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7); }
+    70% { transform: scale(1); box-shadow: 0 0 0 5px rgba(16, 185, 129, 0); }
+    100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+  }
+
+  .btn-top-action {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 12px;
+    border-radius: var(--adm-radius-sm);
+    border: 1px solid var(--adm-border);
+    background: #ffffff;
+    color: var(--adm-text);
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .btn-top-action:hover {
+    background: #f1f5f9;
+    border-color: var(--adm-border-hover);
+  }
+  .btn-top-action.highlight {
+    background: #eff6ff;
+    border-color: #bfdbfe;
+    color: #1d4ed8;
+  }
+  .btn-top-action.highlight:hover {
+    background: #dbeafe;
+  }
+  .btn-top-action.spinning svg {
+    animation: spinIcon 0.8s linear infinite;
+  }
+  @keyframes spinIcon {
+    to { transform: rotate(360deg); }
+  }
+  .btn-top-link {
+    font-size: 12.5px;
+    color: var(--adm-text-muted);
+    text-decoration: none;
+    font-weight: 600;
+    padding: 7px 10px;
+  }
+  .btn-top-link:hover {
+    color: var(--adm-blue);
+  }
+
+  /* Two-Column Workspace Layout */
+  .cockpit-workspace {
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 24px;
+    display: grid;
+    grid-template-columns: 260px 1fr;
+    gap: 24px;
+    align-items: start;
+  }
+  @media (max-width: 1024px) {
+    .cockpit-workspace {
+      grid-template-columns: 1fr;
+      padding: 16px;
+    }
+  }
+
+  /* Left Dashboard Sidebar */
+  .cockpit-sidebar {
+    background: var(--adm-card-bg);
+    border: 1px solid var(--adm-border);
+    border-radius: var(--adm-radius);
+    padding: 18px 14px;
+    position: sticky;
+    top: 76px;
+    box-shadow: var(--adm-shadow);
+  }
+  .sidebar-inner {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .nav-group-title {
+    font-size: 11px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--adm-text-sub);
+    padding: 12px 10px 6px;
+  }
+  .sidebar-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+  .nav-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 12px;
+    border-radius: var(--adm-radius-sm);
+    border: none;
+    background: transparent;
+    color: var(--adm-text-muted);
+    font-size: 13.5px;
+    font-weight: 600;
+    cursor: pointer;
+    text-align: left;
+    transition: all 0.15s ease;
+    width: 100%;
+  }
+  .nav-item:hover {
+    background: #f1f5f9;
+    color: var(--adm-text);
+  }
+  .nav-item.active {
+    background: #eff6ff;
+    color: #1d4ed8;
+    font-weight: 700;
+  }
+  .nav-icon-wrap {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: currentColor;
+  }
+  .nav-label {
+    flex: 1;
+  }
+  .live-dot-badge {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #10b981;
+    animation: beaconPulse 1.8s infinite;
+  }
+  .nav-counter-pill {
+    background: #e2e8f0;
+    color: var(--adm-text);
+    font-size: 11px;
+    font-weight: 800;
+    padding: 1px 7px;
+    border-radius: 999px;
+  }
+  .nav-item.active .nav-counter-pill {
+    background: #dbeafe;
+    color: #1e40af;
+  }
+  .nav-status-pill {
+    font-size: 10px;
+    font-weight: 800;
+    padding: 2px 6px;
+    border-radius: 4px;
+    text-transform: uppercase;
+  }
+  .nav-status-pill.green {
+    background: #dcfce7;
+    color: #15803d;
+  }
+
+  .sidebar-footer-card {
+    margin-top: 20px;
+    padding-top: 16px;
+    border-top: 1px solid var(--adm-border);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .operator-profile {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .operator-avatar {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: #0f172a;
+    color: #ffffff;
+    font-size: 11.5px;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .operator-info {
+    display: flex;
+    flex-direction: column;
+  }
+  .operator-name {
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--adm-text);
+  }
+  .operator-role {
+    font-size: 11px;
+    color: var(--adm-text-sub);
+  }
+  .sidebar-visa-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 11.5px;
+    font-weight: 600;
+    color: #4338ca;
+    background: #eef2ff;
+    padding: 6px 10px;
+    border-radius: 6px;
+    text-decoration: none;
+    border: 1px solid #e0e7ff;
+  }
+  .sidebar-visa-link:hover {
+    background: #e0e7ff;
+  }
+
+  /* Right Main Panel Content */
+  .cockpit-main {
+    min-width: 0;
+  }
+  .cockpit-panel {
+    display: none;
+  }
+  .cockpit-panel.active {
+    display: block;
+    animation: fadeInSmooth 0.2s ease-out;
+  }
+  @keyframes fadeInSmooth {
+    from { opacity: 0; transform: translateY(4px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Toast Notification */
+  .cockpit-toast {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    z-index: 100;
+    background: #0f172a;
+    color: #ffffff;
+    padding: 12px 18px;
+    border-radius: var(--adm-radius-sm);
+    box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.2);
+    animation: toastSlide 0.25s ease-out;
+  }
+  @keyframes toastSlide {
+    from { transform: translateY(12px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+  }
+  .toast-content {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 13.5px;
+    font-weight: 600;
+  }
+  .toast-icon {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: #10b981;
+    color: #ffffff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+  }
+
+  /* Shared Panel Header */
+  .panel-header-row {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+  }
+  .panel-heading {
+    font-size: 20px;
+    font-weight: 800;
+    color: var(--adm-text);
+    margin: 0 0 4px;
+    letter-spacing: -0.02em;
+    font-family: var(--heading, 'Poppins', sans-serif);
+  }
+  .panel-subtext {
+    font-size: 13.5px;
+    color: var(--adm-text-muted);
+    margin: 0;
+  }
+
+  /* Buttons */
+  .btn-primary-action {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 16px;
+    border-radius: var(--adm-radius-sm);
+    background: var(--adm-text);
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 700;
+    border: none;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+    text-decoration: none;
+  }
+  .btn-primary-action:hover {
+    background: #1e293b;
+    transform: translateY(-1px);
+  }
+  .btn-primary-action.full-width {
+    width: 100%;
+    justify-content: center;
+  }
+  .btn-secondary-action {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 14px;
+    border-radius: var(--adm-radius-sm);
+    background: #ffffff;
+    border: 1px solid var(--adm-border);
+    color: var(--adm-text);
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+    transition: all 0.15s ease;
+  }
+  .btn-secondary-action:hover {
+    background: #f1f5f9;
+  }
+  .btn-secondary-action.sm {
+    padding: 6px 12px;
+    font-size: 12px;
+  }
+  .btn-secondary-action.full-width {
+    width: 100%;
+    justify-content: center;
+  }
+  .btn-danger-action {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 14px;
+    border-radius: var(--adm-radius-sm);
+    background: #fef2f2;
+    border: 1px solid #fecaca;
+    color: #b91c1c;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .btn-danger-action:hover {
+    background: #fee2e2;
+  }
+
+  /* Shared Content Box */
+  .content-box {
+    background: var(--adm-card-bg);
+    border: 1px solid var(--adm-border);
+    border-radius: var(--adm-radius);
+    padding: 20px 22px;
+    box-shadow: var(--adm-shadow);
+    margin-bottom: 20px;
+  }
+  .box-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+  .box-title {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--adm-text);
+    margin: 0 0 2px;
+  }
+  .box-subtitle {
+    font-size: 13.5px;
+    font-weight: 700;
+    color: var(--adm-text);
+    margin: 0 0 2px;
+  }
+  .box-desc {
+    font-size: 12.5px;
+    color: var(--adm-text-muted);
+    margin: 0;
+  }
+  .badge-accent {
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: #eff6ff;
+    color: #1d4ed8;
+  }
+  .box-divider {
+    height: 1px;
+    background: var(--adm-border);
+    margin: 18px 0;
+  }
+
+  /* TAB 1: KPI CARDS */
+  .kpi-hero-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 16px;
+    margin-bottom: 22px;
+  }
+  .kpi-card {
+    background: var(--adm-card-bg);
+    border: 1px solid var(--adm-border);
+    border-radius: var(--adm-radius);
+    padding: 18px 20px;
+    box-shadow: var(--adm-shadow);
+  }
+  .kpi-card.kpi-live {
+    border-color: #86efac;
+    background: linear-gradient(180deg, #f0fdf4 0%, #ffffff 100%);
+  }
+  .kpi-card.kpi-conversions {
+    border-color: #93c5fd;
+    background: linear-gradient(180deg, #eff6ff 0%, #ffffff 100%);
+  }
+  .kpi-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 8px;
+  }
+  .kpi-label {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--adm-text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+  .live-dot-pulse {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #22c55e;
+    animation: beaconPulse 1.8s infinite;
+  }
+  .kpi-icon-pill {
+    font-size: 15px;
+  }
+  .kpi-main {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 4px;
+  }
+  .kpi-number {
+    font-size: 32px;
+    font-weight: 800;
+    color: var(--adm-text);
+    font-family: var(--heading, 'Poppins', sans-serif);
+    line-height: 1;
+  }
+  .kpi-trend {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    font-size: 11px;
+    font-weight: 700;
+  }
+  .kpi-trend.positive {
+    color: #15803d;
+  }
+  .kpi-badge-neutral {
+    font-size: 11px;
+    color: var(--adm-text-muted);
+    background: #f1f5f9;
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-weight: 600;
+  }
+  .kpi-badge-safe {
+    font-size: 10px;
+    color: #0369a1;
+    background: #e0f2fe;
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-weight: 700;
+  }
+  .kpi-sub {
+    font-size: 12px;
+    color: var(--adm-text-sub);
+  }
+
+  /* Analytics Split */
+  .analytics-split-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    margin-bottom: 20px;
+  }
+  @media (max-width: 900px) {
+    .analytics-split-layout {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .ranked-routes-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .ranked-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px 12px;
+    background: #f8fafc;
+    border: 1px solid #f1f5f9;
+    border-radius: var(--adm-radius-sm);
+    font-size: 13px;
+  }
+  .route-badge {
+    font-family: monospace;
+    font-weight: 700;
+    color: #1e3a8a;
+    background: #dbeafe;
+    padding: 3px 8px;
+    border-radius: 6px;
+    font-size: 12px;
+  }
+  .page-path-text {
+    font-family: monospace;
+    font-size: 12px;
+    color: var(--adm-text);
+  }
+  .rank-count {
+    font-size: 12px;
+    color: var(--adm-text-muted);
+    font-weight: 600;
+  }
+  .rank-count.highlight {
+    color: #15803d;
+    font-weight: 700;
+  }
+
+  .device-bars-container {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .device-bar-item {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+  .device-meta {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12.5px;
+  }
+  .bar-track {
+    height: 7px;
+    background: #f1f5f9;
+    border-radius: 999px;
+    overflow: hidden;
+  }
+  .bar-fill {
+    height: 100%;
+    background: #3b82f6;
+    border-radius: 999px;
+  }
+
+  /* Activity Feed */
+  .feed-head-wrap {
+    flex-wrap: wrap;
+  }
+  .feed-filter-bar {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .feed-chip {
+    padding: 5px 12px;
+    border-radius: 999px;
+    border: 1px solid var(--adm-border);
+    background: #ffffff;
+    color: var(--adm-text-muted);
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .feed-chip.active {
+    background: var(--adm-text);
+    border-color: var(--adm-text);
+    color: #ffffff;
+  }
+  .activity-feed-scroll {
+    max-height: 480px;
+    overflow-y: auto;
+  }
+  .activity-feed-stream {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .stream-event-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 10px 14px;
+    background: #f8fafc;
+    border: 1px solid var(--adm-border);
+    border-radius: var(--adm-radius-sm);
+  }
+  .stream-time-cell {
+    min-width: 90px;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+  .event-time {
+    font-size: 11px;
+    color: var(--adm-text-muted);
+    font-weight: 600;
+  }
+  .type-pill {
+    font-size: 9.5px;
+    font-weight: 800;
+    padding: 2px 6px;
+    border-radius: 4px;
+    letter-spacing: 0.05em;
+    display: inline-block;
+  }
+  .badge-pv { background: #e2e8f0; color: #334155; }
+  .badge-search { background: #dbeafe; color: #1e40af; }
+  .badge-affiliate { background: #dcfce7; color: #15803d; }
+  .badge-enquiry { background: #fef3c7; color: #b45309; }
+  .stream-main-cell {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+  .event-title {
+    font-size: 13px;
+    color: var(--adm-text);
+  }
+  .event-meta-line {
+    display: flex;
+    gap: 12px;
+    font-size: 11.5px;
+    color: var(--adm-text-muted);
+    flex-wrap: wrap;
+  }
+
+  /* TAB 2: ENQUIRIES DESK */
+  .leads-summary-strip {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 12px;
+    margin-bottom: 20px;
+  }
+  .lead-stat-pill {
+    background: var(--adm-card-bg);
+    border: 1px solid var(--adm-border);
+    border-radius: var(--adm-radius-sm);
+    padding: 12px 16px;
+    display: flex;
+    flex-direction: column;
+    box-shadow: var(--adm-shadow);
+  }
+  .lead-stat-pill.highlight-blue { border-left: 3px solid #3b82f6; }
+  .lead-stat-pill.highlight-amber { border-left: 3px solid #f59e0b; }
+  .lead-stat-pill.highlight-purple { border-left: 3px solid #8b5cf6; }
+  .lead-stat-pill.highlight-emerald { border-left: 3px solid #10b981; }
+  .stat-count {
+    font-size: 22px;
+    font-weight: 800;
+    color: var(--adm-text);
+    line-height: 1.1;
+    font-family: var(--heading, 'Poppins', sans-serif);
+  }
+  .stat-name {
+    font-size: 11.5px;
+    color: var(--adm-text-muted);
+    font-weight: 600;
+  }
+
+  .form-drawer {
+    border-left: 4px solid var(--adm-blue);
+  }
+  .form-drawer-head h3 {
+    margin: 0 0 2px;
+    font-size: 16px;
+  }
+  .form-drawer-head p {
+    font-size: 12.5px;
+    color: var(--adm-text-muted);
+    margin: 0 0 16px;
+  }
+  .admin-input-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+  }
+  .admin-input-grid .full {
+    grid-column: 1 / -1;
+  }
+  .input-cell {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+  .input-cell label {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--adm-text);
+  }
+  .input-cell input,
+  .input-cell textarea {
+    padding: 8px 12px;
+    border: 1px solid var(--adm-border);
+    border-radius: var(--adm-radius-sm);
+    font-size: 13px;
+    color: var(--adm-text);
+  }
+  .form-btn-bar {
+    display: flex;
+    gap: 10px;
+  }
+
+  .toolbar-strip {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    margin-bottom: 18px;
+    flex-wrap: wrap;
+  }
+  .status-chip-row {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .filter-chip {
+    padding: 6px 12px;
+    border-radius: 999px;
+    border: 1px solid var(--adm-border);
+    background: #ffffff;
+    color: var(--adm-text-muted);
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .filter-chip.active {
+    background: var(--adm-text);
+    border-color: var(--adm-text);
+    color: #ffffff;
+  }
+  .search-input-wrap {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: #ffffff;
+    border: 1px solid var(--adm-border);
+    border-radius: var(--adm-radius-sm);
+    padding: 6px 12px;
+    color: var(--adm-text-muted);
+  }
+  .search-input-wrap.wide {
+    flex: 1;
+    max-width: 480px;
+  }
+  .search-input-wrap input {
+    border: none;
+    outline: none;
+    font-size: 13px;
+    color: var(--adm-text);
+    width: 220px;
+  }
+  .search-input-wrap.wide input {
+    width: 100%;
+  }
+
+  /* Lead Cards */
+  .enquiry-cards-stream {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .lead-card {
+    background: var(--adm-card-bg);
+    border: 1px solid var(--adm-border);
+    border-radius: var(--adm-radius);
+    padding: 18px 20px;
+    box-shadow: var(--adm-shadow);
+  }
+  .lead-card.status-border-new { border-left: 4px solid #3b82f6; }
+  .lead-card.status-border-contacted { border-left: 4px solid #f59e0b; }
+  .lead-card.status-border-quoted { border-left: 4px solid #8b5cf6; }
+  .lead-card.status-border-booked { border-left: 4px solid #10b981; }
+  .lead-card.status-border-archived { border-left: 4px solid #94a3b8; opacity: 0.8; }
+
+  .lead-card-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 14px;
+    margin-bottom: 12px;
+    flex-wrap: wrap;
+  }
+  .lead-user-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+  }
+  .lead-avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #1e40af 0%, #3b82f6 100%);
+    color: #ffffff;
+    font-weight: 800;
+    font-size: 13px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .lead-title-bar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 4px;
+  }
+  .lead-name {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--adm-text);
+    margin: 0;
+  }
+  .lead-id-tag {
+    font-family: monospace;
+    font-weight: 700;
+    font-size: 11px;
+    background: #eff6ff;
+    color: #1e40af;
+    padding: 1px 6px;
+    border-radius: 4px;
+  }
+  .lead-contacts {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 12.5px;
+    flex-wrap: wrap;
+  }
+  .contact-pill {
+    color: var(--adm-blue);
+    text-decoration: none;
+    font-weight: 500;
+  }
+  .origin-pill {
+    background: #f1f5f9;
+    padding: 2px 7px;
+    border-radius: 4px;
+    font-size: 11.5px;
+    color: var(--adm-text-muted);
+  }
+  .lead-time {
+    font-size: 11.5px;
+    color: var(--adm-text-sub);
+  }
+
+  .status-dropdown {
+    padding: 5px 10px;
+    border-radius: var(--adm-radius-sm);
+    font-size: 12px;
+    font-weight: 700;
+    border: 1px solid var(--adm-border);
+    cursor: pointer;
+    background: #ffffff;
+  }
+  .status-dropdown.status-new { color: #1e40af; background: #eff6ff; border-color: #bfdbfe; }
+  .status-dropdown.status-contacted { color: #b45309; background: #fef3c7; border-color: #fde68a; }
+  .status-dropdown.status-quoted { color: #6b21a8; background: #f5f3ff; border-color: #e9d5ff; }
+  .status-dropdown.status-booked { color: #047857; background: #ecfdf5; border-color: #a7f3d0; }
+  .status-dropdown.status-archived { color: #64748b; background: #f8fafc; border-color: #e2e8f0; }
+
+  .lead-card-body {
+    background: #f8fafc;
+    border-radius: var(--adm-radius-sm);
+    padding: 12px 16px;
+    margin-bottom: 12px;
+  }
+  .trip-destination-pill {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 8px;
+  }
+  .dest-icon {
+    font-size: 18px;
+  }
+  .dest-eyebrow {
+    display: block;
+    font-size: 10.5px;
+    text-transform: uppercase;
+    font-weight: 700;
+    color: var(--adm-text-muted);
+    letter-spacing: 0.04em;
+  }
+  .dest-title {
+    font-size: 14.5px;
+    color: #1e3a8a;
+  }
+  .trip-notes-quote {
+    display: flex;
+    gap: 6px;
+    font-size: 13px;
+    color: var(--adm-text-muted);
+    line-height: 1.45;
+  }
+  .quote-mark {
+    font-size: 20px;
+    color: #94a3b8;
+    line-height: 1;
+  }
+  .quote-text {
+    margin: 0;
+  }
+
+  .lead-card-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .foot-assist-label {
+    font-size: 12px;
+    color: var(--adm-text-muted);
+    font-weight: 600;
+  }
+  .foot-actions-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .btn-whatsapp-action {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 14px;
+    border-radius: var(--adm-radius-sm);
+    background: #25d366;
+    color: #ffffff;
+    font-size: 12.5px;
+    font-weight: 700;
+    text-decoration: none;
+    box-shadow: 0 1px 3px rgba(37, 211, 102, 0.3);
+    transition: all 0.15s ease;
+  }
+  .btn-whatsapp-action:hover {
+    background: #20ba5a;
+    transform: translateY(-1px);
+  }
+  .btn-email-action {
+    display: inline-flex;
+    align-items: center;
+    padding: 6px 12px;
+    border-radius: var(--adm-radius-sm);
+    border: 1px solid var(--adm-border);
+    background: #ffffff;
+    color: var(--adm-text);
+    font-size: 12px;
+    font-weight: 600;
+    text-decoration: none;
+  }
+  .btn-email-action:hover {
+    background: #f1f5f9;
+  }
+
+  /* TAB 3: NOTICE MANAGER */
+  .notice-editor-layout {
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    gap: 20px;
+  }
+  @media (max-width: 960px) {
+    .notice-editor-layout { grid-template-columns: 1fr; }
+  }
+  .simulator-stage {
+    background: #0f172a;
+    border-radius: var(--adm-radius);
+    overflow: hidden;
+    margin: 16px 0;
+    box-shadow: var(--adm-shadow-md);
+  }
+  .mock-browser-header {
+    background: #1e293b;
+    padding: 8px 12px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .dots {
+    display: flex;
+    gap: 5px;
+  }
+  .dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+  }
+  .dot.red { background: #ef4444; }
+  .dot.yellow { background: #f59e0b; }
+  .dot.green { background: #10b981; }
+  .mock-url {
+    background: #0f172a;
+    color: #94a3b8;
+    font-size: 11px;
+    font-family: monospace;
+    padding: 2px 12px;
+    border-radius: 4px;
+    width: 140px;
+    text-align: center;
+  }
+  .mock-banner-canvas {
+    padding: 24px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 80px;
+  }
+  .mock-ticker-bar {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #ffffff;
+    font-size: 13px;
+    text-align: center;
+  }
+  .mock-badge-pill {
+    background: #3b82f6;
+    color: #ffffff;
+    font-size: 11px;
+    font-weight: 800;
+    padding: 3px 8px;
+    border-radius: 999px;
+    text-transform: uppercase;
+  }
+  .mock-disabled-state {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #94a3b8;
+    font-size: 13px;
+  }
+  .simulator-features {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .sim-feature-item {
+    display: flex;
+    gap: 12px;
+    font-size: 12.5px;
+  }
+  .feature-icon {
+    font-size: 18px;
+  }
+  .sim-feature-item strong {
+    display: block;
+    color: var(--adm-text);
+  }
+  .sim-feature-item p {
+    margin: 2px 0 0;
+    color: var(--adm-text-muted);
+  }
+
+  .notice-form-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .toggle-control-box {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--adm-border);
+  }
+  .toggle-text strong {
+    display: block;
+    font-size: 13.5px;
+    color: var(--adm-text);
+  }
+  .toggle-text p {
+    font-size: 11.5px;
+    color: var(--adm-text-muted);
+    margin: 2px 0 0;
+  }
+  .switch-ios {
+    position: relative;
+    display: inline-block;
+    width: 44px;
+    height: 24px;
+  }
+  .switch-ios input { opacity: 0; width: 0; height: 0; }
+  .slider-ios {
+    position: absolute;
+    cursor: pointer;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background-color: #cbd5e1;
+    transition: 0.25s;
+    border-radius: 24px;
+  }
+  .slider-ios:before {
+    position: absolute;
+    content: "";
+    height: 18px; width: 18px;
+    left: 3px; bottom: 3px;
+    background: white;
+    transition: 0.25s;
+    border-radius: 50%;
+  }
+  input:checked + .slider-ios { background-color: #10b981; }
+  input:checked + .slider-ios:before { transform: translateX(20px); }
+
+  .form-cell {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+  .form-cell label {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--adm-text);
+  }
+  .form-cell input,
+  .form-cell textarea {
+    padding: 8px 12px;
+    border: 1px solid var(--adm-border);
+    border-radius: var(--adm-radius-sm);
+    font-size: 13px;
+    color: var(--adm-text);
+  }
+  .form-hint {
+    font-size: 11px;
+    color: var(--adm-text-sub);
+  }
+  .form-row-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+  .form-action-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 6px;
+  }
+  .saved-indicator {
+    font-size: 12.5px;
+    color: #16a34a;
+    font-weight: 700;
+  }
+
+  /* TAB 4: CATALOG CMS */
+  .catalog-badge-total {
+    font-size: 12px;
+    font-weight: 700;
+    background: #e0f2fe;
+    color: #0369a1;
+    padding: 6px 12px;
+    border-radius: 999px;
+  }
+  .catalog-card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 20px;
+  }
+  .catalog-item-card {
+    background: var(--adm-card-bg);
+    border: 1px solid var(--adm-border);
+    border-radius: var(--adm-radius);
+    overflow: hidden;
+    box-shadow: var(--adm-shadow);
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+  .catalog-item-card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--adm-shadow-md);
+  }
+  .catalog-image-header {
+    position: relative;
+    height: 180px;
+  }
+  .catalog-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .catalog-badge-overlay {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    right: 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .catalog-badge-pill {
+    background: #f59e0b;
+    color: #ffffff;
+    font-size: 10.5px;
+    font-weight: 800;
+    padding: 3px 8px;
+    border-radius: 6px;
+    text-transform: uppercase;
+  }
+  .catalog-tier-pill {
+    background: rgba(15, 23, 42, 0.85);
+    color: #ffffff;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 3px 8px;
+    border-radius: 6px;
+    backdrop-filter: blur(4px);
+  }
+  .catalog-details {
+    padding: 16px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .catalog-meta {
+    display: flex;
+    justify-content: space-between;
+    font-size: 11.5px;
+    color: var(--adm-text-muted);
+    font-weight: 600;
+  }
+  .catalog-title {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--adm-text);
+    margin: 0;
+  }
+  .catalog-pricing-strip {
+    display: flex;
+    align-items: baseline;
+    gap: 14px;
+    padding: 8px 0;
+    border-top: 1px solid #f1f5f9;
+    border-bottom: 1px solid #f1f5f9;
+    margin: 4px 0;
+  }
+  .price-box {
+    display: flex;
+    align-items: baseline;
+    gap: 2px;
+  }
+  .price-box .curr-symbol { font-size: 13px; font-weight: 700; }
+  .price-box.usd .curr-val { font-size: 18px; font-weight: 800; color: var(--adm-text); }
+  .price-box.inr .curr-val { font-size: 15px; font-weight: 800; color: #047857; }
+  .price-box .curr-code { font-size: 11px; color: var(--adm-text-muted); margin-left: 2px; }
+  .catalog-inclusions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    margin-top: 4px;
+  }
+  .inclusion-tag {
+    background: #f8fafc;
+    border: 1px solid var(--adm-border);
+    padding: 2px 7px;
+    border-radius: 4px;
+    font-size: 11px;
+    color: var(--adm-text);
+  }
+  .catalog-card-footer {
+    padding: 10px 16px;
+    background: #f8fafc;
+    border-top: 1px solid var(--adm-border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .active-dot-status {
+    font-size: 11px;
+    font-weight: 700;
+    color: #15803d;
+  }
+
+  /* TAB 5: SUBSCRIBERS */
+  .add-sub-box {
+    padding: 16px 20px;
+  }
+  .inline-sub-form {
+    display: flex;
+    align-items: flex-end;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .sub-input-cell {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    flex: 1;
+    min-width: 200px;
+  }
+  .sub-input-cell label {
+    font-size: 12px;
+    font-weight: 700;
+  }
+  .sub-input-cell input {
+    padding: 8px 12px;
+    border: 1px solid var(--adm-border);
+    border-radius: var(--adm-radius-sm);
+    font-size: 13px;
+  }
+  .table-card {
+    padding: 0;
+    overflow: hidden;
+  }
+  .modern-data-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+    text-align: left;
+  }
+  .modern-data-table th {
+    background: #f8fafc;
+    padding: 12px 18px;
+    font-weight: 700;
+    color: var(--adm-text-muted);
+    font-size: 11.5px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    border-bottom: 1px solid var(--adm-border);
+  }
+  .modern-data-table td {
+    padding: 12px 18px;
+    border-bottom: 1px solid #f1f5f9;
+  }
+  .subscriber-email-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .sub-avatar-mini {
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: #eff6ff;
+    color: #1d4ed8;
+    font-size: 11px;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .sub-email {
+    font-family: monospace;
+    font-size: 12.5px;
+    color: var(--adm-text);
+  }
+  .source-pill {
+    background: #f1f5f9;
+    padding: 3px 8px;
+    border-radius: 4px;
+    font-size: 11.5px;
+    color: var(--adm-text-muted);
+  }
+  .date-text {
+    font-size: 12px;
+    color: var(--adm-text-sub);
+  }
+
+  /* TAB 6: DIAGNOSTICS */
+  .panel-actions-group {
+    display: flex;
+    gap: 8px;
+  }
+  .diag-cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 18px;
+  }
+  .diag-item-card {
+    background: var(--adm-card-bg);
+    border: 1px solid var(--adm-border);
+    border-radius: var(--adm-radius);
+    padding: 18px 20px;
+    box-shadow: var(--adm-shadow);
+    display: flex;
+    flex-direction: column;
+  }
+  .diag-item-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 8px;
+  }
+  .diag-item-title-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .diag-icon { font-size: 16px; }
+  .diag-item-head h4 {
+    margin: 0;
+    font-size: 14.5px;
+    font-weight: 700;
+    color: var(--adm-text);
+  }
+  .badge-status-green {
+    font-size: 10.5px;
+    font-weight: 800;
+    padding: 3px 8px;
+    border-radius: 999px;
+    background: #dcfce7;
+    color: #15803d;
+  }
+  .badge-status-gray {
+    font-size: 10.5px;
+    font-weight: 800;
+    padding: 3px 8px;
+    border-radius: 999px;
+    background: #f1f5f9;
+    color: #64748b;
+  }
+  .badge-status-neutral {
+    font-size: 10.5px;
+    font-weight: 800;
+    padding: 3px 8px;
+    border-radius: 999px;
+    background: #fef3c7;
+    color: #b45309;
+  }
+  .diag-item-desc {
+    color: var(--adm-text-muted);
+    font-size: 12.5px;
+    margin: 0 0 14px;
+    line-height: 1.45;
+  }
+  .diag-specs {
+    margin-top: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    padding-top: 12px;
+    border-top: 1px solid #f1f5f9;
+    font-size: 12px;
+  }
+  .spec-line {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .spec-line span { color: var(--adm-text-muted); }
+  .spec-line code {
+    background: #f1f5f9;
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-size: 11px;
+  }
+
+  /* TAB 7: PORTALS */
+  .portals-card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 18px;
+  }
+  .portal-card {
+    background: var(--adm-card-bg);
+    border: 1px solid var(--adm-border);
+    border-radius: var(--adm-radius);
+    padding: 20px;
+    box-shadow: var(--adm-shadow);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 14px;
+  }
+  .portal-card.highlight-visa {
+    border-color: #93c5fd;
+    background: linear-gradient(180deg, #eff6ff 0%, #ffffff 100%);
+  }
+  .portal-icon-box {
+    width: 42px;
+    height: 42px;
+    border-radius: 10px;
+    background: #eff6ff;
+    color: #2563eb;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .portal-icon-box.blue { background: #e0f2fe; color: #0284c7; }
+  .portal-icon-box.navy { background: #e0e7ff; color: #3730a3; }
+  .portal-icon-box.black { background: #f1f5f9; color: #0f172a; }
+  .portal-info h3 {
+    font-size: 15px;
+    font-weight: 700;
+    margin: 0 0 6px;
+  }
+  .portal-info p {
+    font-size: 12.5px;
+    color: var(--adm-text-muted);
+    margin: 0 0 12px;
+    line-height: 1.45;
+  }
+  .portal-tags {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .portal-tag {
+    background: #f1f5f9;
+    padding: 2px 7px;
+    border-radius: 4px;
+    font-size: 11px;
+    color: var(--adm-text-muted);
+    font-weight: 600;
+  }
+
+  /* Loading & Empty States */
+  .loading-state-pulse {
+    text-align: center;
+    padding: 24px;
+    color: var(--adm-text-sub);
+    font-size: 12.5px;
+  }
+  .empty-state-card {
+    text-align: center;
+    padding: 24px;
+    color: var(--adm-text-sub);
+    font-size: 12.5px;
+    background: #f8fafc;
+    border-radius: var(--adm-radius-sm);
+  }
+
+  /* ==========================================
+     QUOTING CALCULATOR DRAWER & PROPOSAL ENGINE
+     ========================================== */
+  .quote-drawer-card {
+    background: #ffffff;
+    border: 1px solid #bfdbfe;
+    box-shadow: 0 10px 30px rgba(37, 99, 235, 0.08);
+    border-radius: var(--adm-radius-md);
+    margin-bottom: 24px;
+    animation: fadeInSlide 0.25s ease-out;
+  }
+  @keyframes fadeInSlide {
+    from { opacity: 0; transform: translateY(-8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .drawer-header-row {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 20px 24px;
+    border-bottom: 1px solid var(--adm-border);
+  }
+  .drawer-badge {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--adm-blue);
+    background: #eff6ff;
+    padding: 3px 10px;
+    border-radius: 9999px;
+    margin-bottom: 6px;
+  }
+  .drawer-title {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--adm-navy);
+    margin: 0 0 4px;
+  }
+  .drawer-desc {
+    font-size: 13px;
+    color: var(--adm-text-sub);
+    margin: 0;
+  }
+  .btn-icon-close {
+    background: #f1f5f9;
+    border: none;
+    border-radius: 50%;
+    width: 28px;
+    height: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    color: var(--adm-text-muted);
+    cursor: pointer;
+    transition: background 0.15s, color 0.15s;
+  }
+  .btn-icon-close:hover {
+    background: #e2e8f0;
+    color: var(--adm-navy);
+  }
+  .quote-calculator-grid {
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 24px;
+    padding: 24px;
+  }
+  .quote-inputs-column {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+  .quote-field-group {
+    background: #f8fafc;
+    border: 1px solid var(--adm-border);
+    border-radius: var(--adm-radius-sm);
+    padding: 16px;
+  }
+  .group-title {
+    display: block;
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--adm-text-muted);
+    margin-bottom: 12px;
+  }
+  .grid-2-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 12px;
+  }
+  .grid-2-col:last-child {
+    margin-bottom: 0;
+  }
+  .admin-input-cell {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+  .admin-input-cell label {
+    font-size: 11.5px;
+    font-weight: 600;
+    color: var(--adm-text-sub);
+  }
+  .admin-input-cell input,
+  .admin-input-cell select {
+    background: #ffffff;
+    border: 1px solid var(--adm-border);
+    border-radius: var(--adm-radius-sm);
+    padding: 8px 12px;
+    font-size: 13px;
+    color: var(--adm-navy);
+    outline: none;
+    transition: border-color 0.15s;
+  }
+  .admin-input-cell input:focus,
+  .admin-input-cell select:focus {
+    border-color: var(--adm-blue);
+  }
+  .markup-slider-cell {
+    background: #eff6ff;
+    border: 1px solid #bfdbfe;
+    border-radius: var(--adm-radius-sm);
+    padding: 12px 14px;
+    margin-top: 10px;
+  }
+  .slider-header-row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    font-weight: 600;
+    color: #1e40af;
+    margin-bottom: 8px;
+  }
+  .markup-slider-cell input[type="range"] {
+    width: 100%;
+    accent-color: var(--adm-blue);
+    cursor: pointer;
+  }
+  .quote-results-column {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+  .quote-breakdown-card {
+    background: #f8fafc;
+    border: 1px solid var(--adm-border);
+    border-radius: var(--adm-radius-sm);
+    padding: 18px;
+  }
+  .card-eyebrow {
+    font-size: 11.5px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--adm-text-muted);
+    margin-bottom: 14px;
+  }
+  .breakdown-lines-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .b-row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12.5px;
+    color: var(--adm-text-sub);
+  }
+  .b-row strong {
+    color: var(--adm-navy);
+  }
+  .b-row.highlight-profit {
+    color: #059669;
+    font-weight: 600;
+    background: #ecfdf5;
+    padding: 4px 8px;
+    border-radius: 4px;
+  }
+  .b-row.highlight-profit strong {
+    color: #059669;
+  }
+  .b-divider {
+    height: 1px;
+    background: var(--adm-border);
+    margin: 6px 0;
+  }
+  .b-total-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 4px;
+  }
+  .total-label span {
+    display: block;
+    font-size: 13.5px;
+    font-weight: 700;
+    color: var(--adm-navy);
+  }
+  .total-label small {
+    font-size: 11px;
+    color: var(--adm-text-muted);
+  }
+  .total-amount {
+    font-size: 22px;
+    font-weight: 800;
+    color: var(--adm-blue);
+  }
+  .b-per-pax-row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    color: var(--adm-text-sub);
+    padding-top: 4px;
+    border-top: 1px dashed var(--adm-border);
+    margin-top: 4px;
+  }
+  .whatsapp-output-card {
+    background: #ffffff;
+    border: 1px solid var(--adm-border);
+    border-radius: var(--adm-radius-sm);
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .whatsapp-preview-box {
+    width: 100%;
+    background: #f8fafc;
+    border: 1px solid var(--adm-border);
+    border-radius: var(--adm-radius-sm);
+    padding: 12px;
+    font-family: monospace;
+    font-size: 11.5px;
+    line-height: 1.5;
+    color: var(--adm-navy);
+    resize: vertical;
+    outline: none;
+  }
+  .quote-actions-row {
+    display: flex;
+    gap: 10px;
+  }
+  .btn-copy-proposal {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: #f1f5f9;
+    color: var(--adm-navy);
+    font-size: 12px;
+    font-weight: 600;
+    padding: 9px 14px;
+    border-radius: var(--adm-radius-sm);
+    border: 1px solid var(--adm-border);
+    cursor: pointer;
+    transition: background 0.15s;
+  }
+  .btn-copy-proposal:hover {
+    background: #e2e8f0;
+  }
+  .btn-send-whatsapp {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: #25d366;
+    color: #ffffff !important;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 9px 16px;
+    border-radius: var(--adm-radius-sm);
+    text-decoration: none;
+    transition: background 0.15s;
+    flex: 1;
+    justify-content: center;
+  }
+  .btn-send-whatsapp:hover {
+    background: #1eb856;
+  }
+  .btn-quote-action {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    background: #eff6ff;
+    color: var(--adm-blue);
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 7px 12px;
+    border-radius: var(--adm-radius-sm);
+    border: 1px solid #bfdbfe;
+    cursor: pointer;
+    transition: background 0.15s, border-color 0.15s;
+  }
+  .btn-quote-action:hover {
+    background: #dbeafe;
+    border-color: #93c5fd;
+  }
+
+  /* ==========================================
+     PRE-FLIGHT HEALTH CHECK
+     ========================================== */
+  .preflight-box {
+    margin-top: 24px;
+  }
+  .preflight-badge-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 6px;
+  }
+  .preflight-results-wrap {
+    margin-top: 20px;
+    border-top: 1px solid var(--adm-border);
+    padding-top: 18px;
+  }
+  .preflight-metrics-summary {
+    display: flex;
+    gap: 20px;
+    background: #f8fafc;
+    border: 1px solid var(--adm-border);
+    border-radius: var(--adm-radius-sm);
+    padding: 12px 18px;
+    margin-bottom: 16px;
+    flex-wrap: wrap;
+  }
+  .pf-stat {
+    display: flex;
+    gap: 6px;
+    font-size: 12.5px;
+  }
+  .pf-stat-label {
+    color: var(--adm-text-sub);
+  }
+  .pf-stat strong {
+    color: var(--adm-navy);
+  }
+  .preflight-checklist-items {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .pf-check-item {
+    background: #ffffff;
+    border: 1px solid var(--adm-border);
+    border-radius: var(--adm-radius-sm);
+    padding: 14px 16px;
+    transition: border-color 0.15s;
+  }
+  .pf-check-item:hover {
+    border-color: #cbd5e1;
+  }
+  .pf-item-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 6px;
+  }
+  .pf-item-title-group {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .pf-check-icon {
+    font-size: 16px;
+    flex-shrink: 0;
+  }
+  .pf-item-category {
+    display: block;
+    font-size: 10.5px;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: var(--adm-text-muted);
+  }
+  .pf-item-name {
+    font-size: 13.5px;
+    font-weight: 700;
+    color: var(--adm-navy);
+    margin: 0;
+  }
+  .pf-item-meta {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .pf-latency {
+    font-size: 11.5px;
+    font-family: monospace;
+    color: var(--adm-text-muted);
+    background: #f1f5f9;
+    padding: 2px 6px;
+    border-radius: 4px;
+  }
+  .pf-item-msg {
+    margin: 0 0 0 26px;
+    font-size: 12.5px;
+    color: var(--adm-text-sub);
+  }
+
+  /* ==========================================
+     RATE LIMITING MONITOR & IP FILTER CONTROL
+     ========================================== */
+  .ratelimit-box {
+    margin-top: 24px;
+  }
+  .ratelimit-split-grid {
+    display: grid;
+    grid-template-columns: 1.25fr 0.75fr;
+    gap: 24px;
+    margin-top: 18px;
+  }
+  .ratelimit-logs-pane {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .pane-subtitle-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .pane-subheading {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--adm-navy);
+    margin: 0;
+  }
+  .badge-count-pill {
+    font-size: 11px;
+    font-weight: 700;
+    background: #fee2e2;
+    color: #b91c1c;
+    padding: 2px 8px;
+    border-radius: 9999px;
+  }
+  .table-responsive-wrapper {
+    overflow-x: auto;
+    border: 1px solid var(--adm-border);
+    border-radius: var(--adm-radius-sm);
+  }
+  .ratelimit-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12px;
+    text-align: left;
+  }
+  .ratelimit-table th {
+    background: #f8fafc;
+    padding: 10px 12px;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--adm-text-muted);
+    border-bottom: 1px solid var(--adm-border);
+    text-transform: uppercase;
+  }
+  .ratelimit-table td {
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--adm-border);
+    color: var(--adm-navy);
+  }
+  .ratelimit-table tr:last-child td {
+    border-bottom: none;
+  }
+  .route-badge {
+    background: #f1f5f9;
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-family: monospace;
+    font-size: 11px;
+    color: var(--adm-navy);
+  }
+  .btn-micro-action {
+    background: #f1f5f9;
+    border: 1px solid var(--adm-border);
+    border-radius: 4px;
+    padding: 2px 7px;
+    font-size: 10.5px;
+    font-weight: 600;
+    cursor: pointer;
+    margin-right: 4px;
+    transition: background 0.15s;
+  }
+  .btn-micro-action:hover {
+    background: #e2e8f0;
+  }
+  .btn-micro-action.btn-add-wl:hover {
+    background: #dcfce7;
+    color: #15803d;
+    border-color: #86efac;
+  }
+  .btn-micro-action.btn-add-bl:hover {
+    background: #fee2e2;
+    color: #b91c1c;
+    border-color: #fca5a5;
+  }
+  .empty-td, .loading-td {
+    text-align: center;
+    padding: 24px;
+    color: var(--adm-text-sub);
+  }
+  .ratelimit-controls-pane {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .ip-manager-card {
+    background: #f8fafc;
+    border: 1px solid var(--adm-border);
+    border-radius: var(--adm-radius-sm);
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .ip-title {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--adm-navy);
+    margin: 0 0 2px;
+  }
+  .ip-desc {
+    font-size: 11px;
+    color: var(--adm-text-sub);
+    margin: 0;
+  }
+  .ip-add-row {
+    display: flex;
+    gap: 8px;
+  }
+  .ip-add-row input {
+    flex: 1;
+    background: #ffffff;
+    border: 1px solid var(--adm-border);
+    border-radius: var(--adm-radius-sm);
+    padding: 7px 10px;
+    font-size: 12px;
+    outline: none;
+  }
+  .ip-add-row input:focus {
+    border-color: var(--adm-blue);
+  }
+  .btn-ip-action {
+    border: none;
+    padding: 7px 12px;
+    border-radius: var(--adm-radius-sm);
+    font-size: 11.5px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: opacity 0.15s;
+  }
+  .btn-ip-action:hover {
+    opacity: 0.9;
+  }
+  .btn-add-white {
+    background: #10b981;
+    color: #ffffff;
+  }
+  .btn-add-black {
+    background: #ef4444;
+    color: #ffffff;
+  }
+  .ip-tags-cloud {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    min-height: 24px;
+  }
+  .ip-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 3px 8px;
+    border-radius: 4px;
+    font-size: 11px;
+    font-weight: 600;
+  }
+  .ip-tag.tag-white {
+    background: #dcfce7;
+    color: #15803d;
+    border: 1px solid #86efac;
+  }
+  .ip-tag.tag-black {
+    background: #fee2e2;
+    color: #b91c1c;
+    border: 1px solid #fca5a5;
+  }
+  .btn-remove-tag {
+    background: transparent;
+    border: none;
+    font-size: 12px;
+    cursor: pointer;
+    line-height: 1;
+    opacity: 0.6;
+    padding: 0;
+  }
+  .btn-remove-tag:hover {
+    opacity: 1;
+  }
+  .empty-tags-note {
+    font-size: 11px;
+    color: var(--adm-text-muted);
+    font-style: italic;
+  }
+
+  @media (max-width: 1024px) {
+    .quote-calculator-grid {
+      grid-template-columns: 1fr;
+    }
+    .ratelimit-split-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

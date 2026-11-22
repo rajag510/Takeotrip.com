@@ -1,0 +1,321 @@
+---
+// CurrencyPassportBar.astro - Live Worldwide Currency & Passport Selector (Auto-detected)
+import countriesData from '../data/visa/countries.json';
+
+const popularPassports = [
+  { code: 'IN', name: 'India', flag: '🇮🇳' },
+  { code: 'US', name: 'USA', flag: '🇺🇸' },
+  { code: 'GB', name: 'UK', flag: '🇬🇧' },
+  { code: 'AE', name: 'UAE', flag: '🇦🇪' },
+  { code: 'SG', name: 'Singapore', flag: '🇸🇬' },
+  { code: 'CA', name: 'Canada', flag: '🇨🇦' },
+  { code: 'AU', name: 'Australia', flag: '🇦🇺' },
+  { code: 'DE', name: 'Germany', flag: '🇩🇪' },
+  { code: 'FR', name: 'France', flag: '🇫🇷' },
+  { code: 'JP', name: 'Japan', flag: '🇯🇵' },
+  { code: 'TH', name: 'Thailand', flag: '🇹🇭' },
+  { code: 'MY', name: 'Malaysia', flag: '🇲🇾' },
+  { code: 'SA', name: 'Saudi Arabia', flag: '🇸🇦' },
+  { code: 'QA', name: 'Qatar', flag: '🇶🇦' },
+];
+
+const allCountries = (countriesData as any[])
+  .map((c) => ({
+    code: c.iso2 || c.slug,
+    name: c.name,
+    flag: c.flag || '🌐',
+  }))
+  .sort((a, b) => a.name.localeCompare(b.name));
+---
+<div class="tot-utility-bar" id="tot-utility-bar">
+  <div class="wrap tot-bar-inner">
+    <!-- Left: Flash Sale / Notification Ticker -->
+    <div class="tot-ticker" id="tot-alert-ticker">
+      <span class="tot-ticker-pill">Notice</span>
+      <span class="tot-ticker-text" id="tot-ticker-message">Welcome to Takeotrip 2026 · Use code <strong>FLY20</strong> for 20% off all global expeditions</span>
+    </div>
+
+    <!-- Right: Worldwide Currency & Passport (Auto-detected by region) -->
+    <div class="tot-controls">
+      <!-- Currency Switcher -->
+      <div class="tot-dropdown-wrap" title="Auto-detected based on your region · Click to change">
+        <label for="tot-currency-select" class="tot-label">Currency</label>
+        <div class="tot-select-custom">
+          <select id="tot-currency-select" aria-label="Select currency">
+            <optgroup label="Popular Currencies">
+              <option value="INR">INR (₹)</option>
+              <option value="USD">USD ($)</option>
+              <option value="EUR">EUR (€)</option>
+              <option value="GBP">GBP (£)</option>
+              <option value="AED">AED (AED)</option>
+              <option value="SGD">SGD (S$)</option>
+              <option value="THB">THB (฿)</option>
+              <option value="SAR">SAR (SAR)</option>
+              <option value="CAD">CAD (CA$)</option>
+              <option value="AUD">AUD (A$)</option>
+            </optgroup>
+            <optgroup label="All Worldwide Currencies (A–Z)">
+              <option value="AED">AED - UAE Dirham</option>
+              <option value="AUD">AUD - Australian Dollar</option>
+              <option value="BHD">BHD - Bahraini Dinar</option>
+              <option value="BRL">BRL - Brazilian Real</option>
+              <option value="CAD">CAD - Canadian Dollar</option>
+              <option value="CHF">CHF - Swiss Franc</option>
+              <option value="CNY">CNY - Chinese Yuan</option>
+              <option value="CZK">CZK - Czech Koruna</option>
+              <option value="DKK">DKK - Danish Krone</option>
+              <option value="EGP">EGP - Egyptian Pound</option>
+              <option value="EUR">EUR - Euro</option>
+              <option value="GBP">GBP - British Pound</option>
+              <option value="HKD">HKD - Hong Kong Dollar</option>
+              <option value="HUF">HUF - Hungarian Forint</option>
+              <option value="IDR">IDR - Indonesian Rupiah</option>
+              <option value="ILS">ILS - Israeli Shekel</option>
+              <option value="INR">INR - Indian Rupee</option>
+              <option value="JPY">JPY - Japanese Yen</option>
+              <option value="KRW">KRW - South Korean Won</option>
+              <option value="KWD">KWD - Kuwaiti Dinar</option>
+              <option value="LKR">LKR - Sri Lankan Rupee</option>
+              <option value="MVR">MVR - Maldivian Rufiyaa</option>
+              <option value="MXN">MXN - Mexican Peso</option>
+              <option value="MYR">MYR - Malaysian Ringgit</option>
+              <option value="NOK">NOK - Norwegian Krone</option>
+              <option value="NPR">NPR - Nepalese Rupee</option>
+              <option value="NZD">NZD - New Zealand Dollar</option>
+              <option value="OMR">OMR - Omani Rial</option>
+              <option value="PHP">PHP - Philippine Peso</option>
+              <option value="PLN">PLN - Polish Zloty</option>
+              <option value="QAR">QAR - Qatari Riyal</option>
+              <option value="RUB">RUB - Russian Ruble</option>
+              <option value="SAR">SAR - Saudi Riyal</option>
+              <option value="SEK">SEK - Swedish Krona</option>
+              <option value="SGD">SGD - Singapore Dollar</option>
+              <option value="THB">THB - Thai Baht</option>
+              <option value="TRY">TRY - Turkish Lira</option>
+              <option value="USD">USD - US Dollar</option>
+              <option value="VND">VND - Vietnamese Dong</option>
+              <option value="ZAR">ZAR - South African Rand</option>
+            </optgroup>
+          </select>
+        </div>
+      </div>
+
+      <!-- Passport Switcher (calculates dynamic visa requirement badges) -->
+      <div class="tot-dropdown-wrap" title="Auto-detected based on your region · Click to change">
+        <label for="tot-passport-select" class="tot-label">Passport</label>
+        <div class="tot-select-custom">
+          <select id="tot-passport-select" aria-label="Select passport nationality">
+            <optgroup label="Popular Passports">
+              {popularPassports.map((p) => (
+                <option value={p.code}>{p.flag} {p.name}</option>
+              ))}
+            </optgroup>
+            <optgroup label="All Worldwide Countries (A–Z)">
+              {allCountries.map((c) => (
+                <option value={c.code}>{c.flag} {c.name}</option>
+              ))}
+            </optgroup>
+          </select>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+  .tot-utility-bar {
+    background: #0d1238;
+    color: #e4eafb;
+    font-family: var(--font-sans, system-ui, sans-serif);
+    font-size: 0.82rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    position: relative;
+    z-index: 35;
+  }
+  .tot-bar-inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    min-height: 40px;
+    padding: 0.25rem 0;
+    flex-wrap: wrap;
+  }
+  .tot-ticker {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: 0.78rem;
+  }
+  .tot-ticker-pill {
+    background: linear-gradient(135deg, #1a4fbf 0%, #121652 100%);
+    color: #ffffff;
+    font-size: 0.65rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    padding: 2px 7px;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    flex-shrink: 0;
+  }
+  .tot-ticker-text {
+    color: #d2dbfa;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .tot-ticker-text strong {
+    color: #ffd166;
+  }
+  .tot-controls {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-left: auto;
+    flex-wrap: wrap;
+  }
+  .tot-dropdown-wrap {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+  }
+  .tot-label {
+    font-size: 0.65rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: #9aa9d2;
+  }
+  .tot-select-custom select {
+    background: rgba(255, 255, 255, 0.08);
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 6px;
+    padding: 1px 5px;
+    height: 24px;
+    font-size: 0.72rem;
+    font-weight: 600;
+    font-family: inherit;
+    cursor: pointer;
+    outline: none;
+    transition: background 0.2s, border-color 0.2s;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  #tot-currency-select {
+    width: 82px;
+    max-width: 90px;
+  }
+  #tot-passport-select {
+    width: 98px;
+    max-width: 108px;
+  }
+  .tot-select-custom select option {
+    background: #0d1238;
+    color: #ffffff;
+  }
+  .tot-select-custom select:hover, .tot-select-custom select:focus {
+    background: rgba(255, 255, 255, 0.16);
+    border-color: #3c6fe0;
+  }
+  .tot-admin-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    background: rgba(255, 255, 255, 0.1);
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 0.74rem;
+    font-weight: 600;
+    padding: 3px 9px;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    transition: background 0.2s, transform 0.15s, border-color 0.2s;
+  }
+  .tot-admin-btn:hover {
+    background: rgba(26, 79, 191, 0.6);
+    border-color: #4d7fe9;
+    transform: translateY(-1px);
+    color: #ffffff;
+  }
+  @media (max-width: 768px) {
+    .tot-ticker { display: none; }
+    .tot-controls { width: 100%; justify-content: space-between; }
+  }
+  @media (max-width: 520px) {
+    .tot-bar-inner {
+      padding: 4px 0;
+      gap: 6px;
+    }
+    .tot-controls {
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .tot-label {
+      display: none;
+    }
+    .tot-admin-btn {
+      padding: 2px 7px;
+      font-size: 0.7rem;
+    }
+  }
+</style>
+
+<script>
+  import { travelStore, type CurrencyCode, type PassportCountry } from '../scripts/travelStore';
+
+  function initBar() {
+    const currencySelect = document.querySelector<HTMLSelectElement>('#tot-currency-select');
+    const passportSelect = document.querySelector<HTMLSelectElement>('#tot-passport-select');
+    const tickerText = document.querySelector<HTMLElement>('#tot-ticker-message');
+
+    function sync() {
+      if (currencySelect) currencySelect.value = travelStore.getCurrency();
+      if (passportSelect) passportSelect.value = travelStore.getPassport();
+
+      const alerts = travelStore.getActiveAlerts();
+      if (tickerText && alerts.length > 0) {
+        tickerText.innerHTML = alerts[0].message;
+      }
+
+      try {
+        const localNotice = localStorage.getItem('tot_notice_config');
+        if (localNotice) {
+          const cfg = JSON.parse(localNotice);
+          const tickerWrap = document.getElementById('tot-alert-ticker');
+          if (tickerWrap) {
+            if (cfg.enabled === false) {
+              tickerWrap.style.display = 'none';
+            } else {
+              tickerWrap.style.display = 'flex';
+              const pill = tickerWrap.querySelector('.tot-ticker-pill');
+              if (pill && cfg.badge) pill.textContent = cfg.badge;
+              if (tickerText && cfg.message) tickerText.innerHTML = cfg.message;
+            }
+          }
+        }
+      } catch {}
+    }
+
+    currencySelect?.addEventListener('change', (e) => {
+      travelStore.setCurrency((e.target as HTMLSelectElement).value as CurrencyCode);
+    });
+
+    passportSelect?.addEventListener('change', (e) => {
+      travelStore.setUserPassport((e.target as HTMLSelectElement).value as PassportCountry);
+    });
+
+    sync();
+    travelStore.subscribe(sync);
+  }
+
+  // Initialize on load
+  if (typeof window !== 'undefined') {
+    initBar();
+    document.addEventListener('astro:page-load', initBar);
+  }
+</script>

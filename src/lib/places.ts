@@ -126,9 +126,21 @@ export function parsePlaceCode(raw: string): string | null {
 }
 
 export function filterPlaces(term: string): Place[] {
-  const q = term.trim().toLowerCase();
-  if (!q) return PLACES.filter((item) => ['DEL', 'BOM', 'BLR', 'GOI', 'DXB', 'LON', 'SIN', 'NYC'].includes(item.code));
-  return PLACES.filter((item) =>
+  let q = term.trim().toLowerCase();
+  const paren = q.match(/^(.*?)\s*\(([a-z]{3})\)\s*$/i);
+  if (paren) {
+    const code = paren[2].toUpperCase();
+    const city = paren[1].trim().toLowerCase();
+    const allSorted = [...PLACES].sort((a, b) => a.code.localeCompare(b.code));
+    return allSorted.filter((item) =>
+      item.code.toUpperCase() === code ||
+      item.city.toLowerCase().includes(city) ||
+      item.name.toLowerCase().includes(city)
+    );
+  }
+  const allSorted = [...PLACES].sort((a, b) => a.code.localeCompare(b.code));
+  if (!q) return allSorted;
+  return allSorted.filter((item) =>
     item.code.toLowerCase().includes(q) ||
     item.city.toLowerCase().includes(q) ||
     item.name.toLowerCase().includes(q) ||

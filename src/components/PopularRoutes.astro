@@ -1,6 +1,15 @@
 ---
 import { popularRouteSlugs, routes } from '../data/routes';
 const cards = popularRouteSlugs.map((slug) => routes.find((route) => route.slug === slug)).filter((route) => route !== undefined);
+
+const cityPhotos: Record<string, string> = {
+  'delhi-to-dubai': '/images/dubai-640.webp',
+  'mumbai-to-bangkok': 'https://images.unsplash.com/photo-1508009603885-50cf7c579365?auto=format&fit=crop&w=640&q=80',
+  'delhi-to-bangkok': 'https://images.unsplash.com/photo-1508009603885-50cf7c579365?auto=format&fit=crop&w=640&q=80',
+  'bengaluru-to-singapore': '/images/singapore-640.webp',
+  'mumbai-to-dubai': '/images/dubai-640.webp',
+  'delhi-to-kuala-lumpur': 'https://images.unsplash.com/photo-1596422846543-75c6fc197f07?auto=format&fit=crop&w=640&q=80',
+};
 ---
 <section class="section" style="padding-top:2rem">
   <div class="wrap">
@@ -9,10 +18,15 @@ const cards = popularRouteSlugs.map((slug) => routes.find((route) => route.slug 
     <div class="deals">
       {cards.map((route) => (
         <a class="deal" href={`/flights/${route.slug}`}>
+          <div class="deal-media">
+            <img src={cityPhotos[route.slug] || '/images/dubai-640.webp'} alt={route.title} loading="lazy" />
+            <div class="deal-shade"></div>
+            <span class="route-code-pill" style="position:absolute;top:10px;right:10px;z-index:2;background:rgba(18,22,82,0.8);color:#fff;backdrop-filter:blur(6px);padding:3px 8px;border-radius:6px;font-size:11px;font-weight:700">{route.kicker}</span>
+          </div>
           <div class="deal-body">
-            <p class="note">{route.kicker}</p>
+            <p class="note">{route.origin} → {route.destination}</p>
             <h3>{route.title.replace(' flights', '')}</h3>
-            <p class="note">Cached fare on the route page. Not a live price.</p>
+            <p class="note" style="margin-top:auto">View cached fares & guide →</p>
           </div>
         </a>
       ))}

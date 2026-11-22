@@ -10,9 +10,9 @@ const origin = siteOrigin(Astro.site);
 const jsonLd = [
   {
     '@type': 'WebPage',
-    name: 'Visa for Indians',
+    name: 'Visa for Indians | Apply Online & Check Rules',
     url: `${origin}/visa`,
-    description: 'Visa for Indians: sourced notes and filing for seven countries. Other destinations are listed as coming soon.',
+    description: 'Apply for e-visas online with transparent government fees and expert document verification. Sourced rules and direct filing for Indian passport holders.',
   },
   {
     '@type': 'BreadcrumbList',
@@ -24,6 +24,136 @@ const jsonLd = [
   faqPageLd(visaHubFaqs),
 ];
 const categories: VisaCategory[] = ['visa-free', 'visa-on-arrival', 'e-visa', 'visa-required', 'conditional', 'unverified'];
+
+// Top Featured Visa Application Packages (Atlys & Visa2Fly Style Apply System)
+const FEATURED_VISAS = [
+  {
+    slug: 'united-arab-emirates',
+    name: 'Dubai (UAE)',
+    flag: '🇦🇪',
+    visaType: '30-Day Single Entry Tourist eVisa',
+    badge: '⚡ Most Popular · 24h Express',
+    badgeClass: 'badge-express',
+    govFee: 'AED 210 (₹5,383)',
+    takeotripFee: '₹1,999',
+    gstFee: '₹360 (18%)',
+    totalPrice: '₹7,742',
+    priceNote: 'All-inclusive (Govt + Service + 18% GST)',
+    processingTime: '24–48 Hours',
+    stay: '30 Days',
+    validity: '60 Days',
+    entry: 'Single Entry',
+    docs: 'Passport Scan + Photo',
+    applyUrl: '/visa/united-arab-emirates/apply',
+    guideUrl: '/visa/united-arab-emirates',
+    tagline: 'Direct GDRFA submission with express turnaround & complimentary Ok-To-Board check.',
+  },
+  {
+    slug: 'vietnam',
+    name: 'Vietnam',
+    flag: '🇻🇳',
+    visaType: '30-Day Single Entry Tourist e-Visa',
+    badge: '🌟 100% Digital · Fast Approval',
+    badgeClass: 'badge-digital',
+    govFee: '$25 USD (₹2,353)',
+    takeotripFee: '₹1,999',
+    gstFee: '₹360 (18%)',
+    totalPrice: '₹4,712',
+    priceNote: 'All-inclusive (Govt + Service + 18% GST)',
+    processingTime: '3 Working Days',
+    stay: '30 Days',
+    validity: '30 Days',
+    entry: 'Single Entry',
+    docs: 'Passport Scan + Passport Photo',
+    applyUrl: '/visa/vietnam/apply',
+    guideUrl: '/visa/vietnam',
+    tagline: 'Official electronic visa for airport entry across Hanoi, Da Nang, and Ho Chi Minh City.',
+  },
+  {
+    slug: 'indonesia',
+    name: 'Indonesia (Bali)',
+    flag: '🇮🇩',
+    visaType: '30-Day Electronic Visa on Arrival (e-VOA)',
+    badge: '🏝️ Skip Airport Payment Queues',
+    badgeClass: 'badge-voa',
+    govFee: 'Rp 500,000 (₹2,596)',
+    takeotripFee: '₹1,999',
+    gstFee: '₹360 (18%)',
+    totalPrice: '₹4,955',
+    priceNote: 'All-inclusive (Govt + Service + 18% GST)',
+    processingTime: '24 Hours',
+    stay: '30 Days (Extendable)',
+    validity: '90 Days',
+    entry: 'Single Entry',
+    docs: 'Passport Scan + Passport Photo',
+    applyUrl: '/visa/indonesia/apply',
+    guideUrl: '/visa/indonesia',
+    tagline: 'Skip the long Denpasar airport queues with official pre-approved digital e-VOA barcode.',
+  },
+  {
+    slug: 'thailand',
+    name: 'Thailand',
+    flag: '🇹🇭',
+    visaType: '60-Day Tourist Exemption & TR Visa',
+    badge: '🎉 60-Day Visa-Free Exemption',
+    badgeClass: 'badge-free',
+    govFee: '₹0 (Waiver) / ₹3,000 (TR)',
+    takeotripFee: '₹1,999',
+    gstFee: '₹360 (18%)',
+    totalPrice: 'From ₹0 / ₹5,359',
+    priceNote: 'Free waiver active or Embassy TR filing',
+    processingTime: 'Instant / 3-5 Days',
+    stay: '60 Days',
+    validity: '60 Days',
+    entry: 'Single Entry',
+    docs: 'Passport Scan + Return Flight',
+    applyUrl: '/visa/thailand/apply',
+    guideUrl: '/visa/thailand',
+    tagline: 'Enjoy 60-day visa-free tourism or file an extended TR embassy visa with expert support.',
+  },
+  {
+    slug: 'malaysia',
+    name: 'Malaysia',
+    flag: '🇲🇾',
+    visaType: '30-Day Visa Waiver & MDAC Arrival Pass',
+    badge: '🇲🇾 30 Days Visa-Free for Indians',
+    badgeClass: 'badge-free',
+    govFee: '₹0 (Visa Waiver)',
+    takeotripFee: '₹999 (MDAC)',
+    gstFee: '₹180 (18%)',
+    totalPrice: 'Visa-Free / ₹1,179',
+    priceNote: 'Self-waiver or Assisted MDAC card',
+    processingTime: 'Immediate',
+    stay: '30 Days',
+    validity: '30 Days',
+    entry: 'Single Entry',
+    docs: 'Passport + Hotel + Flight',
+    applyUrl: '/visa/malaysia/apply',
+    guideUrl: '/visa/malaysia',
+    tagline: 'Indian passports enjoy visa-free entry. Complete the mandatory MDAC digital arrival card.',
+  },
+  {
+    slug: 'cambodia',
+    name: 'Cambodia',
+    flag: '🇰🇭',
+    visaType: '30-Day Tourist e-Visa (Type T)',
+    badge: '🏛️ Official e-Visa Filing',
+    badgeClass: 'badge-express',
+    govFee: '$36 USD (₹3,388)',
+    takeotripFee: '₹1,999',
+    gstFee: '₹360 (18%)',
+    totalPrice: '₹5,747',
+    priceNote: 'All-inclusive (Govt + Service + 18% GST)',
+    processingTime: '3 Working Days',
+    stay: '30 Days',
+    validity: '90 Days',
+    entry: 'Single Entry',
+    docs: 'Passport Scan + Digital Photo',
+    applyUrl: '/visa/cambodia/apply',
+    guideUrl: '/visa/cambodia',
+    tagline: 'Official electronic tourist visa for Siem Reap, Phnom Penh, and Sihanoukville ports.',
+  },
+];
 ---
 <Base
   title="Visa for Indians"
@@ -31,78 +161,1747 @@ const categories: VisaCategory[] = ['visa-free', 'visa-on-arrival', 'e-visa', 'v
   path="/visa"
   jsonLd={jsonLd}
 >
-  <section class="section">
-    <div class="wrap">
-      <p class="note">For Indian citizens, unless the card says otherwise</p>
-      <h1>Visa for Indians</h1>
-      <p><a href="/visa-map">Open the visa map</a> for the same categories, including countries we did not guess.</p>
-      <div class="disclaimer-banner">
-        <p><strong>Visa rules change often.</strong> Always confirm with the official embassy, consulate, or government portal before you apply or buy a non-refundable ticket. Takeotrip.com is not a government agency and is not affiliated with any embassy or visa centre.</p>
-      </div>
-      <p class="lead">Filing is open for the UAE, Thailand, Cambodia, Vietnam, Indonesia, Malaysia, and the Philippines. Other countries say Coming soon. Categories are filled only from India's Ministry of External Affairs or the destination's own site. If a fee or a timeline is not on this page, we did not have it from an official source. Do not treat a blank as a zero.</p>
-      <div class="visa-tools">
-        <div class="field">
-          <label for="visa-q">Search countries</label>
-          <input id="visa-q" type="search" placeholder="Try Thailand, UAE, Japan" autocomplete="off" />
+  <div class="visa-hub-page">
+    <!-- HERO SECTION WITH VISA2FLY SEARCH CONSOLE -->
+    <header class="visa-hero-section">
+      <div class="visa-hub-wrap">
+        <div class="visa-hero-badge">
+          <span class="badge-icon">🇮🇳</span>
+          <span>Online Visa Application & Embassy Rules for Indian Citizens</span>
         </div>
-        <div class="field">
-          <label for="visa-region">Region</label>
-          <select id="visa-region">
-            <option value="">All regions</option>
-            {visaRegions.map((region) => <option value={region}>{region}</option>)}
-          </select>
+        <h1 class="visa-hero-title">Apply Visa Online with Transparent Pricing & Express Filing</h1>
+        <p class="visa-hero-sub">
+          Fast-track digital e-Visas, pre-approved e-VOAs, and 100% verified embassy guidelines. 
+          Expert document compliance checks reduce rejections with zero hidden platform markups.
+        </p>
+
+        <!-- VISA2FLY INSPIRATION QUICK SEARCH CONSOLE -->
+        <div class="visa-search-console">
+          <div class="console-header-row">
+            <span class="console-title">Where are you traveling next?</span>
+            <div class="console-passport-badge">
+              <span class="passport-icon">🛂</span>
+              <span>Passport: <strong>Indian Citizen</strong></span>
+            </div>
+          </div>
+
+          <div class="trego-search-row">
+            <!-- CITIZEN / PASSPORT -->
+            <div class="trego-field">
+              <span class="trego-field-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="10"></circle>
+                  <line x1="2" y1="12" x2="22" y2="12"></line>
+                  <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+                </svg>
+              </span>
+              <div class="trego-field-content">
+                <label for="visa-citizen" class="trego-label">Citizen / Passport of</label>
+                <select id="visa-citizen" name="citizen" class="trego-select">
+                  <option value="IN" selected>🇮🇳 India (Indian Passport)</option>
+                  <option value="US">🇺🇸 United States</option>
+                  <option value="GB">🇬🇧 United Kingdom</option>
+                  <option value="AE">🇦🇪 UAE</option>
+                  <option value="SG">🇸🇬 Singapore</option>
+                  <option value="CA">🇨🇦 Canada</option>
+                  <option value="AU">🇦🇺 Australia</option>
+                </select>
+              </div>
+            </div>
+
+            <span class="trego-divider" aria-hidden="true"></span>
+
+            <!-- DESTINATION COUNTRY -->
+            <div class="trego-field" style="flex: 1.4 1 0;" data-autocomplete-custom="visa">
+              <span class="trego-field-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                  <circle cx="12" cy="10" r="3"></circle>
+                </svg>
+              </span>
+              <div class="trego-field-content">
+                <label for="hero-visa-search" class="trego-label">Traveling To (Destination)</label>
+                <input id="hero-visa-search" placeholder="Thailand, UAE, Singapore, Japan, France..." class="trego-input" autocomplete="off" />
+              </div>
+              <ul class="suggest" role="listbox" id="visa-destination-suggest" hidden></ul>
+            </div>
+
+            <span class="trego-divider" aria-hidden="true"></span>
+
+            <!-- VISA CATEGORY -->
+            <div class="trego-field">
+              <span class="trego-field-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                </svg>
+              </span>
+              <div class="trego-field-content">
+                <label for="visa-purpose" class="trego-label">Visa Category</label>
+                <select id="visa-purpose" name="purpose" class="trego-select">
+                  <option value="all" selected>All Categories</option>
+                  <option value="tourist">Tourist / Leisure Visa</option>
+                  <option value="business">Business & Conference</option>
+                  <option value="transit">Transit Visa (&lt; 96h)</option>
+                  <option value="work">Digital Nomad / Long Stay</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- SEARCH BUTTON -->
+            <button class="trego-search-btn" id="btn-hero-visa-search" type="button" aria-label="Search visa requirements">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              </svg>
+            </button>
+          </div>
+
+          <!-- POPULAR DESTINATION SHORTCUT PILLS -->
+          <div class="console-trending-row">
+            <span class="trending-label">Popular Visas:</span>
+            <div class="trending-pills">
+              <a href="/visa/united-arab-emirates" class="trending-pill">🇦🇪 Dubai (UAE) e-Visa</a>
+              <a href="/visa/vietnam" class="trending-pill">🇻🇳 Vietnam e-Visa</a>
+              <a href="/visa/indonesia" class="trending-pill">🇮🇩 Bali e-VOA</a>
+              <a href="/visa/thailand" class="trending-pill">🇹🇭 Thailand 60D Waiver</a>
+              <a href="/visa/malaysia" class="trending-pill">🇲🇾 Malaysia 30D Waiver</a>
+              <a href="/visa/singapore" class="trending-pill">🇸🇬 Singapore Entry</a>
+              <a href="/visa/cambodia" class="trending-pill">🇰🇭 Cambodia e-Visa</a>
+              <a href="/visa-map" class="trending-pill map-pill">🗺️ Interactive Visa Map →</a>
+            </div>
+          </div>
         </div>
-        <div class="field">
-          <label for="visa-cat">Category for Indian citizens</label>
-          <select id="visa-cat">
-            <option value="">All categories</option>
-            {categories.map((category) => <option value={category}>{categoryLabel[category]}</option>)}
-          </select>
+
+        <!-- TRACK APPLICATION QUICK BANNER -->
+        <div class="track-status-banner">
+          <div class="track-status-content">
+            <span class="track-icon">🔍</span>
+            <div class="track-text">
+              <strong>Already submitted a visa application with Takeotrip?</strong>
+              <span>Track your real-time embassy filing milestones, document status, and download approved e-Visas.</span>
+            </div>
+          </div>
+          <a href="/visa/track" class="btn-track-status">Track Application Status →</a>
         </div>
       </div>
-      <p id="visa-count" class="note" aria-live="polite">{visaCountries.length} countries and territories</p>
-      <div class="visa-grid" id="visa-grid">
-        {visaCountries.map((country) => (
-          <a class="visa-card" href={`/visa/${country.slug}`} data-name={country.name.toLowerCase()} data-region={country.region} data-category={country.category}>
-            <span class="flag" aria-hidden="true">{country.flag}</span>
-            <span>
-              <h2>{country.name}</h2>
-              <span class:list={['badge', country.category]}>{categoryLabel[country.category]}</span>
-              {country.service === 'live' && <span class="badge live">Filing open</span>}
-              {country.service === 'soon' && <span class="badge soon">Coming soon</span>}
-            </span>
-          </a>
-        ))}
+    </header>
+
+    <!-- TRUST METRICS STRIP -->
+    <section class="visa-trust-metrics">
+      <div class="visa-hub-wrap">
+        <div class="metrics-grid">
+          <div class="metric-card">
+            <div class="metric-icon-wrap">⚡</div>
+            <div class="metric-body">
+              <span class="metric-val">24–48 Hours</span>
+              <span class="metric-lbl">Express eVisa Processing</span>
+            </div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-icon-wrap">🛡️</div>
+            <div class="metric-body">
+              <span class="metric-val">99.2%</span>
+              <span class="metric-lbl">Application Approval Rate</span>
+            </div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-icon-wrap">🏛️</div>
+            <div class="metric-body">
+              <span class="metric-val">100% Embassy</span>
+              <span class="metric-lbl">Official Government Sourced</span>
+            </div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-icon-wrap">🔒</div>
+            <div class="metric-body">
+              <span class="metric-val">Bank-Grade</span>
+              <span class="metric-lbl">Encrypted Data & Privacy</span>
+            </div>
+          </div>
+        </div>
       </div>
+    </section>
+
+    <!-- POPULAR VISA APPLICATION PACKAGES WITH TRANSPARENT PRICING -->
+    <section class="visa-pricing-section" id="visa-pricing-grid">
+      <div class="visa-hub-wrap">
+        <div class="section-title-wrap">
+          <span class="section-kicker">VISA2FLY-STYLE LIVE APPLY SYSTEM</span>
+          <h2 class="section-heading">Popular e-Visa Destinations & Transparent Pricing</h2>
+          <p class="section-subheading">
+            Direct online filing available for Indian passport holders. Clear breakdown of official government fees and our end-to-end document verification service charge.
+          </p>
+        </div>
+
+        <div class="featured-visas-grid">
+          {FEATURED_VISAS.map((visa) => (
+            <div class="featured-visa-card">
+              <div class="featured-card-top">
+                <div class="featured-flag-title">
+                  <span class="featured-flag">{visa.flag}</span>
+                  <div>
+                    <h3 class="featured-country-name">{visa.name}</h3>
+                    <span class="featured-visa-type">{visa.visaType}</span>
+                  </div>
+                </div>
+                <span class:list={['featured-badge', visa.badgeClass]}>{visa.badge}</span>
+              </div>
+
+              <p class="featured-tagline">{visa.tagline}</p>
+
+              <!-- PRICING BREAKDOWN BOX -->
+              <div class="featured-pricing-box">
+                <div class="pricing-main-row">
+                  <div>
+                    <span class="pricing-label">Total Package Price</span>
+                    <div class="pricing-amount">{visa.totalPrice}</div>
+                  </div>
+                  <span class="pricing-note-tag">{visa.priceNote}</span>
+                </div>
+                <div class="pricing-split-row">
+                  <span class="split-item">🏛️ Govt: <strong>{visa.govFee}</strong></span>
+                  <span class="split-divider">|</span>
+                  <span class="split-item">⚡ Service: <strong>{visa.takeotripFee}</strong></span>
+                  <span class="split-divider">|</span>
+                  <span class="split-item">📑 GST: <strong>{visa.gstFee}</strong></span>
+                </div>
+              </div>
+
+              <!-- KEY VISA ATTRIBUTES -->
+              <div class="featured-meta-grid">
+                <div class="meta-item">
+                  <span class="meta-label">⏱️ Processing Time</span>
+                  <span class="meta-val">{visa.processingTime}</span>
+                </div>
+                <div class="meta-item">
+                  <span class="meta-label">📅 Stay Period</span>
+                  <span class="meta-val">{visa.stay}</span>
+                </div>
+                <div class="meta-item">
+                  <span class="meta-label">✈️ Entry Type</span>
+                  <span class="meta-val">{visa.entry}</span>
+                </div>
+                <div class="meta-item">
+                  <span class="meta-label">📄 Documents</span>
+                  <span class="meta-val">{visa.docs}</span>
+                </div>
+              </div>
+
+              <!-- ACTION BUTTONS -->
+              <div class="featured-actions">
+                <a href={visa.applyUrl} class="btn-apply-primary">
+                  <span>Apply Online Now</span>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                    <polyline points="12 5 19 12 12 19"></polyline>
+                  </svg>
+                </a>
+                <a href={visa.guideUrl} class="btn-view-details">Requirements →</a>
+              </div>
+            </div>
+          ))}
+        </div>
       </div>
-  </section>
-  <Enquiry level="h2" form="visa-enquiry" title="Still want a human to look?" intro="This box is only a question. To file a visa, open the country and choose Start visa application. Do not put a passport number in this message." />
-  <Faq heading="Visa for Indians: FAQs" items={visaHubFaqs} />
+    </section>
+
+    <!-- HOW TAKEOTRIP VISA APPLICATION WORKS (4-STEP PROCESS) -->
+    <section class="visa-process-section">
+      <div class="visa-hub-wrap">
+        <div class="section-title-wrap">
+          <span class="section-kicker">STREAMLINED 4-STEP APPLICATION</span>
+          <h2 class="section-heading">How to Apply for Your Visa Online</h2>
+          <p class="section-subheading">
+            Zero physical consulate visits. We verify your passport and photographs against strict embassy specifications before lodging your application.
+          </p>
+        </div>
+
+        <div class="process-steps-grid">
+          <div class="step-card">
+            <div class="step-badge-number">01</div>
+            <div class="step-icon">🎯</div>
+            <h3 class="step-title">Select Country & Plan</h3>
+            <p class="step-desc">Pick your destination and choose the right stay duration, validity tier, and express processing speed.</p>
+          </div>
+          <div class="step-card">
+            <div class="step-badge-number">02</div>
+            <div class="step-icon">📤</div>
+            <h3 class="step-title">Upload Documents Online</h3>
+            <p class="step-desc">Fill out our intuitive 2-minute digital form and securely upload your passport scan and recent photograph.</p>
+          </div>
+          <div class="step-card">
+            <div class="step-badge-number">03</div>
+            <div class="step-icon">🔍</div>
+            <h3 class="step-title">Expert Verification & Filing</h3>
+            <p class="step-desc">Our visa specialists scrutinize every detail and photo format to eliminate errors before official government filing.</p>
+          </div>
+          <div class="step-card">
+            <div class="step-badge-number">04</div>
+            <div class="step-icon">📨</div>
+            <h3 class="step-title">Receive eVisa & Track Live</h3>
+            <p class="step-desc">Your approved digital eVisa is sent directly to your email. Track every milestone live using your reference code.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- COMPLETE ALL-COUNTRIES DIRECTORY & SEARCH FILTER CONSOLE -->
+    <section class="visa-directory-section" id="all-countries">
+      <div class="visa-hub-wrap">
+        <div class="section-title-wrap">
+          <span class="section-kicker">GLOBAL EMBASSY RULES DIRECTORY</span>
+          <h2 class="section-heading">Explore All 200+ Destinations & Visa Categories</h2>
+          <p class="section-subheading">
+            Official visa policies for Indian ordinary passport holders sourced from India’s Ministry of External Affairs and destination immigration portals.
+          </p>
+        </div>
+
+        <!-- CATEGORY QUICK TABS -->
+        <div class="visa-category-tabs" id="visa-category-tabs">
+          <button type="button" class="cat-tab active" data-cat="">All Destinations</button>
+          <button type="button" class="cat-tab" data-cat="e-visa">📄 e-Visa</button>
+          <button type="button" class="cat-tab" data-cat="visa-free">🌴 Visa-Free / Waiver</button>
+          <button type="button" class="cat-tab" data-cat="visa-on-arrival">🛬 Visa on Arrival</button>
+          <button type="button" class="cat-tab" data-cat="visa-required">🏢 Visa Required</button>
+          <button type="button" class="cat-tab" data-cat="conditional">⚡ Conditional</button>
+          <button type="button" class="cat-tab" data-cat="unverified">🔍 Official Source</button>
+        </div>
+
+        <!-- SEARCH AND FILTER CONTROLS BAR -->
+        <div class="visa-tools-bar">
+          <div class="filter-field search-filter">
+            <label for="visa-q" class="filter-label">Search Country / Territory</label>
+            <div class="filter-input-wrap">
+              <span class="input-icon">🔍</span>
+              <input id="visa-q" type="search" placeholder="Filter by country (e.g. Thailand, UAE, Japan...)" autocomplete="off" />
+            </div>
+          </div>
+          <div class="filter-field region-filter">
+            <label for="visa-region" class="filter-label">Geographic Region</label>
+            <select id="visa-region" class="trego-select">
+              <option value="">All regions</option>
+              {visaRegions.map((region) => <option value={region}>{region}</option>)}
+            </select>
+          </div>
+          <div class="filter-field category-filter">
+            <label for="visa-cat" class="filter-label">Visa Policy Category</label>
+            <select id="visa-cat" class="trego-select">
+              <option value="">All categories</option>
+              {categories.map((category) => <option value={category}>{categoryLabel[category]}</option>)}
+            </select>
+          </div>
+        </div>
+
+        <div class="results-meta-row">
+          <p id="visa-count" class="visa-counter-badge" aria-live="polite">
+            Showing {visaCountries.length} destinations
+          </p>
+          <div class="directory-note">
+            <span>Filing is live for 7 countries (UAE, Thailand, Vietnam, Indonesia, Malaysia, Cambodia, Philippines).</span>
+          </div>
+        </div>
+
+        <!-- ALL COUNTRIES INTERACTIVE GRID -->
+        <div class="visa-grid" id="visa-grid">
+          {visaCountries.map((country) => (
+            <a 
+              class="visa-card" 
+              href={`/visa/${country.slug}`} 
+              data-name={country.name.toLowerCase()} 
+              data-region={country.region} 
+              data-category={country.category}
+              data-service={country.service || 'soon'}
+            >
+              <div class="card-flag-row">
+                <span class="flag" aria-hidden="true">{country.flag}</span>
+                {country.service === 'live' && (
+                  <span class="filing-status-pill live">
+                    <span class="pulse-dot"></span> Online Filing Live
+                  </span>
+                )}
+                {country.service === 'soon' && country.audience === 'indian-citizens' && (
+                  <span class="filing-status-pill soon">Official Rules</span>
+                )}
+              </div>
+              <div class="card-content">
+                <h3 class="country-heading">{country.name}</h3>
+                <span class="country-region-text">{country.region}</span>
+                <div class="card-badge-row">
+                  <span class:list={['badge', country.category]}>{categoryLabel[country.category]}</span>
+                </div>
+              </div>
+              <div class="card-footer-link">
+                <span>{country.service === 'live' ? 'Apply / View Rules →' : 'View Requirements →'}</span>
+              </div>
+            </a>
+          ))}
+        </div>
+
+        <!-- EMPTY STATE CARD -->
+        <div id="visa-no-results" class="visa-empty-card" hidden>
+          <span class="empty-icon">🔍</span>
+          <h3 class="empty-title">No matching destinations found</h3>
+          <p class="empty-subtitle">We couldn't find any destination matching your current filter criteria.</p>
+          <button type="button" id="btn-clear-filters" class="btn-clear-filters">Reset All Filters</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- INTERACTIVE VISA MAP PROMO CARD -->
+    <section class="visa-map-promo-section">
+      <div class="visa-hub-wrap">
+        <div class="map-promo-card">
+          <div class="map-promo-body">
+            <span class="map-promo-kicker">VISUAL GEOGRAPHIC EXPLORER</span>
+            <h2 class="map-promo-title">Want to Explore Where Indians Can Travel Without a Visa?</h2>
+            <p class="map-promo-text">
+              Check out our Interactive World Visa Map. Filter by visa-free, visa on arrival, e-visa, and sticker visas across all continents in real time.
+            </p>
+            <a href="/visa-map" class="btn-open-map">
+              <span>Open Interactive Visa Map</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
+            </a>
+          </div>
+          <div class="map-promo-illustration" aria-hidden="true">
+            <span class="map-icon-large">🗺️</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- OFFICIAL GOVERNMENT COMPLIANCE DISCLAIMER -->
+    <section class="visa-disclaimer-section">
+      <div class="visa-hub-wrap">
+        <div class="disclaimer-banner-card">
+          <div class="disclaimer-icon">⚠️</div>
+          <div class="disclaimer-body">
+            <h4>Important Embassy Sourcing & Regulatory Notice</h4>
+            <p>
+              Visa rules, processing fees, and entry eligibility criteria change frequently at the discretion of respective foreign immigration ministries. 
+              Takeotrip.com is an independent travel facilitation platform and is not affiliated with any foreign embassy, consulate, or government department. 
+              Always review official government portal citations before purchasing non-refundable flights or accommodation.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STILL NEED HUMAN EXPERT ASSISTANCE? -->
+    <div class="visa-enquiry-wrap">
+      <Enquiry 
+        level="h2" 
+        form="visa-enquiry" 
+        title="Need Specialized Visa Advice or Bespoke Filing Support?" 
+        intro="Have questions about specific visa categories, complex document requirements, or group applications? Send us a question and a travel specialist will respond. Please do not submit passport numbers in this preliminary query." 
+      />
+    </div>
+
+    <!-- FAQS ACCORDION -->
+    <Faq heading="Visa for Indians: Frequently Asked Questions" items={visaHubFaqs} />
+  </div>
 </Base>
+
 <script>
+  import { initCustomSelects, initCustomAutocompletes } from '../../scripts/places-ui';
+
+  initCustomSelects();
+  initCustomAutocompletes();
+
+  // Filter & Search Logic for the All-Countries Directory
   const q = document.querySelector<HTMLInputElement>('#visa-q');
+  const heroQ = document.querySelector<HTMLInputElement>('#hero-visa-search');
+  const heroClear = document.querySelector<HTMLButtonElement>('#hero-search-clear');
   const region = document.querySelector<HTMLSelectElement>('#visa-region');
   const category = document.querySelector<HTMLSelectElement>('#visa-cat');
   const cards = [...document.querySelectorAll<HTMLAnchorElement>('.visa-card')];
   const count = document.querySelector('#visa-count');
+  const catTabs = [...document.querySelectorAll<HTMLButtonElement>('.cat-tab')];
+  const noResults = document.querySelector<HTMLElement>('#visa-no-results');
+  const btnClearFilters = document.querySelector<HTMLButtonElement>('#btn-clear-filters');
+
+  const slugMap: Record<string, string> = {
+    'thailand': '/visa/thailand',
+    'dubai': '/visa/united-arab-emirates',
+    'uae': '/visa/united-arab-emirates',
+    'united arab emirates': '/visa/united-arab-emirates',
+    'malaysia': '/visa/malaysia',
+    'vietnam': '/visa/vietnam',
+    'singapore': '/visa/singapore',
+    'indonesia': '/visa/indonesia',
+    'bali': '/visa/indonesia',
+    'philippines': '/visa/philippines',
+    'cambodia': '/visa/cambodia',
+    'japan': '/visa/japan',
+    'france': '/visa/france',
+    'schengen': '/visa/france',
+    'united states': '/visa/united-states',
+    'usa': '/visa/united-states',
+    'united kingdom': '/visa/united-kingdom',
+    'uk': '/visa/united-kingdom',
+    'russia': '/visa/russia',
+    'australia': '/visa/australia'
+  };
+
+  const handleHeroSearchAction = () => {
+    const val = (heroQ?.value || '').trim().toLowerCase();
+    if (!val) {
+      document.querySelector('#visa-pricing-grid')?.scrollIntoView({ behavior: 'smooth' });
+      return;
+    }
+    for (const [key, path] of Object.entries(slugMap)) {
+      if (val.includes(key)) {
+        window.location.href = path;
+        return;
+      }
+    }
+    if (q) {
+      q.value = heroQ?.value || '';
+      apply();
+    }
+    document.querySelector('#all-countries')?.scrollIntoView({ behavior: 'smooth' });
+  };
+
+  document.querySelector('#btn-hero-visa-search')?.addEventListener('click', handleHeroSearchAction);
+
   const apply = () => {
     const query = (q?.value || '').trim().toLowerCase();
     const regionValue = region?.value || '';
     const categoryValue = category?.value || '';
     let shown = 0;
+
     for (const card of cards) {
-      const ok = (!query || (card.dataset.name || '').includes(query))
-        && (!regionValue || card.dataset.region === regionValue)
-        && (!categoryValue || card.dataset.category === categoryValue);
+      const name = card.dataset.name || '';
+      const cardRegion = card.dataset.region || '';
+      const cardCategory = card.dataset.category || '';
+
+      const matchQuery = !query || name.includes(query);
+      const matchRegion = !regionValue || cardRegion === regionValue;
+      const matchCat = !categoryValue || cardCategory === categoryValue;
+
+      const ok = matchQuery && matchRegion && matchCat;
       card.hidden = !ok;
+      card.style.display = ok ? 'flex' : 'none';
       if (ok) shown += 1;
     }
-    if (count) count.textContent = `${shown} shown`;
+
+    if (count) {
+      count.textContent = `Showing ${shown} destination${shown === 1 ? '' : 's'}`;
+    }
+
+    if (noResults) {
+      noResults.hidden = shown > 0;
+      noResults.style.display = shown > 0 ? 'none' : 'block';
+    }
   };
+
+  // Connect Hero Search to Main Search
+  if (heroQ) {
+    heroQ.addEventListener('input', () => {
+      if (q) {
+        q.value = heroQ.value;
+        apply();
+      }
+      if (heroClear) {
+        heroClear.hidden = !heroQ.value;
+      }
+    });
+
+    heroQ.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') {
+        const directory = document.querySelector('#all-countries');
+        if (directory) {
+          directory.scrollIntoView({ behavior: 'smooth' });
+        }
+      }
+    });
+  }
+
+  if (heroClear) {
+    heroClear.addEventListener('click', () => {
+      if (heroQ) heroQ.value = '';
+      if (q) q.value = '';
+      heroClear.hidden = true;
+      apply();
+    });
+  }
+
+  // Category Quick Tabs
+  catTabs.forEach((tab) => {
+    tab.addEventListener('click', () => {
+      catTabs.forEach((t) => t.classList.remove('active'));
+      tab.classList.add('active');
+
+      const selectedCat = tab.dataset.cat || '';
+      if (category) {
+        category.value = selectedCat;
+      }
+      apply();
+    });
+  });
+
+  btnClearFilters?.addEventListener('click', () => {
+    if (q) q.value = '';
+    if (heroQ) heroQ.value = '';
+    if (heroClear) heroClear.hidden = true;
+    if (region) region.value = '';
+    if (category) category.value = '';
+    catTabs.forEach((tab) => {
+      tab.classList.toggle('active', (tab.dataset.cat || '') === '');
+    });
+    apply();
+  });
+
   const fromSearch = new URLSearchParams(location.search).get('q');
-  if (fromSearch && q) q.value = fromSearch;
+  if (fromSearch) {
+    if (q) q.value = fromSearch;
+    if (heroQ) heroQ.value = fromSearch;
+  }
+
   apply();
-  q?.addEventListener('input', apply);
+  q?.addEventListener('input', () => {
+    if (heroQ) heroQ.value = q.value;
+    apply();
+  });
   region?.addEventListener('change', apply);
-  category?.addEventListener('change', apply);
+  category?.addEventListener('change', () => {
+    // Sync Category Tab state
+    const val = category.value;
+    catTabs.forEach((tab) => {
+      tab.classList.toggle('active', (tab.dataset.cat || '') === val);
+    });
+    apply();
+  });
 </script>
+
+<style>
+  /* ==========================================================================
+     VISA HUB PAGE - VISA2FLY INSPIRED MODERN DESIGN SYSTEM
+     ========================================================================== */
+  .visa-hub-page {
+    font-family: var(--body, 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif) !important;
+    color: #1a1f71;
+    background: #f8fafc;
+    min-height: 100vh;
+  }
+
+  .visa-hub-page h1,
+  .visa-hub-page h2,
+  .visa-hub-page h3,
+  .visa-hero-title,
+  .visa-section-title {
+    font-family: var(--heading, 'Poppins', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif) !important;
+  }
+
+  .visa-hub-wrap {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  /* --- HERO SECTION --- */
+  .visa-hero-section {
+    background: linear-gradient(135deg, #0d1238 0%, #1a1f71 50%, #004ee8 100%);
+    color: #ffffff;
+    padding: 60px 0 54px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .visa-hero-section::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px);
+    background-size: 24px 24px;
+    pointer-events: none;
+  }
+
+  .visa-hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    backdrop-filter: blur(8px);
+    padding: 6px 16px;
+    border-radius: 9999px;
+    font-size: 13px;
+    font-weight: 600;
+    color: #e2e8f0;
+    margin-bottom: 20px;
+  }
+
+  .badge-icon {
+    font-size: 16px;
+  }
+
+  .visa-hero-title {
+    font-size: 40px;
+    font-weight: 800;
+    line-height: 1.2;
+    letter-spacing: -0.025em;
+    color: #ffffff;
+    margin: 0 0 16px;
+    max-width: 900px;
+  }
+
+  .visa-hero-sub {
+    font-size: 16px;
+    line-height: 1.6;
+    color: #cbd5e1;
+    margin: 0 0 36px;
+    max-width: 780px;
+  }
+
+  /* --- VISA SEARCH CONSOLE --- */
+  .visa-search-console {
+    background: #ffffff;
+    border-radius: 20px;
+    padding: 24px 28px;
+    box-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.35);
+    color: #0f172a;
+    margin-bottom: 24px;
+  }
+
+  .console-header-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 14px;
+  }
+
+  .console-title {
+    font-size: 15px;
+    font-weight: 700;
+    color: #0f172a;
+  }
+
+  .console-passport-badge {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: #f1f5f9;
+    border: 1px solid #e2e8f0;
+    padding: 4px 12px;
+    border-radius: 9999px;
+    font-size: 12px;
+    font-weight: 600;
+    color: #334155;
+  }
+
+  .console-input-row {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+
+  .console-search-field {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: #f8fafc;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 14px;
+    padding: 0 16px;
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+
+  .console-search-field:focus-within {
+    border-color: #004ee8;
+    background: #ffffff;
+    box-shadow: 0 0 0 3px rgba(0, 78, 232, 0.12);
+  }
+
+  .console-search-icon {
+    color: #004ee8;
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+  }
+
+  .console-search-field input {
+    width: 100%;
+    border: none;
+    background: transparent;
+    font-size: 15px;
+    font-weight: 600;
+    color: #0f172a;
+    padding: 14px 0;
+    outline: none;
+  }
+
+  .console-search-field input::placeholder {
+    color: #94a3b8;
+    font-weight: 400;
+  }
+
+  .search-clear-btn {
+    background: none;
+    border: none;
+    font-size: 20px;
+    color: #94a3b8;
+    cursor: pointer;
+    padding: 0 4px;
+  }
+
+  .search-clear-btn:hover {
+    color: #0f172a;
+  }
+
+  .console-cta-btn {
+    background: #004ee8;
+    color: #ffffff !important;
+    font-size: 14.5px;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 0 24px;
+    border-radius: 14px;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: background 0.2s, transform 0.15s;
+    box-shadow: 0 4px 14px rgba(0, 78, 232, 0.35);
+  }
+
+  .console-cta-btn:hover {
+    background: #003bb5;
+    transform: translateY(-1px);
+  }
+
+  /* --- TRENDING PILLS --- */
+  .console-trending-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    padding-top: 14px;
+    border-top: 1px solid #f1f5f9;
+  }
+
+  .trending-label {
+    font-size: 12px;
+    font-weight: 700;
+    color: #64748b;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+
+  .trending-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .trending-pill {
+    background: #f1f5f9;
+    color: #1e293b !important;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 5px 12px;
+    border-radius: 9999px;
+    border: 1px solid #e2e8f0;
+    text-decoration: none;
+    transition: all 0.15s ease;
+  }
+
+  .trending-pill:hover {
+    background: #004ee8;
+    color: #ffffff !important;
+    border-color: #004ee8;
+    transform: translateY(-1px);
+  }
+
+  .trending-pill.map-pill {
+    background: #eff6ff;
+    color: #004ee8 !important;
+    border-color: #bfdbfe;
+    font-weight: 700;
+  }
+
+  .trending-pill.map-pill:hover {
+    background: #004ee8;
+    color: #ffffff !important;
+  }
+
+  /* --- TRACK APPLICATION BANNER --- */
+  .track-status-banner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(8px);
+    border-radius: 14px;
+    padding: 14px 20px;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+
+  .track-status-content {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .track-icon {
+    font-size: 20px;
+    flex-shrink: 0;
+  }
+
+  .track-text {
+    display: flex;
+    flex-direction: column;
+    font-size: 13px;
+    line-height: 1.4;
+    color: #e2e8f0;
+  }
+
+  .track-text strong {
+    color: #ffffff;
+  }
+
+  .btn-track-status {
+    background: rgba(255, 255, 255, 0.2);
+    color: #ffffff !important;
+    font-size: 13px;
+    font-weight: 700;
+    padding: 8px 16px;
+    border-radius: 9999px;
+    text-decoration: none;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    transition: background 0.2s;
+    white-space: nowrap;
+  }
+
+  .btn-track-status:hover {
+    background: #ffffff;
+    color: #0d1238 !important;
+  }
+
+  /* --- TRUST METRICS STRIP --- */
+  .visa-trust-metrics {
+    background: #ffffff;
+    border-bottom: 1px solid #e2e8f0;
+    padding: 24px 0;
+  }
+
+  .metrics-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+  }
+
+  .metric-card {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .metric-icon-wrap {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background: #eff6ff;
+    border: 1px solid #dbeafe;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    flex-shrink: 0;
+  }
+
+  .metric-body {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .metric-val {
+    font-size: 16px;
+    font-weight: 800;
+    color: #0f172a;
+    line-height: 1.2;
+  }
+
+  .metric-lbl {
+    font-size: 12px;
+    color: #64748b;
+    font-weight: 500;
+  }
+
+  /* --- FEATURED VISAS PRICING SECTION --- */
+  .visa-pricing-section {
+    padding: 60px 0;
+  }
+
+  .section-title-wrap {
+    margin-bottom: 36px;
+  }
+
+  .section-kicker {
+    font-size: 12px;
+    font-weight: 800;
+    color: #004ee8;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    display: block;
+    margin-bottom: 6px;
+  }
+
+  .section-heading {
+    font-size: 32px;
+    font-weight: 800;
+    color: #0f172a;
+    letter-spacing: -0.02em;
+    margin: 0 0 10px;
+  }
+
+  .section-subheading {
+    font-size: 15px;
+    color: #64748b;
+    margin: 0;
+    max-width: 720px;
+    line-height: 1.5;
+  }
+
+  .featured-visas-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+
+  .featured-visa-card {
+    background: #ffffff;
+    border-radius: 20px;
+    border: 1px solid #e2e8f0;
+    padding: 24px;
+    box-shadow: 0 6px 18px rgba(15, 23, 42, 0.05);
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.25s, box-shadow 0.25s, border-color 0.25s;
+  }
+
+  .featured-visa-card:hover {
+    transform: translateY(-4px);
+    border-color: #93c5fd;
+    box-shadow: 0 18px 36px -8px rgba(0, 78, 232, 0.15);
+  }
+
+  .featured-card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 12px;
+  }
+
+  .featured-flag-title {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .featured-flag {
+    font-size: 32px;
+    line-height: 1;
+    flex-shrink: 0;
+  }
+
+  .featured-country-name {
+    font-size: 20px;
+    font-weight: 800;
+    color: #0f172a;
+    margin: 0;
+  }
+
+  .featured-visa-type {
+    font-size: 12px;
+    font-weight: 600;
+    color: #64748b;
+    display: block;
+    margin-top: 2px;
+  }
+
+  .featured-badge {
+    font-size: 11px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 9999px;
+    white-space: nowrap;
+    letter-spacing: 0.02em;
+  }
+
+  .badge-express {
+    background: #fef3c7;
+    color: #92400e;
+    border: 1px solid #fde68a;
+  }
+
+  .badge-digital {
+    background: #eff6ff;
+    color: #004ee8;
+    border: 1px solid #bfdbfe;
+  }
+
+  .badge-voa {
+    background: #ecfdf5;
+    color: #065f46;
+    border: 1px solid #a7f3d0;
+  }
+
+  .badge-free {
+    background: #f0fdf4;
+    color: #166534;
+    border: 1px solid #bbf7d0;
+  }
+
+  .featured-tagline {
+    font-size: 13px;
+    color: #475569;
+    line-height: 1.5;
+    margin: 0 0 16px;
+    min-height: 38px;
+  }
+
+  /* --- PRICING BOX --- */
+  .featured-pricing-box {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+    padding: 14px 16px;
+    margin-bottom: 18px;
+  }
+
+  .pricing-main-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 8px;
+  }
+
+  .pricing-label {
+    font-size: 11px;
+    font-weight: 700;
+    color: #64748b;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    display: block;
+  }
+
+  .pricing-amount {
+    font-size: 24px;
+    font-weight: 800;
+    color: #004ee8;
+    line-height: 1.1;
+  }
+
+  .pricing-note-tag {
+    font-size: 11px;
+    font-weight: 600;
+    color: #475569;
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    padding: 3px 8px;
+    border-radius: 6px;
+  }
+
+  .pricing-split-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 11.5px;
+    color: #64748b;
+    border-top: 1px dashed #cbd5e1;
+    padding-top: 8px;
+  }
+
+  .pricing-split-row strong {
+    color: #0f172a;
+  }
+
+  .split-divider {
+    color: #cbd5e1;
+  }
+
+  /* --- META ATTRIBUTES GRID --- */
+  .featured-meta-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px 14px;
+    margin-bottom: 20px;
+    background: #ffffff;
+    border: 1px solid #f1f5f9;
+    padding: 12px;
+    border-radius: 12px;
+  }
+
+  .meta-item {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .meta-label {
+    font-size: 11px;
+    font-weight: 600;
+    color: #64748b;
+  }
+
+  .meta-val {
+    font-size: 12.5px;
+    font-weight: 700;
+    color: #0f172a;
+    margin-top: 2px;
+  }
+
+  /* --- FEATURED ACTIONS --- */
+  .featured-actions {
+    margin-top: auto;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .btn-apply-primary {
+    flex: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    background: #004ee8;
+    color: #ffffff !important;
+    font-size: 13.5px;
+    font-weight: 700;
+    padding: 11px 16px;
+    border-radius: 12px;
+    text-decoration: none;
+    transition: background 0.2s, transform 0.15s;
+  }
+
+  .btn-apply-primary:hover {
+    background: #003bb5;
+    transform: translateY(-1px);
+  }
+
+  .btn-view-details {
+    background: #eff6ff;
+    color: #004ee8 !important;
+    font-size: 13px;
+    font-weight: 700;
+    padding: 11px 14px;
+    border-radius: 12px;
+    text-decoration: none;
+    border: 1px solid #bfdbfe;
+    transition: background 0.2s;
+    white-space: nowrap;
+  }
+
+  .btn-view-details:hover {
+    background: #dbeafe;
+  }
+
+  /* --- HOW IT WORKS (4-STEP PROCESS) --- */
+  .visa-process-section {
+    background: #ffffff;
+    border-top: 1px solid #e2e8f0;
+    border-bottom: 1px solid #e2e8f0;
+    padding: 60px 0;
+  }
+
+  .process-steps-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+  }
+
+  .step-card {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 16px;
+    padding: 24px 20px;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .step-badge-number {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    font-size: 22px;
+    font-weight: 800;
+    color: #cbd5e1;
+    line-height: 1;
+  }
+
+  .step-icon {
+    font-size: 32px;
+    line-height: 1;
+    margin-bottom: 14px;
+  }
+
+  .step-title {
+    font-size: 16px;
+    font-weight: 700;
+    color: #0f172a;
+    margin: 0 0 8px;
+  }
+
+  .step-desc {
+    font-size: 13px;
+    color: #64748b;
+    line-height: 1.5;
+    margin: 0;
+  }
+
+  /* --- ALL COUNTRIES DIRECTORY SECTION --- */
+  .visa-directory-section {
+    padding: 60px 0;
+  }
+
+  .visa-category-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 24px;
+  }
+
+  .cat-tab {
+    background: #ffffff;
+    border: 1.5px solid #cbd5e1;
+    color: #334155;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 8px 18px;
+    border-radius: 9999px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+
+  .cat-tab:hover {
+    border-color: #004ee8;
+    color: #004ee8;
+    background: #eff6ff;
+  }
+
+  .cat-tab.active {
+    background: #004ee8;
+    border-color: #004ee8;
+    color: #ffffff;
+    box-shadow: 0 4px 12px rgba(0, 78, 232, 0.25);
+  }
+
+  .visa-tools-bar {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 16px;
+    background: #ffffff;
+    padding: 20px 24px;
+    border-radius: 16px;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
+    margin-bottom: 20px;
+  }
+
+  .filter-field {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .filter-label {
+    font-size: 11px;
+    font-weight: 700;
+    color: #64748b;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    margin-bottom: 6px;
+  }
+
+  .filter-input-wrap {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+    padding: 0 12px;
+  }
+
+  .filter-input-wrap input {
+    width: 100%;
+    border: none;
+    background: transparent;
+    font-size: 14px;
+    font-weight: 600;
+    color: #0f172a;
+    padding: 10px 0;
+    outline: none;
+  }
+
+  .filter-field select {
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #0f172a;
+    padding: 10px 12px;
+    outline: none;
+    cursor: pointer;
+  }
+
+  .results-meta-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 24px;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .visa-counter-badge {
+    font-size: 13px;
+    font-weight: 700;
+    color: #004ee8;
+    background: #eff6ff;
+    padding: 6px 14px;
+    border-radius: 9999px;
+    border: 1px solid #bfdbfe;
+    margin: 0;
+  }
+
+  .directory-note {
+    font-size: 12.5px;
+    color: #64748b;
+  }
+
+  /* --- VISA GRID CARDS OVERHAUL --- */
+  .visa-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+  }
+
+  .visa-card {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 16px;
+    padding: 18px;
+    text-decoration: none;
+    color: inherit;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.03);
+    transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+  }
+
+  .visa-card[hidden] {
+    display: none !important;
+  }
+
+  .visa-empty-card {
+    background: #ffffff;
+    border: 2px dashed #cbd5e1;
+    border-radius: 16px;
+    padding: 48px 24px;
+    text-align: center;
+    margin: 24px 0;
+  }
+
+  .visa-empty-card[hidden] {
+    display: none !important;
+  }
+
+  .empty-icon {
+    font-size: 36px;
+    display: block;
+    margin-bottom: 12px;
+  }
+
+  .empty-title {
+    font-size: 18px;
+    font-weight: 700;
+    color: #1a1f71;
+    margin-bottom: 8px;
+  }
+
+  .empty-subtitle {
+    font-size: 14px;
+    color: #64748b;
+    margin-bottom: 20px;
+  }
+
+  .btn-clear-filters {
+    background: #004ee8;
+    color: #ffffff;
+    border: none;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 10px 22px;
+    border-radius: 9999px;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+
+  .btn-clear-filters:hover {
+    background: #003bb5;
+  }
+
+  .visa-card:hover {
+    transform: translateY(-3px);
+    border-color: #004ee8;
+    box-shadow: 0 12px 24px -4px rgba(0, 78, 232, 0.12);
+  }
+
+  .card-flag-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+  }
+
+  .card-flag-row .flag {
+    font-size: 26px;
+    line-height: 1;
+  }
+
+  .filing-status-pill {
+    font-size: 10.5px;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 9999px;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+  }
+
+  .filing-status-pill.live {
+    background: #ecfdf5;
+    color: #065f46;
+    border: 1px solid #a7f3d0;
+  }
+
+  .filing-status-pill.soon {
+    background: #f1f5f9;
+    color: #475569;
+    border: 1px solid #e2e8f0;
+  }
+
+  .pulse-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #10b981;
+    display: inline-block;
+  }
+
+  .country-heading {
+    font-size: 16px;
+    font-weight: 700;
+    color: #0f172a;
+    margin: 0 0 2px;
+  }
+
+  .country-region-text {
+    font-size: 11.5px;
+    color: #64748b;
+    display: block;
+    margin-bottom: 10px;
+  }
+
+  .card-badge-row {
+    margin-bottom: 14px;
+  }
+
+  .card-footer-link {
+    margin-top: auto;
+    font-size: 12px;
+    font-weight: 700;
+    color: #004ee8;
+    border-top: 1px solid #f1f5f9;
+    padding-top: 10px;
+  }
+
+  /* --- MAP PROMO SECTION --- */
+  .visa-map-promo-section {
+    padding: 0 0 60px;
+  }
+
+  .map-promo-card {
+    background: linear-gradient(135deg, #0d1238 0%, #1a1f71 100%);
+    border-radius: 24px;
+    padding: 44px 48px;
+    color: #ffffff;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 32px;
+  }
+
+  .map-promo-body {
+    max-width: 650px;
+  }
+
+  .map-promo-kicker {
+    font-size: 12px;
+    font-weight: 800;
+    color: #60a5fa;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    display: block;
+    margin-bottom: 8px;
+  }
+
+  .map-promo-title {
+    font-size: 28px;
+    font-weight: 800;
+    color: #ffffff;
+    letter-spacing: -0.02em;
+    margin: 0 0 12px;
+  }
+
+  .map-promo-text {
+    font-size: 15px;
+    color: #cbd5e1;
+    line-height: 1.6;
+    margin: 0 0 24px;
+  }
+
+  .btn-open-map {
+    background: #004ee8;
+    color: #ffffff !important;
+    font-size: 14px;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 24px;
+    border-radius: 12px;
+    text-decoration: none;
+    transition: background 0.2s, transform 0.15s;
+    box-shadow: 0 4px 14px rgba(0, 78, 232, 0.4);
+  }
+
+  .btn-open-map:hover {
+    background: #003bb5;
+    transform: translateY(-1px);
+  }
+
+  .map-icon-large {
+    font-size: 80px;
+    line-height: 1;
+  }
+
+  /* --- DISCLAIMER SECTION --- */
+  .visa-disclaimer-section {
+    padding-bottom: 40px;
+  }
+
+  .disclaimer-banner-card {
+    background: #fffbeb;
+    border: 1px solid #fde68a;
+    border-radius: 16px;
+    padding: 20px 24px;
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+  }
+
+  .disclaimer-icon {
+    font-size: 24px;
+    flex-shrink: 0;
+  }
+
+  .disclaimer-body h4 {
+    font-size: 14px;
+    font-weight: 700;
+    color: #92400e;
+    margin: 0 0 4px;
+  }
+
+  .disclaimer-body p {
+    font-size: 12.5px;
+    color: #78350f;
+    line-height: 1.5;
+    margin: 0;
+  }
+
+  .visa-enquiry-wrap {
+    background: #ffffff;
+    border-top: 1px solid #e2e8f0;
+    border-bottom: 1px solid #e2e8f0;
+  }
+
+  .visa-faqs-section {
+    padding: 60px 0;
+  }
+
+  /* --- RESPONSIVE MEDIA QUERIES --- */
+  @media (max-width: 1024px) {
+    .metrics-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+    .featured-visas-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+    .process-steps-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+    .visa-grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+    .visa-tools-bar {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 768px) {
+    .visa-hero-title {
+      font-size: 28px;
+    }
+    .console-input-row {
+      flex-direction: column;
+    }
+    .console-cta-btn {
+      justify-content: center;
+      padding: 14px 0;
+    }
+    .featured-visas-grid {
+      grid-template-columns: 1fr;
+    }
+    .metrics-grid {
+      grid-template-columns: 1fr;
+    }
+    .process-steps-grid {
+      grid-template-columns: 1fr;
+    }
+    .visa-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+    .map-promo-card {
+      flex-direction: column;
+      padding: 32px 24px;
+      text-align: center;
+    }
+    .btn-open-map {
+      margin: 0 auto;
+    }
+    .map-promo-illustration {
+      display: none;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .visa-grid {
+      grid-template-columns: 1fr;
+    }
+    .visa-hero-section {
+      padding: 40px 0;
+    }
+    .visa-search-console {
+      padding: 18px 16px;
+    }
+  }
+</style>

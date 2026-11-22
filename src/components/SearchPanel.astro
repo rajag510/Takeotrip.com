@@ -178,6 +178,25 @@ const back = addDays(depart, 7);
   const ret = document.querySelector<HTMLInputElement>('#return');
   const departInput = document.querySelector<HTMLInputElement>('#depart');
   const addReturn = document.querySelector<HTMLButtonElement>('[data-add-return]');
+
+  // Ensure fresh, upcoming dates on client load
+  const todayIso = new Date().toISOString().slice(0, 10);
+  if (departInput) {
+    departInput.min = todayIso;
+    if (!departInput.value || departInput.value < todayIso) {
+      const nextDate = new Date();
+      nextDate.setDate(nextDate.getDate() + 7);
+      departInput.value = nextDate.toISOString().slice(0, 10);
+    }
+  }
+  if (ret) {
+    ret.min = departInput?.value || todayIso;
+    if (!ret.value || ret.value < ret.min) {
+      const returnDate = new Date(departInput?.value || todayIso);
+      returnDate.setDate(returnDate.getDate() + 7);
+      ret.value = returnDate.toISOString().slice(0, 10);
+    }
+  }
   const paintDate = (input: HTMLInputElement | null) => {
     const field = input?.closest('.date-field');
     const face = dateFace(input?.value || '');
@@ -223,6 +242,22 @@ const back = addDays(depart, 7);
   const hotelForm = document.querySelector<HTMLFormElement>('#panel-hotels form');
   const checkIn = hotelForm?.querySelector<HTMLInputElement>('[name="checkIn"]');
   const checkOut = hotelForm?.querySelector<HTMLInputElement>('[name="checkOut"]');
+  if (checkIn) {
+    checkIn.min = todayIso;
+    if (!checkIn.value || checkIn.value < todayIso) {
+      const d = new Date();
+      d.setDate(d.getDate() + 7);
+      checkIn.value = d.toISOString().slice(0, 10);
+    }
+  }
+  if (checkOut) {
+    checkOut.min = checkIn?.value || todayIso;
+    if (!checkOut.value || checkOut.value <= (checkIn?.value || todayIso)) {
+      const d = new Date(checkIn?.value || todayIso);
+      d.setDate(d.getDate() + 3);
+      checkOut.value = d.toISOString().slice(0, 10);
+    }
+  }
   const syncHotel = () => { if (checkIn?.value && checkOut) checkOut.min = checkIn.value; };
   checkIn?.addEventListener('change', syncHotel);
   syncHotel();

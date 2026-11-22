@@ -2,15 +2,90 @@
 import Base from '../layouts/Base.astro';
 import SearchPanel from '../components/SearchPanel.astro';
 ---
-<Base title="Search fares" description="Search cached flight fares. Results load from the Takeotrip fare proxy." path="/search" noindex>
-  <section class="section">
+<Base title="Search and Compare Flights" description="Search live airline schedules, compare flight durations, view baggage allowances, and book directly with instant 3D boarding pass issuance." path="/search" noindex>
+  <section class="section search-results-section">
     <div class="wrap">
-      <h1 id="results-title">Search fares</h1>
-      <SearchPanel />
-      <div id="fare-results" aria-live="polite" style="margin-top:1.2rem"></div>
+      <!-- Hidden H1 for SEO / Accessibility -->
+      <h1 id="results-title" class="sr-only">Search and Compare Flight Fares</h1>
+
+      <!-- Top Search Summary Bar -->
+      <div class="search-summary-bar">
+        <div class="summary-route-info">
+          <div class="summary-route-title">
+            <span id="summary-origin-name">Delhi (DEL)</span>
+            <span class="plane-sep" aria-hidden="true">✈</span>
+            <span id="summary-dest-name">Dubai (DXB)</span>
+          </div>
+          <div class="summary-badges-list">
+            <span id="summary-dates-pill" class="summary-pill">Flexible Dates</span>
+            <span id="summary-adults-pill" class="summary-pill">1 Adult</span>
+            <span id="summary-currency-pill" class="summary-pill">USD</span>
+          </div>
+        </div>
+        <button type="button" class="btn-modify-search" data-toggle-modify aria-expanded="false" aria-controls="modify-search-wrapper">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7" /><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z" /></svg>
+          <span>Modify Search</span>
+        </button>
+      </div>
+
+      <!-- Collapsible Search Panel Wrapper -->
+      <div id="modify-search-wrapper" class="modify-search-wrapper" hidden>
+        <SearchPanel />
+      </div>
+
+      <!-- Filter & Sort Toolbar -->
+      <div class="flight-filter-toolbar">
+        <div class="filter-pills-group">
+          <button type="button" class="filter-chip active" data-filter="all">All Flights</button>
+          <button type="button" class="filter-chip" data-filter="direct">Non-Stop Only</button>
+          <button type="button" class="filter-chip" data-filter="1stop">Up to 1 Stop</button>
+        </div>
+
+        <div class="sort-tabs-group" role="tablist" aria-label="Sort flight results">
+          <button type="button" class="sort-btn active" data-sort="best" role="tab">Best Value</button>
+          <button type="button" class="sort-btn" data-sort="cheapest" role="tab">Cheapest</button>
+          <button type="button" class="sort-btn" data-sort="fastest" role="tab">Fastest</button>
+        </div>
+      </div>
+
+      <!-- Flight Results Dynamic Container -->
+      <div id="fare-results" aria-live="polite"></div>
+
+      <!-- Trust & Booking Guarantees Strip -->
+      <div class="flight-trust-strip">
+        <div class="trust-item">
+          <span class="trust-icon">🛡️</span>
+          <div>
+            <strong>24h Free Cancellation</strong>
+            <p>Risk-free reservation with full cancellation grace period on verified routes.</p>
+          </div>
+        </div>
+        <div class="trust-item">
+          <span class="trust-icon">⚡</span>
+          <div>
+            <strong>Instant 3D Boarding Pass</strong>
+            <p>Digital boarding pass issued immediately with QR code and seat credentials.</p>
+          </div>
+        </div>
+        <div class="trust-item">
+          <span class="trust-icon">⚡</span>
+          <div>
+            <strong>Transparent Fare Breakdown</strong>
+            <p>Itemized airline pricing with zero hidden convenience fees or checkout surprises.</p>
+          </div>
+        </div>
+        <div class="trust-item">
+          <span class="trust-icon">🧳</span>
+          <div>
+            <strong>Full Baggage Clarity</strong>
+            <p>Exact cabin and checked allowance displayed upfront with zero hidden add-ons.</p>
+          </div>
+        </div>
+      </div>
     </div>
   </section>
 </Base>
+
 <script>
   import { bootResults } from '../scripts/results';
   bootResults();

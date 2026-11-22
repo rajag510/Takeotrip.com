@@ -71,6 +71,10 @@ const month = new Intl.DateTimeFormat('en-CA', {
     const monthInput = form?.querySelector<HTMLInputElement>('[name="month"]');
     if (!form || !grid || !note || !error || !monthInput) return;
 
+    if (!monthInput.value || monthInput.value < istToday().slice(0, 7)) {
+      monthInput.value = istToday().slice(0, 7);
+    }
+
     async function load() {
       const data = new FormData(form);
       const origin = String(data.get('origin') || '').trim();
@@ -103,6 +107,8 @@ const month = new Intl.DateTimeFormat('en-CA', {
       const lead = (first.getUTCDay() + 6) % 7;
       const count = new Date(Date.UTC(year, monthNumber, 0)).getUTCDate();
       const today = istToday();
+      const activeFares = (body.days || []).filter((d) => d.href && d.price > 0 && d.date >= today);
+      const minPrice = activeFares.length ? Math.min(...activeFares.map((d) => d.price)) : Infinity;
       for (const label of weekday) {
         const cell = document.createElement('div');
         cell.className = 'cal-dow';
@@ -137,15 +143,25 @@ const month = new Intl.DateTimeFormat('en-CA', {
         }
         const link = document.createElement('a');
         link.className = 'cal-day';
+        const isLowest = fare.price === minPrice;
+        if (isLowest) {
+          link.classList.add('is-lowest');
+        }
         link.href = fare.href;
         link.target = '_blank';
         link.rel = 'noopener noreferrer';
-        link.setAttribute('aria-label', `${date}, ${formatMoney(fare.price, 'INR')}. Recent price, not live. Opens Aviasales.`);
+        link.setAttribute('aria-label', `${date}, ${formatMoney(fare.price, 'INR')}.${isLowest ? ' Lowest fare of the month.' : ''} Recent price, not live. Opens Aviasales.`);
         const num = document.createElement('span');
         num.textContent = String(day);
         const price = document.createElement('strong');
         price.textContent = formatMoney(fare.price, 'INR');
         link.append(num, price);
+        if (isLowest) {
+          const badge = document.createElement('span');
+          badge.className = 'cal-best-badge';
+          badge.textContent = 'Best';
+          link.append(badge);
+        }
         grid.append(link);
       }
       if (!body.days?.length) error.textContent = 'No recent prices came back for that month.';

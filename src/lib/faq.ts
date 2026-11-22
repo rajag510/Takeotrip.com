@@ -345,7 +345,7 @@ export const visaMapFaqs: FaqItem[] = [
   },
   {
     q: 'What if the map and the embassy disagree?',
-    a: 'Use the embassy, immigration, or consulate page. The map can lag, and two official pages can disagree, as the Thailand stay length does. The list shows the date we checked and a source link when we have one. Do not treat a colour as newer than the government page. If you need a visa, read the country page before you pay.',
+    a: 'Use the embassy, immigration, or consulate page. The map can lag, and two official pages can disagree, as the Thailand stay length does. The list shows a source link when we have one. Do not treat a colour as newer than the government page. If you need a visa, read the country page before you pay.',
   },
 ];
 

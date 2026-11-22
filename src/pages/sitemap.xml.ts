@@ -36,6 +36,8 @@ export const GET: APIRoute = async () => {
     '/esim',
     '/hotels/dubai',
     '/hotels/bangkok',
+    '/hotels/singapore',
+    '/hotels/bali',
     journalBase,
     journalGroups.news.path,
     journalGroups.guides.path,

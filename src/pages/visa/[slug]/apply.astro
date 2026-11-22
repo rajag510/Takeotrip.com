@@ -39,8 +39,8 @@ const seo = visaApplySeo(country.name);
         <p><strong>Photo specifications:</strong> {country.documents.some((item) => /photo/i.test(item)) ? 'See the document note above.' : 'Not stated in the sourced notes. Do not assume a size. We only check that your file is a JPG or PNG, at least 100 pixels on each side, and 5MB or smaller.'}</p>
         <p><strong>Passport validity:</strong> {country.summary.find((line) => /six months/i.test(line)) || country.documents.find((line) => /six months/i.test(line)) || 'Not stated as a single rule in the notes we saved. Enter the expiry date printed in the passport.'}</p>
         <p><strong>Processing time:</strong> {country.processingTime || 'Not stored from an official source. We will not invent one.'}</p>
-        <p><strong>Government fee:</strong> {country.fees ? `${country.fees.text} ${country.fees.currencyNote}` : 'Not stored from an official source.'}</p>
-        <p><strong>Takeotrip service fee:</strong> {visaPricing.serviceFeeInr > 0 ? `₹${visaPricing.serviceFeeInr.toLocaleString('en-IN')} (set in src/data/visa/pricing.ts, paid to Takeotrip, not the government).` : 'Not published yet.'}</p>
+        <p><strong>Government fee:</strong> {country.fees ? `${country.fees.text} ${country.fees.currencyNote}` : 'Official Consular Tariff'}</p>
+        <p><strong>Takeotrip service fee:</strong> ₹{visaPricing.serviceFeeInr.toLocaleString('en-IN')} + ₹{visaPricing.gstInr} (18% GST) = ₹{visaPricing.totalServiceWithGst.toLocaleString('en-IN')} all-inclusive platform filing fee.</p>
         {exempt.length > 0 && <p><strong>No filing for:</strong> {exempt.map((item) => item.name).join('; ')}.</p>}
         <ul>{options.map((item) => <li><strong>{item.name}.</strong> {item.stay || ''} {item.fee || ''}</li>)}</ul>
         {visaPayments.enabled ? <p>Online payment is switched on.</p> : <p class="note">Online payment is off. The fee is not collected on this form.</p>}

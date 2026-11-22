@@ -1,0 +1,23 @@
+---
+import Base from '../../layouts/Base.astro';
+import Enquiry from '../../components/Enquiry.astro';
+---
+<Base title="Hotels in Bali" description="Hotels and villas in Bali, by area. Ubud, Seminyak, Canggu, and Uluwatu. No fake rankings or invented rates." path="/hotels/bali">
+  <section class="section">
+    <div class="wrap prose">
+      <p class="note"><a href="/hotels">Search hotels</a></p>
+      <h1>Hotels in Bali</h1>
+      <p>Bali offers vastly different experiences depending on where you stay. Takeotrip does not publish static nightly rates or subjective star rankings because room tariffs fluctuate dynamically.</p>
+      <h2>Which Bali area fits your stay</h2>
+      <ul>
+        <li><strong>Seminyak.</strong> Beach clubs, boutique shopping, and modern villas within walking distance of high-end dining.</li>
+        <li><strong>Canggu.</strong> Surf breaks, creative cafes, and relaxed villas. Traffic can be heavy on the coastal shortcut roads.</li>
+        <li><strong>Ubud.</strong> Rainforest valleys, private pool wellness sanctuaries, and cultural centers in the central uplands.</li>
+        <li><strong>Uluwatu & Jimbaran.</strong> Dramatic limestone cliffs, ocean-view luxury resorts, and quiet sunset seafood bays.</li>
+      </ul>
+      <h2>Airport and visa guidelines</h2>
+      <p>Ngurah Rai International Airport (DPS) is in Denpasar. Travel times to Ubud or Uluwatu can exceed an hour depending on time of arrival. Review the <a href="/visa/indonesia">Indonesia visa requirements</a> before paying for non-refundable bookings. Search real-time rooms from the <a href="/hotels">hotels page</a>. <a href="/currency-converter">Currency converter</a>.</p>
+    </div>
+  </section>
+  <Enquiry level="h2" form="bali-hotel-enquiry" title="Ask which Bali area fits your trip" intro="Tell us your travel month, whether you want jungle wellness or coastal beach clubs, and party size. We provide straightforward area guidance." />
+</Base>
