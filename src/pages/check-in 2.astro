@@ -1,0 +1,30 @@
+---
+import Base from '../layouts/Base.astro';
+import { checkInCarriers, CONFIRM_NOTE, FACT_CHECKED } from '../data/airline-facts';
+---
+<Base title="Airline check-in times" description="Official web check-in and PNR links. Windows are quoted only when the airline page stated them on 16 November 2026." path="/check-in">
+  <section class="section">
+    <div class="wrap">
+      <p class="note"><a href="/baggage">Baggage allowance</a></p>
+      <h1>Airline check-in</h1>
+      <p class="lead">Checked on {FACT_CHECKED}. {CONFIRM_NOTE} A clock time appears only when that airline’s page stated it. Codeshare tickets often check in with the operating airline.</p>
+      <div class="guide-grid">
+        {checkInCarriers.map((item) => (
+          <article class="feature" id={item.id}>
+            <h2>{item.name}</h2>
+            <p class="note">Checked on {FACT_CHECKED}. {CONFIRM_NOTE}</p>
+            {item.window && <p><strong>Web check-in window.</strong> {item.window}</p>}
+            {item.reporting && <p><strong>Airport.</strong> {item.reporting}</p>}
+            {item.notes.map((note) => <p>{note}</p>)}
+            <p>
+              <a href={item.webCheckInUrl} rel="noopener noreferrer">{item.webCheckInLabel}</a>
+              {item.pnrUrl && item.pnrUrl !== item.webCheckInUrl && (
+                <> · <a href={item.pnrUrl} rel="noopener noreferrer">{item.pnrLabel}</a></>
+              )}
+            </p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+</Base>

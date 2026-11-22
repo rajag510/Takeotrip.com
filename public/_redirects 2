@@ -1,0 +1,11 @@
+/guides/baggage-web-check-in /baggage 301
+/guides/baggage-web-check-in/ /baggage 301
+/tools/currency /currency-converter 301
+/tools/currency/ /currency-converter 301
+/tools/budget /trip-budget-calculator 301
+/tools/budget/ /trip-budget-calculator 301
+/hi/flights/delhi-se-dubai /flights/delhi-to-dubai 301
+/hi/flights/delhi-se-goa /flights/delhi-to-goa 301
+/favicon.ico /brand/favicon.ico 200
+/hi/flights/* /flights 301
+/visa/track/* /visa/track 200

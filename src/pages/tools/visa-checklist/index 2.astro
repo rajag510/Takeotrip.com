@@ -1,0 +1,26 @@
+---
+import Base from '../../../layouts/Base.astro';
+import { visaBySlug } from '../../../lib/visa';
+
+const slugs = ['united-arab-emirates', 'thailand', 'cambodia', 'vietnam', 'indonesia', 'malaysia', 'philippines'];
+const countries = slugs.map((slug) => visaBySlug(slug)).filter((country) => country !== undefined);
+---
+<Base title="Visa document checklist" description="Tick off visa documents for the seven countries Takeotrip already files. The list is copied from those visa notes." path="/tools/visa-checklist">
+  <section class="section">
+    <div class="wrap">
+      <p class="note"><a href="/tools">Travel tools</a> · <a href="/visa">Visa notes</a></p>
+      <h1>Visa document checklist</h1>
+      <p class="lead">These lists copy the documents already on the visa pages. They are not a new requirement and not a decision that your file is complete. Confirm each item on the official site.</p>
+      <div class="guide-grid">
+        {countries.map((country) => (
+          <article class="feature">
+            <h2><span aria-hidden="true">{country.flag}</span> {country.name}</h2>
+            <p>{country.documents.length} document line{country.documents.length === 1 ? '' : 's'} on the official visa note.</p>
+            <p><a href={`/tools/visa-checklist/${country.slug}`}>Open the checklist</a></p>
+          </article>
+        ))}
+      </div>
+      <p><a href="/currency-converter">Currency converter</a></p>
+    </div>
+  </section>
+</Base>

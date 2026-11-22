@@ -1,0 +1,126 @@
+---
+import Base from '../../layouts/Base.astro';
+import FareCalendar from '../../components/FareCalendar.astro';
+import Picture from '../../components/Picture.astro';
+import { routes } from '../../data/routes';
+import { photos } from '../../data/site';
+import { searchFlights } from '../../lib/flight-search';
+import { renderFareRegion } from '../../lib/flight-card';
+import { addDays, defaultDepart } from '../../lib/format';
+import { siteOrigin } from '../../lib/env';
+
+export function getStaticPaths() {
+  return routes.filter((route) => route.lang === 'en').map((route) => ({ params: { slug: route.slug }, props: { route } }));
+}
+const { route } = Astro.props;
+const depart = defaultDepart();
+const back = addDays(depart, 6);
+const snapshot = await searchFlights({
+  origin: route.origin,
+  destination: route.destination,
+  depart,
+  returnDate: back,
+  adults: 1,
+  currency: 'INR',
+  trip: 'round',
+  subid: `takeotrip-route-${route.slug}`,
+});
+const origin = siteOrigin(Astro.site);
+const crumbs = {
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: origin },
+    { '@type': 'ListItem', position: 2, name: 'Flights', item: `${origin}/flights` },
+    { '@type': 'ListItem', position: 3, name: route.title, item: `${origin}/flights/${route.slug}` },
+  ],
+};
+const offers = snapshot.source === 'live' ? [{
+  '@type': 'ItemList',
+  itemListElement: snapshot.results.slice(0, 5).map((fare, index) => ({
+    '@type': 'ListItem',
+    position: index + 1,
+    item: {
+      '@type': 'Offer',
+      name: `${fare.airlineName} ${route.title}`,
+      price: fare.price,
+      priceCurrency: fare.currency,
+      availability: 'https://schema.org/LimitedAvailability',
+      url: `${origin}/flights/${route.slug}`,
+      description: 'Cached fare. Price may change before payment.',
+      itemOffered: {
+        '@type': 'Flight',
+        departureAirport: { '@type': 'Airport', iataCode: route.origin },
+        arrivalAirport: { '@type': 'Airport', iataCode: route.destination },
+      },
+    },
+  })),
+}] : [];
+const imageKey = route.image as keyof typeof photos | undefined;
+const frame = imageKey ? photos[imageKey] : undefined;
+const visaSlug = ({
+  DXB: 'united-arab-emirates',
+  LON: 'united-kingdom',
+  NYC: 'united-states',
+  SIN: 'singapore',
+  BKK: 'thailand',
+  MLE: 'maldives',
+} as Record<string, string>)[route.destination];
+---
+<Base title={route.title} description={route.description} path={`/flights/${route.slug}`} jsonLd={[crumbs, ...offers]}>
+  <article class="section">
+    <div class="wrap">
+      <p class="note">{route.kicker}</p>
+      <h1>{route.title}</h1>
+      {frame && imageKey && (
+        <Picture name={imageKey} alt={frame.alt} widths={[640, 960]} width={960} height={640} sizes="(max-width: 800px) 100vw, 960px" />
+      )}
+      {route.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+      {visaSlug && <p><a href={`/visa/${visaSlug}`}>Visa notes for Indian passports on this route</a></p>}
+      <p><a href="/currency-converter">Currency converter</a> for the cash you plan to carry. It is a reference rate, not a fare.</p>
+      <h2>Cached fares</h2>
+      <div
+        id="fare-results"
+        aria-live="polite"
+        data-origin={route.origin}
+        data-destination={route.destination}
+        data-depart={depart}
+        data-return={back}
+        data-subid={`takeotrip-route-${route.slug}`}
+        set:html={renderFareRegion(snapshot)}
+      />
+      <h2>Fare calendar</h2>
+      <p>Recent prices found by travellers, not live. Choosing a day opens Aviasales for that date.</p>
+      <FareCalendar origin={route.origin} destination={route.destination} autoload={true} subid={`takeotrip-cal-${route.slug}`} />
+      <h2>Season</h2>
+      <ul>{route.seasons.map((item) => <li><strong>{item.name}.</strong> {item.text}</li>)}</ul>
+      <h2>Before you book</h2>
+      <ul>{route.tips.map((tip) => <li>{tip}</li>)}</ul>
+      {route.relatedPosts.length > 0 && (
+        <>
+          <h2>From the Travel Journal</h2>
+          <ul>{route.relatedPosts.map((slug) => <li><a href={`/traveljournal/${slug}`}>{slug.replace(/-/g, ' ')}</a></li>)}</ul>
+        </>
+      )}
+    </div>
+  </article>
+</Base>
+<script>
+  import { renderFareRegion } from '../../lib/flight-card';
+  const root = document.querySelector<HTMLElement>('#fare-results');
+  if (root?.dataset.origin) {
+    const params = new URLSearchParams({
+      origin: root.dataset.origin,
+      destination: root.dataset.destination || '',
+      depart: root.dataset.depart || '',
+      return: root.dataset.return || '',
+      adults: '1',
+      currency: 'INR',
+      trip: 'round',
+      subid: root.dataset.subid || 'takeotrip-route',
+    });
+    fetch(`/api/flights?${params}`).then(async (response) => {
+      const data = await response.json();
+      if (data.source === 'live') root.innerHTML = renderFareRegion(data);
+    }).catch(() => {});
+  }
+</script>

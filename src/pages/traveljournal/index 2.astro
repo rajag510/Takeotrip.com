@@ -1,0 +1,30 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Faq from '../../components/Faq.astro';
+import { readingMinutes } from '../../lib/format';
+import { blogFaqs, faqPageLd } from '../../lib/faq';
+import { journalBase, journalPostPath } from '../../lib/journal';
+const posts = (await getCollection('blog')).filter((post) => !post.data.draft).sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+---
+<Base title="Travel Journal" description="Travel Journal: travel tips and route guides in English. No invented fare averages." path={journalBase}
+  jsonLd={[faqPageLd(blogFaqs)]}
+>
+  <section class="section journal-page">
+    <div class="wrap">
+      <h1>Travel Journal</h1>
+      <p class="lead">Travel tips and route guides in English. No invented fare averages.</p>
+      <div class="deals">
+        {posts.map((post) => (
+          <a class="post-card" href={journalPostPath(post.id)} style="padding:1rem;text-decoration:none;color:inherit">
+            <p class="note">{post.data.category}</p>
+            <h2>{post.data.title}</h2>
+            <p>{post.data.description}</p>
+            <p class="note">{readingMinutes(post.body || '')} min · {post.data.author}</p>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+  <Faq heading="Travel Journal: FAQs" items={blogFaqs} />
+</Base>

@@ -1,0 +1,27 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import { readingMinutes } from '../../lib/format';
+import { journalBase, journalGroups, journalPostPath } from '../../lib/journal';
+const group = journalGroups.guides;
+const posts = (await getCollection('blog')).filter((post) => group.ids.includes(post.id as typeof group.ids[number]));
+---
+<Base title={group.title} description={group.description} path={group.path}>
+  <section class="section">
+    <div class="wrap">
+      <p class="note"><a href={journalBase}>All stories</a> · <a href={journalGroups.news.path}>Travel news</a> · <a href={journalGroups.tips.path}>Travel tips</a></p>
+      <h1>Travel guides</h1>
+      <p class="lead">{group.description}</p>
+      <div class="deals">
+        {posts.map((post) => (
+          <a class="post-card" href={journalPostPath(post.id)} style="padding:1rem;text-decoration:none;color:inherit">
+            <p class="note">{post.data.category}</p>
+            <h2>{post.data.title}</h2>
+            <p>{post.data.description}</p>
+            <p class="note">{readingMinutes(post.body || '')} min · {post.data.author}</p>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+</Base>

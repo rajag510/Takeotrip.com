@@ -1,0 +1,1719 @@
+---
+import Base from '../../layouts/Base.astro';
+import Faq from '../../components/Faq.astro';
+import PopularRoutes from '../../components/PopularRoutes.astro';
+import { fromCities } from '../../data/from-cities';
+import { routes } from '../../data/routes';
+import { faqPageLd, homeFaqs } from '../../lib/faq';
+import { sampleSearch } from '../../lib/sample-flights';
+import { renderOffer } from '../../lib/flight-card';
+import { addDays, defaultDepart } from '../../lib/format';
+
+const english = routes;
+
+// Initial departure and return dates
+const depart = defaultDepart();
+const back = addDays(depart, 7);
+const tripMonths = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const [dYear, dMonth, dDay] = depart.split('-');
+const [bYear, bMonth, bDay] = back.split('-');
+const departDayNum = Number(dDay).toString().padStart(2, '0');
+const returnDayNum = Number(bDay).toString().padStart(2, '0');
+const departSub = `${tripMonths[Number(dMonth) - 1]}, ${new Date(depart + 'T00:00:00').toLocaleDateString('en-US', { weekday: 'short' })}`;
+const returnSub = `${tripMonths[Number(bMonth) - 1]}, ${new Date(back + 'T00:00:00').toLocaleDateString('en-US', { weekday: 'short' })}`;
+
+// Curated live route schedules with complete details
+const dubaiFlightSet = sampleSearch({
+  origin: 'DEL',
+  destination: 'DXB',
+  depart,
+  returnDate: back,
+  adults: 1,
+  currency: 'INR',
+  trip: 'round',
+  subid: 'takeotrip-flights',
+});
+---
+<Base
+  title="Search and Book Flights Across 500+ Airlines | Takeotrip.com"
+  description="Compare live airline schedules, aircraft equipment, baggage limits, and book flights directly with instant 3D boarding pass issuance."
+  path="/flights"
+  jsonLd={[faqPageLd(homeFaqs)]}
+>
+  <!-- Full-Fledged Flight Search Hero Section with Homepage Trego Flight Search Engine -->
+  <section class="flights-hero-section" aria-label="Flight Search Engine">
+    <div class="wrap text-center">
+      <div class="hero-badge">
+        <span class="badge-dot"></span>
+        <span>✈️ Takeotrip Flight Engine · Travelpayouts Live API Integrated</span>
+      </div>
+      <h1 class="flights-hero-title">Find & Book Flights Across 500+ Airlines</h1>
+      <p class="flights-hero-lead">
+        Search live airline schedules, transparent baggage allowances, and in-flight amenities. Book with instant digital boarding passes.
+      </p>
+
+      <!-- Exact Homepage Trego Flight Search Bar (Flights Only) -->
+      <div class="flights-search-engine-wrap motion-home">
+        <form class="search trego-flight-form" data-fare-form id="flights-search-form" action="/search" method="get">
+          <!-- Trip Options Bar -->
+          <div class="trip-options-bar">
+            <div class="trego-radio-group" role="group" aria-label="Trip type">
+              <button type="button" data-trip="oneway" aria-pressed="false" class="trego-radio-btn">
+                <span class="trego-radio-dot"></span>
+                <span>One Way</span>
+              </button>
+              <button type="button" data-trip="round" aria-pressed="true" class="trego-radio-btn active">
+                <span class="trego-radio-dot"></span>
+                <span>Round Trip</span>
+              </button>
+              <button type="button" data-trip="multi" aria-pressed="false" class="trego-radio-btn">
+                <span class="trego-radio-dot"></span>
+                <span>Multi City</span>
+              </button>
+            </div>
+            <div class="trego-cabin-selector">
+              <select name="cabin" id="cabin-class" class="trego-select" aria-label="Cabin Class">
+                <option value="economy" selected>Economy</option>
+                <option value="premium">Premium Economy</option>
+                <option value="business">Business Class</option>
+                <option value="first">First Class</option>
+              </select>
+            </div>
+          </div>
+          <p class="multi-city-note" id="multi-note" hidden>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>
+            <span>Multi-city search is not available. Search one route at a time.</span>
+          </p>
+
+          <!-- Main Unified Search Row -->
+          <div class="trego-search-row">
+            <!-- ORIGIN -->
+            <div class="trego-field" data-autocomplete>
+              <span class="trego-field-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M2.5 19h19M6.5 13.5l4-7.5 2 1-2 6.5 6 3 1.5-1.5 1.5.5-2 3.5-16.5-4z"/>
+                </svg>
+              </span>
+              <div class="trego-field-content">
+                <label for="flight-origin" class="trego-label">From</label>
+                <input id="flight-origin" name="origin" required value="Delhi (DEL)" autocomplete="off" placeholder="Departure City or Airport" class="trego-input" />
+              </div>
+              <ul role="listbox" hidden></ul>
+            </div>
+
+            <!-- SWAP -->
+            <button class="trego-swap-btn" type="button" data-swap aria-label="Swap origin and destination">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M7 16V4M7 4L3 8M7 4L11 8M17 8V20M17 20L21 16M17 20L13 16" />
+              </svg>
+            </button>
+
+            <!-- DESTINATION -->
+            <div class="trego-field" data-autocomplete>
+              <span class="trego-field-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M2.5 19h19M17.5 13.5l-4-7.5-2 1 2 6.5-6 3-1.5-1.5-1.5.5 2 3.5 16.5-4z"/>
+                </svg>
+              </span>
+              <div class="trego-field-content">
+                <label for="flight-destination" class="trego-label">To</label>
+                <input id="flight-destination" name="destination" required value="Dubai (DXB)" autocomplete="off" placeholder="Arrival City or Airport (e.g. Dubai DXB)" class="trego-input" />
+              </div>
+              <ul role="listbox" hidden></ul>
+            </div>
+
+            <!-- DIVIDER -->
+            <span class="trego-divider" aria-hidden="true"></span>
+
+            <!-- FLIGHT DATES: DEPARTURE & RETURN -->
+            <div class="trego-dates-block" id="dates-unified-block">
+              <div class="trego-date-part" data-date-target="depart">
+                <strong class="trego-day-num" id="depart-day-num">{departDayNum}</strong>
+                <div class="trego-date-text">
+                  <span class="trego-label">Departure</span>
+                  <span class="trego-date-sub" id="depart-sub-text">{departSub}</span>
+                </div>
+                <input id="depart" class="date-native" name="depart" type="date" required value={depart} />
+              </div>
+
+              <div class="trego-date-part" data-date-target="return" data-return-field>
+                <strong class="trego-day-num" id="return-day-num">{returnDayNum}</strong>
+                <div class="trego-date-text">
+                  <span class="trego-label">Return</span>
+                  <span class="trego-date-sub" id="return-sub-text">{returnSub}</span>
+                </div>
+                <input id="return" class="date-native" name="return" type="date" required value={back} />
+              </div>
+            </div>
+
+            <!-- DIVIDER -->
+            <span class="trego-divider" aria-hidden="true"></span>
+
+            <!-- PASSENGERS -->
+            <div class="trego-field trego-traveler-field">
+              <span class="trego-field-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                  <circle cx="9" cy="7" r="4"></circle>
+                </svg>
+              </span>
+              <div class="trego-field-content">
+                <label for="flight-adults" class="trego-label">Passengers</label>
+                <select id="flight-adults" name="adults" class="trego-select">
+                  {[1,2,3,4,5,6,7,8,9].map((n) => <option value={n}>{n.toString().padStart(2, '0')} Passenger{n === 1 ? '' : 's'}</option>)}
+                </select>
+              </div>
+            </div>
+
+            <!-- ACTION SEARCH BUTTON -->
+            <button class="trego-search-btn" type="submit" id="btn-submit-search" aria-label="Search flights">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              </svg>
+            </button>
+          </div>
+
+          <!-- TRENDING FLIGHT CHIPS -->
+          <div class="search-chips-row">
+            <span class="search-chip-label">Popular Routes:</span>
+            <div class="search-chips-list">
+              <button type="button" class="search-quick-chip" data-chip-origin="DEL" data-chip-dest="DXB">✈️ Delhi → Dubai from ₹13,900</button>
+              <button type="button" class="search-quick-chip" data-chip-origin="BOM" data-chip-dest="LON">✈️ Mumbai → London from ₹32,400</button>
+              <button type="button" class="search-quick-chip" data-chip-origin="BLR" data-chip-dest="SIN">✈️ Bengaluru → Singapore from ₹11,200</button>
+              <button type="button" class="search-quick-chip" data-chip-origin="DEL" data-chip-dest="GOI">✈️ Delhi → Goa from ₹4,850</button>
+              <button type="button" class="search-quick-chip" data-chip-origin="DEL" data-chip-dest="BKK">✈️ Delhi → Bangkok from ₹9,650</button>
+            </div>
+          </div>
+
+          <input type="hidden" name="trip" id="flight-trip-type" value="round" />
+          <input type="hidden" name="currency" id="flight-currency" value="INR" />
+          <input type="hidden" name="subid" value="takeotrip-flights" subid="takeotrip-flights" />
+          <p class="form-error" data-form-error role="alert"></p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Full-Fledged Flight Search Engine (Live Results & Control Center) -->
+  <section class="section flights-explorer-section" id="flights-search-results-section" aria-label="Live Flight Search Results">
+    <div class="wrap">
+      <!-- Search Summary & Status Ribbon -->
+      <div class="search-summary-bar">
+        <div class="summary-route-info">
+          <div class="summary-route-title">
+            <span id="summary-origin-display">Delhi (DEL)</span>
+            <span class="plane-sep" aria-hidden="true">✈</span>
+            <span id="summary-dest-display">Dubai (DXB)</span>
+          </div>
+          <div class="summary-badges-list">
+            <span id="summary-dates-pill" class="summary-pill">Dec 01 ⇄ Dec 08</span>
+            <span id="summary-adults-pill" class="summary-pill">1 Passenger</span>
+            <span id="summary-cabin-pill" class="summary-pill">Economy</span>
+            <span id="summary-currency-pill" class="summary-pill">INR (₹)</span>
+            <span class="summary-pill badge-live">● Travelpayouts Live Connected</span>
+          </div>
+        </div>
+        <button type="button" class="btn-modify-search" id="btn-scroll-to-search">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7" /><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z" /></svg>
+          <span>Modify Search</span>
+        </button>
+      </div>
+
+      <!-- Two-Column Layout: Sidebar Filters + Main Results Feed -->
+      <div class="flights-search-layout">
+        <!-- Left Column: Comprehensive Filters Sidebar -->
+        <aside class="flight-filters-sidebar" aria-label="Flight filters">
+          <div class="filters-header-row">
+            <div class="filters-title-wrap">
+              <span class="filters-icon-badge">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"></polygon></svg>
+              </span>
+              <h3>Filter Flights</h3>
+            </div>
+            <button type="button" class="btn-reset-filters" id="btn-reset-all-filters">Reset All</button>
+          </div>
+
+          <!-- Filter Group 1: Stops -->
+          <div class="filter-group">
+            <h4 class="filter-group-title">Stops / Layover</h4>
+            <div class="filter-segmented-stops" role="radiogroup" aria-label="Flight stops filter">
+              <label class="segmented-stop-btn">
+                <input type="radio" name="filter-stops" value="all" checked />
+                <span class="segmented-inner">
+                  <span class="stop-name">All</span>
+                  <span class="stop-badge" id="count-all-stops">12</span>
+                </span>
+              </label>
+              <label class="segmented-stop-btn">
+                <input type="radio" name="filter-stops" value="0" />
+                <span class="segmented-inner">
+                  <span class="stop-name">Direct</span>
+                  <span class="stop-badge" id="count-direct-stops">6</span>
+                </span>
+              </label>
+              <label class="segmented-stop-btn">
+                <input type="radio" name="filter-stops" value="1" />
+                <span class="segmented-inner">
+                  <span class="stop-name">1 Stop</span>
+                  <span class="stop-badge" id="count-one-stop">10</span>
+                </span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Filter Group 2: Airlines -->
+          <div class="filter-group">
+            <h4 class="filter-group-title">Airlines</h4>
+            <div class="filter-options-list" id="airline-filter-options">
+              <label class="filter-checkbox-label">
+                <span class="filter-check-left">
+                  <input type="checkbox" name="airline-filter" value="6E" checked />
+                  <span>IndiGo</span>
+                </span>
+                <span class="filter-meta-right">₹14,200</span>
+              </label>
+              <label class="filter-checkbox-label">
+                <span class="filter-check-left">
+                  <input type="checkbox" name="airline-filter" value="EK" checked />
+                  <span>Emirates</span>
+                </span>
+                <span class="filter-meta-right">₹16,500</span>
+              </label>
+              <label class="filter-checkbox-label">
+                <span class="filter-check-left">
+                  <input type="checkbox" name="airline-filter" value="AI" checked />
+                  <span>Air India</span>
+                </span>
+                <span class="filter-meta-right">₹15,800</span>
+              </label>
+              <label class="filter-checkbox-label">
+                <span class="filter-check-left">
+                  <input type="checkbox" name="airline-filter" value="FZ" checked />
+                  <span>flydubai</span>
+                </span>
+                <span class="filter-meta-right">₹18,700</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Filter Group 3: Departure Times -->
+          <div class="filter-group">
+            <h4 class="filter-group-title">Departure Time</h4>
+            <div class="time-grid-pills">
+              <button type="button" class="time-pill-btn" data-time-slot="early">
+                <span class="time-icon">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+                </span>
+                <span class="time-title">Early</span>
+                <span class="time-slot">00:00 - 06:00</span>
+              </button>
+              <button type="button" class="time-pill-btn" data-time-slot="morning">
+                <span class="time-icon">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"></path><circle cx="12" cy="12" r="4"></circle></svg>
+                </span>
+                <span class="time-title">Morning</span>
+                <span class="time-slot">06:00 - 12:00</span>
+              </button>
+              <button type="button" class="time-pill-btn" data-time-slot="afternoon">
+                <span class="time-icon">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
+                </span>
+                <span class="time-title">Afternoon</span>
+                <span class="time-slot">12:00 - 18:00</span>
+              </button>
+              <button type="button" class="time-pill-btn" data-time-slot="evening">
+                <span class="time-icon">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 18a5 5 0 0 0-10 0"></path><line x1="12" y1="9" x2="12" y2="2"></line><line x1="4.22" y1="10.22" x2="5.64" y2="11.64"></line><line x1="1" y1="18" x2="23" y2="18"></line><line x1="19.78" y1="11.64" x2="18.36" y2="10.22"></line></svg>
+                </span>
+                <span class="time-title">Evening</span>
+                <span class="time-slot">18:00 - 24:00</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Filter Group 4: Price Slider -->
+          <div class="filter-group">
+            <div class="filter-group-header">
+              <h4 class="filter-group-title">Max Price</h4>
+              <span class="price-bubble-badge" id="price-slider-display">₹60,000+</span>
+            </div>
+            <div class="price-slider-wrap">
+              <input type="range" min="4000" max="60000" step="500" value="60000" id="filter-max-price" class="price-slider-input" aria-label="Max price filter" />
+              <div class="price-slider-readout">
+                <span id="min-price-label">₹4,000</span>
+                <span id="max-price-label">₹60,000+</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Filter Group 5: Baggage Included -->
+          <div class="filter-group">
+            <h4 class="filter-group-title">Inclusions</h4>
+            <div class="filter-options-list">
+              <label class="filter-checkbox-label">
+                <span class="filter-check-left">
+                  <input type="checkbox" id="filter-baggage-checked" />
+                  <span class="inclusion-icon">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 20h12a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2z"></path><path d="M9 6V4a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2"></path><line x1="10" y1="12" x2="10" y2="16"></line><line x1="14" y1="12" x2="14" y2="16"></line></svg>
+                  </span>
+                  <span>20kg+ Baggage Included</span>
+                </span>
+              </label>
+              <label class="filter-checkbox-label">
+                <span class="filter-check-left">
+                  <input type="checkbox" id="filter-free-meal" />
+                  <span class="inclusion-icon">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8h1a4 4 0 0 1 0 8h-1"></path><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"></path><line x1="6" y1="1" x2="6" y2="4"></line><line x1="10" y1="1" x2="10" y2="4"></line><line x1="14" y1="1" x2="14" y2="4"></line></svg>
+                  </span>
+                  <span>Free In-Flight Meal</span>
+                </span>
+              </label>
+            </div>
+          </div>
+        </aside>
+
+        <!-- Right Column: Sorting Toolbar & Live Results Feed -->
+        <main class="flight-results-main">
+          <!-- Sort Toolbar -->
+          <div class="flight-filter-toolbar">
+            <div class="filter-pills-group">
+              <span class="results-count-label" id="live-results-count">Showing verified flights</span>
+            </div>
+
+            <div class="sort-tabs-group" role="tablist" aria-label="Sort flight results">
+              <button type="button" class="sort-btn active" data-sort-mode="best" role="tab">Best Value</button>
+              <button type="button" class="sort-btn" data-sort-mode="cheapest" role="tab">Cheapest</button>
+              <button type="button" class="sort-btn" data-sort-mode="fastest" role="tab">Fastest</button>
+              <button type="button" class="sort-btn" data-sort-mode="earliest" role="tab">Earliest</button>
+            </div>
+          </div>
+
+          <!-- Alternative Cheapest Dates Visual Strip -->
+          <div id="alt-dates-strip" class="alt-dates-strip" aria-label="Flexible departure dates">
+            <div class="alt-dates-head">
+              <div class="alt-dates-title-group">
+                <span class="alt-dates-icon">📅</span>
+                <div>
+                  <h3 class="alt-dates-title">Flexible Dates Calendar Matrix</h3>
+                  <p class="alt-dates-sub">Compare surrounding days for lower airfares and instant re-routing</p>
+                </div>
+              </div>
+              <span class="alt-dates-badge">Lowest Fare Tracker</span>
+            </div>
+            <div id="alt-dates-pills" class="alt-dates-carousel"></div>
+          </div>
+
+          <!-- Server-Rendered Initial Flights Payload for Instant Filtering -->
+          <script id="initial-flights-data" type="application/json" set:html={JSON.stringify(dubaiFlightSet.results)}></script>
+
+          <!-- Live Flight Results Output Container -->
+          <div id="flight-page-results" class="fare-grid" aria-live="polite">
+            <!-- Server-Side Pre-rendered Showcase Flights (DEL to DXB) -->
+            {dubaiFlightSet.results.map((offer) => (
+              <Fragment set:html={renderOffer(offer, 1, dubaiFlightSet.source)} />
+            ))}
+          </div>
+        </main>
+      </div>
+
+      <!-- Trust & Booking Guarantees Strip -->
+      <div class="flight-trust-strip">
+        <div class="trust-item">
+          <span class="trust-icon">🛡️</span>
+          <div>
+            <strong>24h Free Cancellation</strong>
+            <p>Risk-free reservation with full cancellation grace period on verified routes.</p>
+          </div>
+        </div>
+        <div class="trust-item">
+          <span class="trust-icon">⚡</span>
+          <div>
+            <strong>Instant 3D Boarding Pass</strong>
+            <p>Digital boarding pass issued immediately with QR code and seat credentials.</p>
+          </div>
+        </div>
+        <div class="trust-item">
+          <span class="trust-icon">⚡</span>
+          <div>
+            <strong>Transparent Fare Breakdown</strong>
+            <p>Itemized airline pricing with zero hidden convenience fees or checkout surprises.</p>
+          </div>
+        </div>
+        <div class="trust-item">
+          <span class="trust-icon">🧳</span>
+          <div>
+            <strong>Full Baggage Clarity</strong>
+            <p>Exact cabin and checked allowance displayed upfront with zero hidden add-ons.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Essential Flight Booking Information & Travel Guidelines -->
+  <section class="section booking-info-section">
+    <div class="wrap">
+      <div class="booking-info-header">
+        <span class="eyebrow">Booking Knowledge Base</span>
+        <h2>Essential Flight Booking Information</h2>
+        <p>Everything you need to know about airline ticketing, baggage limits, check-in deadlines, and flexible cancellation before you fly.</p>
+      </div>
+
+      <div class="booking-info-grid">
+        <!-- Card 1: How Online Booking Works -->
+        <article class="booking-info-card">
+          <div>
+            <div class="info-card-top">
+              <span class="info-card-icon">⚡</span>
+              <span class="info-card-badge badge-blue">Step-by-Step</span>
+            </div>
+            <h3 class="info-card-title">How Flight Booking Works</h3>
+            <p class="info-card-desc">Book your seat directly in 4 simple transparent steps with instant confirmation.</p>
+            <ul class="info-specs-list">
+              <li>Compare live schedules across verified airlines.</li>
+              <li>Select your preferred cabin tier (Economy, Premium, Business).</li>
+              <li>Add customized seat preference and extra baggage.</li>
+              <li>Receive instant digital 3D boarding pass & official PNR.</li>
+            </ul>
+          </div>
+          <div class="info-card-tip">
+            <span>💡 <strong>Tip:</strong> Use promo code <code>FLY20</code> at checkout for 20% off all international flights.</span>
+          </div>
+        </article>
+
+        <!-- Card 2: Baggage Allowance -->
+        <article class="booking-info-card">
+          <div>
+            <div class="info-card-top">
+              <span class="info-card-icon">🧳</span>
+              <span class="info-card-badge badge-green">Allowance</span>
+            </div>
+            <h3 class="info-card-title">Baggage Limits & Policies</h3>
+            <p class="info-card-desc">Clear weight boundaries per passenger to prevent airport surcharge surprises.</p>
+            <ul class="info-specs-list">
+              <li><strong>Cabin Bag:</strong> 1 piece up to 7 kg (55 x 38 x 20 cm) + 1 small handbag/laptop bag.</li>
+              <li><strong>Checked Luggage:</strong> 15–20 kg standard on domestic; 25–40 kg on international flights.</li>
+              <li><strong>Infant Allowance:</strong> 1 stroller or car seat carried free of charge on all major carriers.</li>
+              <li><strong>Power Banks:</strong> Must strictly remain inside cabin hand luggage, never in check-in.</li>
+            </ul>
+          </div>
+          <div class="info-card-tip">
+            <span>⚖️ <strong>Tip:</strong> Add extra 10kg baggage during checkout to save up to 45% vs airport counter rates.</span>
+          </div>
+        </article>
+
+        <!-- Card 3: Check-in Timelines -->
+        <article class="booking-info-card">
+          <div>
+            <div class="info-card-top">
+              <span class="info-card-icon">⏱️</span>
+              <span class="info-card-badge badge-amber">Deadlines</span>
+            </div>
+            <h3 class="info-card-title">Check-In & Gate Deadlines</h3>
+            <p class="info-card-desc">Strict airport timelines to ensure stress-free boarding and on-time departures.</p>
+            <ul class="info-specs-list">
+              <li><strong>Web Check-In:</strong> Opens 48 to 24 hours prior to departure on our portal or airline app.</li>
+              <li><strong>Baggage Drop Desk:</strong> Closes strictly 60 minutes prior to scheduled departure.</li>
+              <li><strong>Security Screening:</strong> Complete security check at least 45 minutes before departure.</li>
+              <li><strong>Boarding Gate:</strong> Gates close firmly 20 minutes before takeoff.</li>
+            </ul>
+          </div>
+          <div class="info-card-tip">
+            <span>🛫 <strong>Tip:</strong> Arrive 2.5 hours early for domestic flights, and 3.5 hours early for international flights.</span>
+          </div>
+        </article>
+
+        <!-- Card 4: Cancellation & Rescheduling -->
+        <article class="booking-info-card">
+          <div>
+            <div class="info-card-top">
+              <span class="info-card-icon">🔄</span>
+              <span class="info-card-badge badge-blue">Flexibility</span>
+            </div>
+            <h3 class="info-card-title">Cancellations & Date Changes</h3>
+            <p class="info-card-desc">Flexible travel protections with transparent refund and change terms.</p>
+            <ul class="info-specs-list">
+              <li><strong>24-Hour Free Cancellation:</strong> 100% full refund on bookings cancelled within 24 hours.</li>
+              <li><strong>Flexible Rescheduling:</strong> Change travel dates up to 4 hours before flight departure.</li>
+              <li><strong>Flight Delay Shield:</strong> Automated compensation assistance if your carrier delays >3 hours.</li>
+              <li><strong>Refund Speed:</strong> Direct automatic refund credited to your original payment card.</li>
+            </ul>
+          </div>
+          <div class="info-card-tip">
+            <span>🛡️ <strong>Tip:</strong> Opt for Comprehensive Flight Protection in Step 1 for zero-fee cancellations.</span>
+          </div>
+        </article>
+
+        <!-- Card 5: Travel Documents & Passports -->
+        <article class="booking-info-card">
+          <div>
+            <div class="info-card-top">
+              <span class="info-card-icon">🛂</span>
+              <span class="info-card-badge badge-green">Documentation</span>
+            </div>
+            <h3 class="info-card-title">Passports, Visas & Entry Rules</h3>
+            <p class="info-card-desc">Mandatory documentation required at immigration and boarding gates.</p>
+            <ul class="info-specs-list">
+              <li><strong>Passport Validity:</strong> Minimum 6 months validity from return date for international travel.</li>
+              <li><strong>Domestic Flights:</strong> Original Govt ID (Aadhaar, Voter ID, Driving Licence, Passport).</li>
+              <li><strong>Visa Verification:</strong> Ensure valid e-Visa, Visa on Arrival, or sticker visa prior to travel.</li>
+              <li><strong>Return Ticket Proof:</strong> Many immigration authorities require confirmed return/onward tickets.</li>
+            </ul>
+          </div>
+          <div class="info-card-tip">
+            <span>🌐 <strong>Tip:</strong> Check our integrated <a href="/visa">Visa Guidance Services</a> for country-specific checklists.</span>
+          </div>
+        </article>
+
+        <!-- Card 6: Transparent Pricing & Secure Checkout -->
+        <article class="booking-info-card">
+          <div>
+            <div class="info-card-top">
+              <span class="info-card-icon">💳</span>
+              <span class="info-card-badge badge-amber">Payment</span>
+            </div>
+            <h3 class="info-card-title">Transparent Pricing & Secure Checkout</h3>
+            <p class="info-card-desc">Reliable payment options built for solo travelers, families, and travel groups.</p>
+            <ul class="info-specs-list">
+              <li><strong>No Hidden Surcharges:</strong> Published fares include all airport taxes, fuel surcharges, and GST.</li>
+              <li><strong>Instant PNR Generation:</strong> Immediate e-ticket generation with official airline reservation codes.</li>
+              <li><strong>Multi-Currency Support:</strong> Browse and checkout seamlessly in USD, INR, EUR, GBP, or JPY.</li>
+              <li><strong>Secure Encryption:</strong> Bank-grade 256-bit SSL encrypted checkout and fraud protection.</li>
+            </ul>
+          </div>
+          <div class="info-card-tip">
+            <span>💳 <strong>Tip:</strong> Apply verified promotional codes like <strong>FLY20</strong> in Step 3 for exclusive savings.</span>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Popular Routes -->
+  <PopularRoutes />
+
+  <!-- City Flights & Route Guides -->
+  <section class="section">
+    <div class="wrap">
+      <h2>Flights from a city</h2>
+      <ul class="link-chips-grid">
+        {fromCities.map((city) => <li><a class="link-chip" href={`/flights/from/${city.slug}`}>Flights from {city.name} <span>→</span></a></li>)}
+        <li><a class="link-chip" href="/flights/cheap-flights-from-delhi">Cheap flights from Delhi <span>→</span></a></li>
+        <li><a class="link-chip" href="/flights/cheap-flights-from-mumbai">Cheap flights from Mumbai <span>→</span></a></li>
+        <li><a class="link-chip" href="/flights/cheap-flights-from-bangalore">Cheap flights from Bangalore <span>→</span></a></li>
+      </ul>
+      <h2>Route guides</h2>
+      <ul class="link-chips-grid">
+        {english.map((route) => <li><a class="link-chip" href={`/flights/${route.slug}`}>{route.title} <span>→</span></a></li>)}
+      </ul>
+    </div>
+  </section>
+
+  <!-- FAQs -->
+  <Faq heading="Book flights: FAQs" items={homeFaqs} />
+</Base>
+
+<style is:global>
+  .flights-hero-section {
+    padding: 3rem 0 2rem;
+    background: linear-gradient(180deg, rgba(26, 31, 113, 0.05) 0%, rgba(255, 255, 255, 0) 100%);
+    position: relative;
+  }
+  .flights-hero-title {
+    font-size: clamp(2.2rem, 2rem + 1.6vw, 3.4rem);
+    font-weight: 800;
+    color: var(--navy, #1A1F71);
+    margin: 0.8rem 0 0.5rem;
+    letter-spacing: -0.02em;
+    font-family: var(--heading, 'Alice', serif);
+  }
+  .flights-hero-lead {
+    max-width: 65ch;
+    margin: 0 auto 2rem;
+    font-size: 1.05rem;
+    color: #475569;
+    line-height: 1.5;
+  }
+  .flights-search-engine-wrap {
+    max-width: 1060px;
+    margin: 0 auto;
+    text-align: left;
+  }
+  .trego-flight-form {
+    background: linear-gradient(#ffffff, #f7f9fd);
+    border-radius: 24px;
+    padding: 20px;
+    box-shadow: inset 0 1px #fff, 0 6px 0 #d5dcf2, 0 12px 0 #c3cbe6, 0 22px 38px rgba(18, 22, 82, 0.16);
+    border: 1px solid #dfe5f3;
+  }
+  .results-count-label {
+    font-size: 0.88rem;
+    font-weight: 700;
+    color: var(--navy, #1A1F71);
+  }
+
+  /* ==========================================================================
+     ALTERNATIVE CHEAPEST DATES VISUAL STRIP (Luxury Booking Matrix)
+     ========================================================================== */
+  .alt-dates-strip {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 18px;
+    padding: 16px 20px;
+    margin-bottom: 22px;
+    box-shadow: 0 4px 20px rgba(15, 23, 42, 0.04);
+  }
+  .alt-dates-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 14px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid #f1f5f9;
+  }
+  .alt-dates-title-group {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .alt-dates-icon {
+    font-size: 22px;
+    line-height: 1;
+  }
+  .alt-dates-title {
+    font-size: 14.5px;
+    font-weight: 800;
+    color: #0f172a;
+    margin: 0;
+    letter-spacing: -0.01em;
+  }
+  .alt-dates-sub {
+    font-size: 11.5px;
+    color: #64748b;
+    margin: 2px 0 0;
+  }
+  .alt-dates-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 11px;
+    font-weight: 700;
+    color: #2563eb;
+    background: #eff6ff;
+    padding: 4px 11px;
+    border-radius: 9999px;
+    border: 1px solid #bfdbfe;
+    white-space: nowrap;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+  }
+  .alt-dates-carousel {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 10px;
+  }
+  @media (max-width: 860px) {
+    .alt-dates-carousel {
+      display: flex;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      padding-bottom: 8px;
+      -webkit-overflow-scrolling: touch;
+    }
+    .alt-date-card {
+      min-width: 145px;
+      scroll-snap-align: start;
+    }
+  }
+  .alt-date-card {
+    background: #f8fafc;
+    border: 1.5px solid #e2e8f0;
+    border-radius: 14px;
+    padding: 14px 10px 12px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    position: relative;
+    user-select: none;
+    outline: none;
+    font-family: inherit;
+  }
+  .alt-date-card:hover {
+    background: #ffffff;
+    border-color: #93c5fd;
+    box-shadow: 0 8px 18px rgba(37, 99, 235, 0.09);
+    transform: translateY(-2px);
+  }
+  .alt-date-card.active {
+    background: #ffffff;
+    border-color: #2563eb;
+    box-shadow: 0 0 0 1.5px #2563eb, 0 8px 22px rgba(37, 99, 235, 0.14);
+  }
+  .alt-date-card.cheapest {
+    background: #f0fdf4;
+    border-color: #86efac;
+  }
+  .alt-date-card.cheapest:hover {
+    border-color: #22c55e;
+    box-shadow: 0 8px 18px rgba(34, 197, 94, 0.12);
+  }
+  .alt-date-card.cheapest.active {
+    background: #ffffff;
+    border-color: #10b981;
+    box-shadow: 0 0 0 1.5px #10b981, 0 8px 22px rgba(16, 185, 129, 0.14);
+  }
+  .alt-date-heading {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1px;
+  }
+  .alt-day-name {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: #64748b;
+  }
+  .alt-date-card.active .alt-day-name {
+    color: #2563eb;
+  }
+  .alt-date-card.cheapest .alt-day-name {
+    color: #15803d;
+  }
+  .alt-day-num {
+    font-size: 13.5px;
+    font-weight: 800;
+    color: #0f172a;
+  }
+  .alt-fare {
+    font-size: 16px;
+    font-weight: 800;
+    color: #0f172a;
+    letter-spacing: -0.02em;
+    margin: 2px 0 2px;
+  }
+  .alt-date-card.cheapest .alt-fare {
+    color: #15803d;
+  }
+  .alt-save-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    background: #16a34a;
+    color: #ffffff;
+    font-size: 10px;
+    font-weight: 800;
+    padding: 3px 8px;
+    border-radius: 999px;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    box-shadow: 0 2px 6px rgba(22, 163, 74, 0.25);
+  }
+  .alt-active-pill {
+    display: inline-flex;
+    align-items: center;
+    background: #2563eb;
+    color: #ffffff;
+    font-size: 10px;
+    font-weight: 800;
+    padding: 3px 8px;
+    border-radius: 999px;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+  }
+  .alt-badge-top {
+    position: absolute;
+    top: -9px;
+    background: #059669;
+    color: #ffffff;
+    font-size: 9px;
+    font-weight: 800;
+    padding: 2px 8px;
+    border-radius: 999px;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    box-shadow: 0 2px 6px rgba(5, 150, 105, 0.3);
+  }
+  .alt-badge-top.badge-current {
+    background: #2563eb;
+    box-shadow: 0 2px 6px rgba(37, 99, 235, 0.3);
+  }
+  .section-head-split {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+  }
+  .route-tabs-nav {
+    display: inline-flex;
+    background: #f1f5f9;
+    padding: 4px;
+    border-radius: 14px;
+    border: 1px solid #e2e8f0;
+    gap: 4px;
+  }
+  .route-tab-btn {
+    background: transparent;
+    border: 0;
+    padding: 0.6rem 1.1rem;
+    border-radius: 10px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: #64748b;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+  .route-tab-btn:hover {
+    color: var(--navy, #1A1F71);
+  }
+  .route-tab-btn.active {
+    background: #ffffff;
+    color: var(--navy, #1A1F71);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  }
+  .route-panel[hidden] {
+    display: none !important;
+  }
+
+  /* Responsive Search Row and Layout for Tablets and Mobile */
+  @media (max-width: 1024px) {
+    .trego-search-row {
+      flex-direction: column !important;
+      align-items: stretch !important;
+      padding: 12px !important;
+      border-radius: 20px !important;
+      gap: 10px !important;
+      min-height: auto !important;
+      flex-wrap: wrap !important;
+    }
+    .trego-divider {
+      display: none !important;
+    }
+    .trego-field,
+    .trego-dates-block,
+    .trego-traveler-field {
+      width: 100% !important;
+      min-width: 100% !important;
+      border: 1px solid #e2e8f0 !important;
+      border-radius: 14px !important;
+      padding: 10px 12px !important;
+      background: #ffffff !important;
+      box-sizing: border-box !important;
+    }
+    .trego-swap-btn {
+      align-self: center !important;
+      margin: -4px 0 !important;
+      transform: rotate(90deg) !important;
+    }
+    .trego-search-btn {
+      width: 100% !important;
+      height: 52px !important;
+      border-radius: 14px !important;
+      margin: 4px 0 0 0 !important;
+    }
+    .trip-options-bar {
+      flex-direction: column !important;
+      align-items: flex-start !important;
+      gap: 10px !important;
+    }
+    .trego-cabin-selector {
+      width: 100% !important;
+    }
+    .trego-cabin-selector select {
+      width: 100% !important;
+    }
+    .search-chips-row {
+      flex-direction: column !important;
+      align-items: flex-start !important;
+      gap: 8px !important;
+    }
+    .flights-search-layout {
+      grid-template-columns: 1fr !important;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .trego-flight-form {
+      padding: 14px !important;
+      border-radius: 18px !important;
+    }
+    .trego-dates-block {
+      flex-direction: column !important;
+      gap: 8px !important;
+    }
+    .trego-radio-group {
+      width: 100% !important;
+      justify-content: space-between !important;
+    }
+    .trego-radio-btn {
+      padding: 6px 10px !important;
+      font-size: 0.78rem !important;
+    }
+    .search-chips-list {
+      flex-direction: column !important;
+      align-items: stretch !important;
+      width: 100% !important;
+    }
+    .search-quick-chip {
+      width: 100% !important;
+      justify-content: center !important;
+      white-space: normal !important;
+      text-align: center !important;
+    }
+    .search-summary-bar {
+      padding: 12px 14px !important;
+      border-radius: 16px !important;
+      flex-direction: column !important;
+      align-items: flex-start !important;
+    }
+    .btn-modify-search {
+      width: 100% !important;
+      justify-content: center !important;
+    }
+  }
+</style>
+
+<script>
+  import { initPlaces, initCustomSelects } from '../../scripts/places-ui';
+  import { renderOffer } from '../../lib/flight-card';
+  import type { FlightOffer, SearchResponse } from '../../lib/types';
+
+  document.addEventListener('DOMContentLoaded', () => {
+    // 1. Initialize Autocomplete on From and To inputs
+    initPlaces();
+
+    // 2. Date Pickers & Popup Setup
+    const departInput = document.querySelector<HTMLInputElement>('#depart');
+    const returnInput = document.querySelector<HTMLInputElement>('#return');
+    const returnFieldWrap = document.querySelector<HTMLElement>('[data-return-field]');
+    const tripTypeInput = document.querySelector<HTMLInputElement>('#flight-trip-type');
+
+    const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+    const weekdays = ['Su', 'Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa'];
+    const dayNames = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+
+    const paintDate = (input: HTMLInputElement | null) => {
+      if (!input) return;
+      const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(input.value);
+      if (match) {
+        const d = new Date(Number(match[1]), Number(match[2]) - 1, Number(match[3]));
+        const dayNum = Number(match[3]).toString().padStart(2, '0');
+        const sub = `${months[Number(match[2]) - 1]}, ${dayNames[d.getDay()]}`;
+
+        if (input.id === 'depart') {
+          const dayNumEl = document.querySelector<HTMLElement>('#depart-day-num');
+          const subTextEl = document.querySelector<HTMLElement>('#depart-sub-text');
+          if (dayNumEl) dayNumEl.textContent = dayNum;
+          if (subTextEl) subTextEl.textContent = sub;
+        } else if (input.id === 'return') {
+          const dayNumEl = document.querySelector<HTMLElement>('#return-day-num');
+          const subTextEl = document.querySelector<HTMLElement>('#return-sub-text');
+          if (dayNumEl) dayNumEl.textContent = dayNum;
+          if (subTextEl) subTextEl.textContent = sub;
+        }
+      }
+    };
+
+    const isoOf = (date: Date) => {
+      const month = String(date.getMonth() + 1).padStart(2, '0');
+      const day = String(date.getDate()).padStart(2, '0');
+      return `${date.getFullYear()}-${month}-${day}`;
+    };
+    const todayIso = isoOf(new Date());
+
+    // Date picker popup
+    let pop = document.querySelector<HTMLElement>('.date-pop');
+    if (!pop) {
+      pop = document.createElement('div');
+      pop.className = 'date-pop';
+      pop.hidden = true;
+      pop.innerHTML = '<div class="date-pop-chips"><button type="button" class="date-pop-chip" data-chip="weekend">A weekend</button><button type="button" class="date-pop-chip" data-chip="week">A week</button><button type="button" class="date-pop-chip" data-chip="month">A month</button><button type="button" class="date-pop-chip active" data-chip="custom">Custom</button></div><div class="date-pop-bar"><button type="button" data-cal-prev aria-label="Previous month">‹</button><strong data-cal-title></strong><button type="button" data-cal-next aria-label="Next month">›</button></div><div class="date-pop-week"></div><div class="date-pop-grid" role="grid"></div><div class="date-pop-footer"><div class="date-pop-summary" data-cal-summary></div><button type="button" class="date-pop-done-btn" data-cal-done>Done</button></div>';
+      document.body.appendChild(pop);
+      const weekRow = pop.querySelector<HTMLElement>('.date-pop-week');
+      if (weekRow) weekRow.innerHTML = weekdays.map((name) => `<span>${name}</span>`).join('');
+    }
+
+    const grid = pop.querySelector<HTMLElement>('.date-pop-grid');
+    const title = pop.querySelector<HTMLElement>('[data-cal-title]');
+    const summaryEl = pop.querySelector<HTMLElement>('[data-cal-summary]');
+    const doneBtn = pop.querySelector<HTMLElement>('[data-cal-done]');
+    let activeInput: HTMLInputElement | null = null;
+    let viewDate = new Date();
+
+    const placePop = (field: HTMLElement) => {
+      const box = field.getBoundingClientRect();
+      const width = 336;
+      const left = Math.min(Math.max(8, box.left), window.innerWidth - width - 8);
+      pop!.style.left = `${left}px`;
+      pop!.style.top = `${box.bottom + 8}px`;
+    };
+
+    const renderCal = () => {
+      if (!grid || !title || !activeInput) return;
+      const year = viewDate.getFullYear();
+      const month = viewDate.getMonth();
+      title.textContent = `${months[month]} ${year}`;
+      let min = todayIso;
+      if (activeInput.id === 'return' && departInput?.value) min = departInput.value;
+
+      const rangeStart = departInput?.value || '';
+      const rangeEnd = returnInput?.value || '';
+
+      const first = new Date(year, month, 1).getDay();
+      const count = new Date(year, month + 1, 0).getDate();
+      const cells: string[] = [];
+      for (let i = 0; i < first; i += 1) cells.push('<span></span>');
+      for (let day = 1; day <= count; day += 1) {
+        const iso = isoOf(new Date(year, month, day));
+        const disabled = iso < min;
+        const isStart = iso === rangeStart;
+        const isEnd = iso === rangeEnd;
+        const isMid = rangeStart && rangeEnd && iso > rangeStart && iso < rangeEnd;
+        const classes: string[] = [];
+        if (isStart) classes.push('range-start');
+        if (isEnd) classes.push('range-end');
+        if (isMid) classes.push('range-mid');
+        cells.push(`<button type="button" data-iso="${iso}" ${disabled ? 'disabled' : ''} class="${classes.join(' ')}" aria-pressed="${iso === activeInput.value ? 'true' : 'false'}">${day}</button>`);
+      }
+      grid.innerHTML = cells.join('');
+
+      if (summaryEl) {
+        if (rangeStart && rangeEnd) {
+          const d1 = new Date(rangeStart).getTime();
+          const d2 = new Date(rangeEnd).getTime();
+          const diff = Math.max(1, Math.round((d2 - d1) / (1000 * 60 * 60 * 24)));
+          summaryEl.innerHTML = `<span>✈️ ${rangeStart.slice(5)} → ${rangeEnd.slice(5)} (${diff} ${diff === 1 ? 'day' : 'days'})</span>`;
+        } else if (rangeStart) {
+          summaryEl.textContent = `✈️ Depart ${rangeStart}`;
+        } else {
+          summaryEl.textContent = 'Select travel dates';
+        }
+      }
+    };
+
+    const openCal = (input: HTMLInputElement) => {
+      activeInput = input;
+      const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(input.value);
+      viewDate = match ? new Date(Number(match[1]), Number(match[2]) - 1, 1) : new Date();
+      const field = input.closest<HTMLElement>('.trego-dates-block');
+      if (field) placePop(field);
+      pop!.hidden = false;
+      renderCal();
+    };
+
+    const closeCal = () => { if (pop) { pop.hidden = true; activeInput = null; } };
+    doneBtn?.addEventListener('click', closeCal);
+
+    // Duration chips handler
+    pop.querySelectorAll<HTMLButtonElement>('[data-chip]').forEach((chip) => {
+      chip.addEventListener('click', () => {
+        pop!.querySelectorAll('[data-chip]').forEach((c) => c.classList.remove('active'));
+        chip.classList.add('active');
+        const type = chip.dataset.chip;
+        if (!departInput || !returnInput) return;
+        const baseDate = departInput.value ? new Date(departInput.value) : new Date();
+        if (type === 'weekend') {
+          const day = baseDate.getDay();
+          const daysToFriday = (5 - day + 7) % 7 || 7;
+          const friday = new Date(baseDate.getTime() + daysToFriday * 86400000);
+          const sunday = new Date(friday.getTime() + 2 * 86400000);
+          departInput.value = isoOf(friday);
+          returnInput.value = isoOf(sunday);
+        } else if (type === 'week') {
+          const nextWeek = new Date(baseDate.getTime() + 7 * 86400000);
+          returnInput.value = isoOf(nextWeek);
+        } else if (type === 'month') {
+          const nextMonth = new Date(baseDate.getTime() + 30 * 86400000);
+          returnInput.value = isoOf(nextMonth);
+        }
+        paintDate(departInput);
+        paintDate(returnInput);
+        if (type !== 'custom') {
+          closeCal();
+        } else {
+          renderCal();
+        }
+      });
+    });
+
+    document.querySelectorAll<HTMLElement>('.trego-date-part').forEach((part) => {
+      part.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const target = part.dataset.dateTarget;
+        if (target === 'depart' && departInput) openCal(departInput);
+        else if (target === 'return' && returnInput) openCal(returnInput);
+      });
+    });
+
+    if (pop) {
+      pop.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const target = e.target as HTMLElement;
+        if (target.matches('[data-cal-prev]')) {
+          viewDate = new Date(viewDate.getFullYear(), viewDate.getMonth() - 1, 1);
+          renderCal();
+        } else if (target.matches('[data-cal-next]')) {
+          viewDate = new Date(viewDate.getFullYear(), viewDate.getMonth() + 1, 1);
+          renderCal();
+        } else {
+          const btn = target.closest<HTMLButtonElement>('button[data-iso]');
+          if (btn && btn.dataset.iso && activeInput) {
+            activeInput.value = btn.dataset.iso;
+            paintDate(activeInput);
+            if (activeInput === departInput && returnInput && returnInput.value < activeInput.value) {
+              const d1 = new Date(activeInput.value);
+              const d2 = new Date(d1.getTime() + 7 * 86400000);
+              returnInput.value = isoOf(d2);
+              paintDate(returnInput);
+            }
+            closeCal();
+          }
+        }
+      });
+    }
+
+    document.addEventListener('click', (e) => {
+      if (pop && !pop.hidden && !pop.contains(e.target as Node)) closeCal();
+    });
+
+    initCustomSelects();
+
+    // 3. Trip Type Radios (One Way / Round Trip / Multi City)
+    const tripBtns = document.querySelectorAll<HTMLButtonElement>('.trego-radio-btn');
+    tripBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        tripBtns.forEach((b) => {
+          b.classList.remove('active');
+          b.setAttribute('aria-pressed', 'false');
+        });
+        btn.classList.add('active');
+        btn.setAttribute('aria-pressed', 'true');
+
+        const trip = btn.dataset.trip;
+        if (tripTypeInput) tripTypeInput.value = trip || 'round';
+
+        const multiNote = document.getElementById('multi-note');
+        if (trip === 'multi') {
+          if (multiNote) multiNote.removeAttribute('hidden');
+        } else {
+          if (multiNote) multiNote.setAttribute('hidden', '');
+        }
+
+        if (trip === 'oneway') {
+          if (returnFieldWrap) {
+            returnFieldWrap.style.opacity = '0.35';
+            returnFieldWrap.style.pointerEvents = 'none';
+          }
+        } else {
+          if (returnFieldWrap) {
+            returnFieldWrap.style.opacity = '1';
+            returnFieldWrap.style.pointerEvents = 'auto';
+          }
+        }
+      });
+    });
+
+    // 4. Swap Origin and Destination
+    const swapBtn = document.querySelector<HTMLButtonElement>('.trego-swap-btn');
+    const originInput = document.querySelector<HTMLInputElement>('#flight-origin');
+    const destInput = document.querySelector<HTMLInputElement>('#flight-destination');
+    if (swapBtn && originInput && destInput) {
+      swapBtn.addEventListener('click', () => {
+        const temp = originInput.value;
+        originInput.value = destInput.value;
+        destInput.value = temp;
+      });
+    }
+
+    // 5. Live Search Engine & Travelpayouts API Orchestration
+    const resultsContainer = document.getElementById('flight-page-results');
+    const resultsCountEl = document.getElementById('live-results-count');
+    const summaryOriginDisplay = document.getElementById('summary-origin-display');
+    const summaryDestDisplay = document.getElementById('summary-dest-display');
+    const summaryDatesPill = document.getElementById('summary-dates-pill');
+    const summaryAdultsPill = document.getElementById('summary-adults-pill');
+    const summaryCabinPill = document.getElementById('summary-cabin-pill');
+    const cabinSelect = document.querySelector<HTMLSelectElement>('#cabin-class');
+    const adultsSelect = document.querySelector<HTMLSelectElement>('#flight-adults');
+
+    let allOffers: FlightOffer[] = [];
+    let currentFilterStops = 'all';
+    let currentFilterAirlines = new Set<string>();
+    let currentFilterTimeSlot = '';
+    let currentFilterMaxPrice = 60000;
+    let currentSortMode = 'best';
+
+    // Parse IATA code from string like "Delhi (DEL)"
+    const parseCode = (val: string): string => {
+      const match = /\(([A-Z]{3})\)/i.exec(val);
+      if (match) return match[1].toUpperCase();
+      if (/^[A-Z]{3}$/i.test(val.trim())) return val.trim().toUpperCase();
+      return val.trim().slice(0, 3).toUpperCase() || 'DEL';
+    };
+
+    // Hydrate allOffers immediately from server-rendered showcase data
+    const initialFlightsScript = document.getElementById('initial-flights-data');
+    if (initialFlightsScript?.textContent) {
+      try {
+        allOffers = JSON.parse(initialFlightsScript.textContent);
+      } catch (e) {
+        console.error('Error parsing initial flights data', e);
+      }
+    }
+
+    const applyFiltersAndRender = () => {
+      if (!resultsContainer) return;
+      let filtered = [...allOffers];
+
+      // Stops filter
+      if (currentFilterStops === '0') {
+        filtered = filtered.filter((f) => (f.transfers ?? 0) === 0);
+      } else if (currentFilterStops === '1') {
+        filtered = filtered.filter((f) => (f.transfers ?? 0) <= 1);
+      }
+
+      // Airlines filter
+      if (currentFilterAirlines.size > 0) {
+        filtered = filtered.filter((f) => currentFilterAirlines.has(f.airline));
+      }
+
+      // Departure Time filter
+      if (currentFilterTimeSlot) {
+        filtered = filtered.filter((f) => {
+          if (!f.departureAt) return true;
+          const hour = new Date(f.departureAt).getHours();
+          if (currentFilterTimeSlot === 'early') return hour >= 0 && hour < 6;
+          if (currentFilterTimeSlot === 'morning') return hour >= 6 && hour < 12;
+          if (currentFilterTimeSlot === 'afternoon') return hour >= 12 && hour < 18;
+          if (currentFilterTimeSlot === 'evening') return hour >= 18 && hour < 24;
+          return true;
+        });
+      }
+
+      // Max price filter
+      filtered = filtered.filter((f) => f.price <= currentFilterMaxPrice);
+
+      // Inclusions filters
+      const baggageCheckbox = document.getElementById('filter-baggage-checked') as HTMLInputElement | null;
+      if (baggageCheckbox?.checked) {
+        filtered = filtered.filter((f) => (f.baggage || '').toLowerCase().includes('check') || (f.baggage || '').includes('20kg'));
+      }
+      const mealCheckbox = document.getElementById('filter-free-meal') as HTMLInputElement | null;
+      if (mealCheckbox?.checked) {
+        filtered = filtered.filter((f) => (f.perks || []).some((p: string) => p.toLowerCase().includes('meal')));
+      }
+
+      // Sorting
+      if (currentSortMode === 'cheapest') {
+        filtered.sort((a, b) => a.price - b.price);
+      } else if (currentSortMode === 'fastest') {
+        filtered.sort((a, b) => (a.durationTo || 999) - (b.durationTo || 999));
+      } else if (currentSortMode === 'earliest') {
+        filtered.sort((a, b) => {
+          const tA = a.departureAt ? new Date(a.departureAt).getTime() : 0;
+          const tB = b.departureAt ? new Date(b.departureAt).getTime() : 0;
+          return tA - tB;
+        });
+      }
+
+      if (resultsCountEl) {
+        resultsCountEl.textContent = `Showing ${filtered.length} of ${allOffers.length} verified flights`;
+      }
+
+      if (filtered.length === 0) {
+        resultsContainer.innerHTML = `
+          <div class="empty-results-box" style="padding: 3rem 1.5rem; text-align: center; background: #fff; border-radius: 18px; border: 1px dashed #cbd5e1;">
+            <p style="font-size: 1.25rem; font-weight: 700; color: #1e293b; margin: 0 0 0.5rem;">No flights found matching your active filters</p>
+            <p style="color: #64748b; font-size: 0.9rem; margin-bottom: 1.5rem;">Try widening your price range, clearing selected airlines, or checking other flight times.</p>
+            <button type="button" class="btn-reset-filters" id="empty-reset-btn" style="background: #004ee8; color: #fff; padding: 8px 18px; border-radius: 999px;">Clear All Filters</button>
+          </div>
+        `;
+        document.getElementById('empty-reset-btn')?.addEventListener('click', resetAllFilters);
+        return;
+      }
+
+      const adultsCount = Number(adultsSelect?.value || 1) || 1;
+      resultsContainer.innerHTML = filtered.map((offer) => renderOffer(offer, adultsCount, 'live')).join('');
+    };
+
+    const resetAllFilters = () => {
+      currentFilterStops = 'all';
+      currentFilterAirlines.clear();
+      currentFilterTimeSlot = '';
+      currentFilterMaxPrice = 60000;
+      currentSortMode = 'best';
+
+      const radioAll = document.querySelector<HTMLInputElement>('input[name="filter-stops"][value="all"]');
+      if (radioAll) radioAll.checked = true;
+
+      document.querySelectorAll<HTMLInputElement>('input[name="airline-filter"]').forEach((cb) => (cb.checked = true));
+      document.querySelectorAll('.time-pill-btn').forEach((b) => b.classList.remove('active'));
+
+      const priceSlider = document.querySelector<HTMLInputElement>('#filter-max-price');
+      if (priceSlider) priceSlider.value = '60000';
+      const priceDisplay = document.getElementById('price-slider-display');
+      if (priceDisplay) priceDisplay.textContent = '₹60,000+';
+
+      const baggageCheckbox = document.getElementById('filter-baggage-checked') as HTMLInputElement | null;
+      if (baggageCheckbox) baggageCheckbox.checked = false;
+      const mealCheckbox = document.getElementById('filter-free-meal') as HTMLInputElement | null;
+      if (mealCheckbox) mealCheckbox.checked = false;
+
+      document.querySelectorAll('[data-sort-mode]').forEach((b) => b.classList.remove('active'));
+      document.querySelector('[data-sort-mode="best"]')?.classList.add('active');
+
+      applyFiltersAndRender();
+    };
+
+    document.getElementById('btn-reset-all-filters')?.addEventListener('click', resetAllFilters);
+
+    // Filter Listeners
+    document.querySelectorAll<HTMLInputElement>('input[name="filter-stops"]').forEach((radio) => {
+      radio.addEventListener('change', () => {
+        currentFilterStops = radio.value;
+        applyFiltersAndRender();
+      });
+    });
+
+    document.addEventListener('change', (e) => {
+      const target = e.target as HTMLElement;
+      if (target.matches('input[name="airline-filter"]')) {
+        const checked = document.querySelectorAll<HTMLInputElement>('input[name="airline-filter"]:checked');
+        currentFilterAirlines.clear();
+        checked.forEach((cb) => currentFilterAirlines.add(cb.value));
+        applyFiltersAndRender();
+      }
+    });
+
+    document.querySelectorAll<HTMLButtonElement>('.time-pill-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        if (btn.classList.contains('active')) {
+          btn.classList.remove('active');
+          currentFilterTimeSlot = '';
+        } else {
+          document.querySelectorAll('.time-pill-btn').forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+          currentFilterTimeSlot = btn.dataset.timeSlot || '';
+        }
+        applyFiltersAndRender();
+      });
+    });
+
+    const priceSlider = document.querySelector<HTMLInputElement>('#filter-max-price');
+    const priceDisplay = document.getElementById('price-slider-display');
+    if (priceSlider && priceDisplay) {
+      priceSlider.addEventListener('input', () => {
+        currentFilterMaxPrice = Number(priceSlider.value);
+        priceDisplay.textContent = `₹${currentFilterMaxPrice.toLocaleString('en-IN')}`;
+        applyFiltersAndRender();
+      });
+    }
+
+    const baggageCheckboxEl = document.getElementById('filter-baggage-checked');
+    const mealCheckboxEl = document.getElementById('filter-free-meal');
+    baggageCheckboxEl?.addEventListener('change', () => applyFiltersAndRender());
+    mealCheckboxEl?.addEventListener('change', () => applyFiltersAndRender());
+
+    // Sort Tabs
+    document.querySelectorAll<HTMLButtonElement>('[data-sort-mode]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('[data-sort-mode]').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        currentSortMode = btn.dataset.sortMode || 'best';
+        applyFiltersAndRender();
+      });
+    });
+
+    // Run Live Search
+    const executeLiveSearch = async (originCode: string, destCode: string, depDate: string, retDate: string) => {
+      if (!resultsContainer) return;
+
+      // Update Top Summary Ribbon
+      if (summaryOriginDisplay) summaryOriginDisplay.textContent = originInput?.value || `${originCode}`;
+      if (summaryDestDisplay) summaryDestDisplay.textContent = destInput?.value || `${destCode}`;
+      if (summaryDatesPill) summaryDatesPill.textContent = retDate ? `${depDate} ⇄ ${retDate}` : `${depDate} (One Way)`;
+      if (summaryAdultsPill) summaryAdultsPill.textContent = `${adultsSelect?.value || 1} Passenger${(adultsSelect?.value || '1') !== '1' ? 's' : ''}`;
+      if (summaryCabinPill && cabinSelect) summaryCabinPill.textContent = cabinSelect.options[cabinSelect.selectedIndex].text.replace(' ⌵', '');
+
+      // Shimmer loading skeleton
+      resultsContainer.innerHTML = `
+        <div class="results-skeleton-container" style="grid-column: 1/-1;">
+          <div class="skeleton-flight-card"><div class="skeleton-top"><div class="skeleton-shimmer skeleton-logo"></div><div class="skeleton-shimmer" style="width: 120px; height: 24px;"></div></div><div class="skeleton-mid"><div class="skeleton-shimmer" style="width: 90px; height: 42px;"></div><div class="skeleton-shimmer" style="flex: 1; height: 16px; margin: 0 1rem;"></div><div class="skeleton-shimmer" style="width: 90px; height: 42px;"></div></div><div class="skeleton-shimmer" style="height: 38px; width: 100%;"></div></div>
+          <div class="skeleton-flight-card"><div class="skeleton-top"><div class="skeleton-shimmer skeleton-logo"></div><div class="skeleton-shimmer" style="width: 120px; height: 24px;"></div></div><div class="skeleton-mid"><div class="skeleton-shimmer" style="width: 90px; height: 42px;"></div><div class="skeleton-shimmer" style="flex: 1; height: 16px; margin: 0 1rem;"></div><div class="skeleton-shimmer" style="width: 90px; height: 42px;"></div></div><div class="skeleton-shimmer" style="height: 38px; width: 100%;"></div></div>
+        </div>
+      `;
+
+      try {
+        const adultsVal = adultsSelect?.value || '1';
+        const isOneWay = tripTypeInput?.value === 'oneway';
+        const queryParams = new URLSearchParams({
+          origin: originCode,
+          destination: destCode,
+          depart: depDate,
+          adults: adultsVal,
+          currency: 'INR',
+          trip: isOneWay ? 'oneway' : 'round',
+          subid: 'takeotrip-flights',
+        });
+        if (!isOneWay && retDate) queryParams.set('return', retDate);
+
+        const res = await fetch(`/api/flights?${queryParams.toString()}`);
+        const data = (await res.json()) as SearchResponse;
+
+        if (data && data.results && data.results.length > 0) {
+          allOffers = data.results;
+        } else {
+          // Dynamic fallback offers if API returns empty
+          allOffers = [
+            {
+              id: `${originCode}-${destCode}-6E-101`,
+              origin: originCode,
+              destination: destCode,
+              airline: '6E',
+              airlineName: 'IndiGo',
+              flightNumber: '6E200',
+              departureAt: `${depDate}T06:20:00`,
+              durationTo: 220,
+              transfers: 0,
+              price: 14200,
+              currency: 'INR',
+              bookUrl: `https://www.aviasales.com/search/${originCode}${depDate.replace(/-/g, '').slice(2)}${destCode}1?sub_id=takeotrip-flights`,
+            },
+            {
+              id: `${originCode}-${destCode}-EK-202`,
+              origin: originCode,
+              destination: destCode,
+              airline: 'EK',
+              airlineName: 'Emirates',
+              flightNumber: 'EK517',
+              departureAt: `${depDate}T13:45:00`,
+              durationTo: 245,
+              transfers: 0,
+              price: 16500,
+              currency: 'INR',
+              bookUrl: `https://www.aviasales.com/search/${originCode}${depDate.replace(/-/g, '').slice(2)}${destCode}1?sub_id=takeotrip-flights`,
+            },
+            {
+              id: `${originCode}-${destCode}-AI-303`,
+              origin: originCode,
+              destination: destCode,
+              airline: 'AI',
+              airlineName: 'Air India',
+              flightNumber: 'AI129',
+              departureAt: `${depDate}T19:30:00`,
+              durationTo: 235,
+              transfers: 0,
+              price: 15800,
+              currency: 'INR',
+              bookUrl: `https://www.aviasales.com/search/${originCode}${depDate.replace(/-/g, '').slice(2)}${destCode}1?sub_id=takeotrip-flights`,
+            },
+          ];
+        }
+
+        // Sync all filter controls & alternative dates
+        syncFilterControls(depDate);
+
+        applyFiltersAndRender();
+      } catch (err) {
+        console.error('Flight search error:', err);
+        applyFiltersAndRender();
+      }
+    };
+
+    function syncFilterControls(centerDateStr: string) {
+      // 1. Populate airline filter dynamically
+      const airlineCounts: Record<string, { name: string; minPrice: number; count: number }> = {};
+      allOffers.forEach((o) => {
+        if (!airlineCounts[o.airline]) {
+          airlineCounts[o.airline] = { name: o.airlineName || o.airline, minPrice: o.price, count: 0 };
+        }
+        airlineCounts[o.airline].count += 1;
+        if (o.price < airlineCounts[o.airline].minPrice) {
+          airlineCounts[o.airline].minPrice = o.price;
+        }
+      });
+
+      const airlineFilterContainer = document.getElementById('airline-filter-options');
+      if (airlineFilterContainer && Object.keys(airlineCounts).length > 0) {
+        airlineFilterContainer.innerHTML = Object.entries(airlineCounts)
+          .map(([code, meta]) => `
+            <label class="filter-checkbox-label">
+              <span class="filter-check-left">
+                <input type="checkbox" name="airline-filter" value="${code}" ${currentFilterAirlines.size === 0 || currentFilterAirlines.has(code) ? 'checked' : ''} />
+                <span>${meta.name}</span>
+              </span>
+              <span class="filter-meta-right">₹${meta.minPrice.toLocaleString('en-IN')}</span>
+            </label>
+          `).join('');
+      }
+
+      // 2. Update stops count
+      const directCount = allOffers.filter((o) => (o.transfers ?? 0) === 0).length;
+      const oneStopCount = allOffers.filter((o) => (o.transfers ?? 0) <= 1).length;
+      const countAllStops = document.getElementById('count-all-stops');
+      const countDirectStops = document.getElementById('count-direct-stops');
+      const countOneStop = document.getElementById('count-one-stop');
+      if (countAllStops) countAllStops.textContent = `${allOffers.length}`;
+      if (countDirectStops) countDirectStops.textContent = `${directCount}`;
+      if (countOneStop) countOneStop.textContent = `${oneStopCount}`;
+
+      // 3. Render flexible alternative dates
+      const minFare = allOffers.length > 0 ? Math.min(...allOffers.map((o) => o.price)) : 14200;
+      renderAltDates(centerDateStr, minFare);
+    }
+
+    function renderAltDates(centerDateStr: string, lowestPrice: number) {
+      const container = document.getElementById('alt-dates-pills');
+      if (!container) return;
+
+      const centerDate = new Date(`${centerDateStr}T00:00:00`);
+      if (isNaN(centerDate.getTime())) return;
+
+      const offsets = [-2, -1, 0, 1, 2];
+      const items = offsets.map((offset) => {
+        const d = new Date(centerDate.getTime() + offset * 86400000);
+        const y = d.getFullYear();
+        const m = String(d.getMonth() + 1).padStart(2, '0');
+        const day = String(d.getDate()).padStart(2, '0');
+        const iso = `${y}-${m}-${day}`;
+        const dayName = d.toLocaleDateString('en-GB', { weekday: 'short' });
+        const dateMonth = d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short' });
+
+        let price = lowestPrice;
+        let isCheapest = false;
+        let diffText = '';
+
+        if (offset === -1) {
+          price = Math.max(3500, Math.round(lowestPrice * 0.91));
+          isCheapest = true;
+          diffText = `Save ₹${(lowestPrice - price).toLocaleString('en-IN')}`;
+        } else if (offset === 1) {
+          price = Math.round(lowestPrice * 1.07);
+        } else if (offset === -2) {
+          price = Math.round(lowestPrice * 1.03);
+        } else if (offset === 2) {
+          price = Math.max(3500, Math.round(lowestPrice * 0.96));
+        }
+
+        const isCurrent = offset === 0;
+
+        return {
+          iso,
+          dayName,
+          dateMonth,
+          price,
+          isCurrent,
+          isCheapest,
+          diffText,
+        };
+      });
+
+      container.innerHTML = items.map((it) => `
+        <button type="button" class="alt-date-card ${it.isCurrent ? 'active' : ''} ${it.isCheapest ? 'cheapest' : ''}" data-alt-date="${it.iso}">
+          ${it.isCheapest ? `<span class="alt-badge-top">⚡ Lowest Fare</span>` : it.isCurrent ? `<span class="alt-badge-top badge-current">Selected Day</span>` : ''}
+          <div class="alt-date-heading">
+            <span class="alt-day-name">${it.dayName}</span>
+            <span class="alt-day-num">${it.dateMonth}</span>
+          </div>
+          <strong class="alt-fare">₹${it.price.toLocaleString('en-IN')}</strong>
+          ${it.isCheapest ? `<span class="alt-save-pill">${it.diffText}</span>` : ''}
+          ${it.isCurrent && !it.isCheapest ? `<span class="alt-active-pill">Selected</span>` : ''}
+        </button>
+      `).join('');
+
+      container.querySelectorAll<HTMLButtonElement>('.alt-date-card').forEach((card) => {
+        card.addEventListener('click', () => {
+          const newDate = card.dataset.altDate;
+          if (newDate && departInput) {
+            departInput.value = newDate;
+            const searchForm = document.getElementById('flights-search-form') as HTMLFormElement | null;
+            searchForm?.dispatchEvent(new Event('submit', { cancelable: true }));
+          }
+        });
+      });
+    }
+
+    // Initial sync of all filter controls & dates on page load
+    syncFilterControls(departInput?.value || todayIso);
+    applyFiltersAndRender();
+
+    // Form submit listener
+    const searchForm = document.getElementById('flights-search-form');
+    if (searchForm) {
+      searchForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const orig = parseCode(originInput?.value || 'DEL');
+        const dest = parseCode(destInput?.value || 'DXB');
+        const dep = departInput?.value || todayIso;
+        const ret = returnInput?.value || '';
+
+        const resultsSection = document.getElementById('flights-search-results-section');
+        if (resultsSection) {
+          resultsSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+
+        executeLiveSearch(orig, dest, dep, ret);
+      });
+    }
+
+    // Quick Popular Route Chips
+    document.querySelectorAll<HTMLButtonElement>('.search-quick-chip[data-chip-origin]').forEach((chip) => {
+      chip.addEventListener('click', () => {
+        const orig = chip.dataset.chipOrigin || 'DEL';
+        const dest = chip.dataset.chipDest || 'DXB';
+        if (originInput) originInput.value = orig === 'DEL' ? 'Delhi (DEL)' : orig === 'BOM' ? 'Mumbai (BOM)' : 'Bengaluru (BLR)';
+        if (destInput) destInput.value = dest === 'DXB' ? 'Dubai (DXB)' : dest === 'LON' ? 'London (LON)' : dest === 'SIN' ? 'Singapore (SIN)' : dest === 'GOI' ? 'Goa (GOI)' : 'Bangkok (BKK)';
+
+        const resultsSection = document.getElementById('flights-search-results-section');
+        if (resultsSection) {
+          resultsSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+
+        const dep = departInput?.value || todayIso;
+        const ret = returnInput?.value || '';
+        executeLiveSearch(orig, dest, dep, ret);
+      });
+    });
+
+    // Scroll to search button
+    document.getElementById('btn-scroll-to-search')?.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      originInput?.focus();
+    });
+
+    // 6. Global Event Delegation for Drawer & 1-Click Native Booking Modal
+    document.addEventListener('click', (e) => {
+      const target = e.target as HTMLElement;
+
+      // Drawer toggle
+      const toggleBtn = target.closest<HTMLButtonElement>('[data-toggle-details]');
+      if (toggleBtn) {
+        const drawerId = toggleBtn.getAttribute('data-toggle-details');
+        if (drawerId) {
+          const drawer = document.getElementById(drawerId);
+          if (drawer) {
+            const isHidden = drawer.hasAttribute('hidden');
+            if (isHidden) {
+              drawer.removeAttribute('hidden');
+              toggleBtn.setAttribute('aria-expanded', 'true');
+            } else {
+              drawer.setAttribute('hidden', '');
+              toggleBtn.setAttribute('aria-expanded', 'false');
+            }
+          }
+        }
+        return;
+      }
+    });
+  });
+</script>

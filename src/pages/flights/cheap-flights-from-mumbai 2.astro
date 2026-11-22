@@ -1,0 +1,18 @@
+---
+import Base from '../../layouts/Base.astro';
+import { routes } from '../../data/routes';
+const fromBombay = routes.filter((route) => route.lang === 'en' && route.origin === 'BOM');
+---
+<Base title="Cheap flights from Mumbai" description="Cheap flights from Mumbai with cached fares, not a made-up sale. The London guide is linked. You pay on Aviasales or the airline." path="/flights/cheap-flights-from-mumbai">
+  <section class="section">
+    <div class="wrap prose">
+      <p class="note"><a href="/flights">Online flight tickets</a> · <a href="/flights/from/mumbai">Flights from Mumbai</a></p>
+      <h1>Cheap flights from Mumbai</h1>
+      <p>Mumbai (BOM) is the west-coast hub. A cheap flight from here still depends on the date, the bag, and whether you land at the airport your hotel can reach. Takeotrip lists cached fares. The Book button leaves this site.</p>
+      <h2>Routes we already cover</h2>
+      {fromBombay.length ? <ul>{fromBombay.map((route) => <li><a href={`/flights/${route.slug}`}>{route.title}</a></li>)}</ul> : <p>Use the search form for other cities. The London guide is the long-haul page we publish from Mumbai.</p>}
+      <h2>Before you pay</h2>
+      <p>Compare a nearby airport only if the transfer is realistic. For a holiday, pair the fare with a <a href="/holidays/dubai-holiday-package">Dubai holiday package</a> enquiry or a <a href="/visa">visa note</a>. We do not invent a “starting from” price on this page.</p>
+    </div>
+  </section>
+</Base>

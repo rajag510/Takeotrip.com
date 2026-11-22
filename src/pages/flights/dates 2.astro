@@ -1,0 +1,23 @@
+---
+import Base from '../../layouts/Base.astro';
+import FareCalendar from '../../components/FareCalendar.astro';
+import { siteOrigin } from '../../lib/env';
+const origin = siteOrigin(Astro.site);
+const crumbs = {
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: origin },
+    { '@type': 'ListItem', position: 2, name: 'Flights', item: `${origin}/flights` },
+    { '@type': 'ListItem', position: 3, name: 'Cheap dates', item: `${origin}/flights/dates` },
+  ],
+};
+---
+<Base title="Cheap flight dates" description="A month of recent one-way prices for one route. Empty when the fare token is not set. Not a live fare." path="/flights/dates" jsonLd={[crumbs]}>
+  <section class="finder">
+    <div class="wrap">
+      <h1>Cheap dates</h1>
+      <p class="lead">Recent prices found by travellers, not live. A day opens Aviasales. This grid does not show sample fares.</p>
+      <FareCalendar origin="DEL" destination="DXB" subid="takeotrip-dates" />
+    </div>
+  </section>
+</Base>

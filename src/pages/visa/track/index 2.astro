@@ -1,0 +1,34 @@
+---
+import Base from '../../../layouts/Base.astro';
+---
+<Base title="Visa application status" description="Private status page for one Takeotrip visa application." path="/visa/track" noindex
+  allowThirdPartyMonetization={false}>
+  <section class="section">
+    <div class="wrap" id="visa-track">
+      <h1>Application status</h1>
+      <p class="disclaimer-banner">Takeotrip is not a government agency. This page only shows the request you sent us.</p>
+      <p data-missing class="notice" hidden>This link is not valid.</p>
+      <div data-panel hidden>
+        <p class="note" data-ref-line></p>
+        <p><span class="badge" data-status></span></p>
+        <h2>History</h2>
+        <ol data-history></ol>
+        <h2>Messages</h2>
+        <ul data-messages></ul>
+        <div data-upload hidden>
+          <h2>Additional document</h2>
+          <input data-extra type="file" accept="application/pdf,image/jpeg,image/png" />
+          <button class="btn btn-navy" type="button" data-send-file>Upload</button>
+          <p data-upload-error class="form-error"></p>
+        </div>
+        <h2>Delete my data</h2>
+        <p>This removes the files, passport number, name, email, and phone. A short audit record of the reference remains.</p>
+        <button class="btn" type="button" data-delete>Delete my data</button>
+      </div>
+    </div>
+  </section>
+  <script>
+    import { bootVisaTrack } from '../../../scripts/visa-track';
+    bootVisaTrack();
+  </script>
+</Base>

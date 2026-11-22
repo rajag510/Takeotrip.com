@@ -1,0 +1,17 @@
+---
+import Base from '../layouts/Base.astro';
+import { visaPayments, visaPricing } from '../data/visa/pricing';
+---
+<Base title="Terms" description="Terms for using Takeotrip visa assistance and the rest of the site." path="/terms">
+  <section class="section">
+    <div class="wrap prose">
+      <h1>Terms</h1>
+      <p>Takeotrip.com is a travel information site and, where you submit a visa application, a visa-assistance service. Takeotrip is not a government agency, embassy, or visa centre, and it cannot approve entry to any country.</p>
+      <h2>Visa assistance</h2>
+      <p>When you tick consent and submit, you authorise Takeotrip to use the details and files you provided to prepare and file that visa request with the official channel on your behalf. The government decides the outcome. Notes on the country pages are copied from official sources when we have them, and they can be wrong or out of date. Confirm anything that matters before you buy a non-refundable ticket.</p>
+      <p>The Takeotrip service fee, when published, is ₹{visaPricing.serviceFeeInr.toLocaleString('en-IN')}. It is not a government fee. Government fees are shown only when an official source stated them. {visaPayments.enabled ? 'Online payment is available on the form.' : 'Online card payment is not switched on. The form does not charge a card.'}</p>
+      <h2>The rest of the site</h2>
+      <p>Flight prices are cached fares from a partner or clearly labelled samples. The Book button leaves this site. Hotel search leaves this site. Enquiries are messages, not bookings.</p>
+    </div>
+  </section>
+</Base>

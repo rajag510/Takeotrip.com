@@ -1,0 +1,49 @@
+{
+  "color": "#1A1F71",
+  "ratio": 7.11864,
+  "colorLogo": {
+    "avif": "/brand/logo-color.avif",
+    "webp": "/brand/logo-color.webp",
+    "png": "/brand/logo-color.png",
+    "width": 840,
+    "height": 118
+  },
+  "whiteLogo": {
+    "avif": "/brand/logo-white.avif",
+    "webp": "/brand/logo-white.webp",
+    "png": "/brand/logo-white.png",
+    "width": 840,
+    "height": 118
+  },
+  "mark": {
+    "ico": "/favicon.ico",
+    "svgNote": "Raster monogram cropped from the wordmark T",
+    "png16": "/brand/favicon-16.png",
+    "png32": "/brand/favicon-32.png",
+    "apple": "/brand/apple-touch-icon.png",
+    "icon192": "/brand/icon-192.png",
+    "icon512": "/brand/icon-512.png",
+    "maskable": "/brand/maskable-512.png"
+  },
+  "og": "/og.png",
+  "bytes": {
+    "color": {
+      "png": 6634,
+      "webp": 14544,
+      "avif": 7454
+    },
+    "white": {
+      "png": 6854,
+      "webp": 10506,
+      "avif": 4926
+    },
+    "og": 67905,
+    "ico": 837
+  },
+  "ink": {
+    "r": 26,
+    "g": 31,
+    "b": 113,
+    "alpha": 1
+  }
+}

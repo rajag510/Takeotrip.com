@@ -1,0 +1,8 @@
+name = "takeotrip-schedule"
+main = "index.ts"
+compatibility_date = "2026-11-15"
+compatibility_flags = ["nodejs_compat"]
+
+# Pages itself cannot run a schedule. Deploy this Worker separately. See DEPLOY.md.
+[triggers]
+crons = ["0 3 * * *", "0 4 * * *"]

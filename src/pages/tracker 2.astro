@@ -1,0 +1,19 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base title="Aircraft positions" description="Aircraft positions stay off until a commercial data licence is confirmed. This page does not track a flight number." path="/tracker">
+  <section class="section">
+    <div class="wrap prose">
+      <h1>Aircraft positions</h1>
+      <p>This page can show where some aircraft are, not which flight number you typed. India coverage depends on volunteer radio receivers and is often thin. Nothing here is a radar guarantee.</p>
+      <p>OpenSky’s terms require a written licence before a commercial site may use the feed. airplanes.live’s terms could not be read from here, so that source is not used. Until the licence flag is set, the list stays empty on purpose. No sample aircraft are drawn.</p>
+      <button class="btn btn-navy" type="button" id="load-positions">Check the feed</button>
+      <p id="position-status" class="note" role="status"></p>
+      <ul id="position-list"></ul>
+    </div>
+  </section>
+</Base>
+<script>
+  import { bootPositions } from '../scripts/positions-ui';
+  bootPositions();
+</script>

@@ -1,0 +1,1809 @@
+---
+import Base from '../layouts/Base.astro';
+import Enquiry from '../components/Enquiry.astro';
+import Faq from '../components/Faq.astro';
+import { holidayShowcases } from '../data/holidays';
+import { faqPageLd, holidayFaqs } from '../lib/faq';
+import { formatMoney } from '../lib/format';
+
+const HOLIDAY_DESTINATIONS = [
+  {
+    id: 'bali',
+    num: '01',
+    name: 'Bali',
+    heroTitle: 'BALI',
+    heroSubtitle: 'The famed Island of the Gods, with its varied landscape of hills and mountains, rugged coastlines, sandy beaches, lush rice terraces, and volcanic hillsides.',
+    heroImage: 'https://images.unsplash.com/photo-1537996194471-e657df975ab4?auto=format&fit=crop&w=1920&q=85',
+    exploreVisual: 'https://images.unsplash.com/photo-1518548419970-58e3b4079ab2?auto=format&fit=crop&w=1200&q=80',
+    exploreTitle: 'EXPLORE BALI WITH US',
+    exploreLead: 'We are an online based travel company allowing us to keep our prices competitive. We will take care of the booking process for you from start to finish.',
+    experiences: [
+      {
+        id: 'uluwatu',
+        name: 'Uluwatu Temple',
+        category: 'Hindu Temple',
+        duration: '1 Day',
+        rating: '4.8',
+        priceUSD: 10.3,
+        image: 'https://images.unsplash.com/photo-1555400038-63f5ba517a47?auto=format&fit=crop&w=600&q=80',
+      },
+      {
+        id: 'tanah-lot',
+        name: 'Tanah Lot Sunset',
+        category: 'Scenic Coastal Point',
+        duration: '1 Day',
+        rating: '4.9',
+        priceUSD: 8.5,
+        image: 'https://images.unsplash.com/photo-1604999333679-b86d54738315?auto=format&fit=crop&w=600&q=80',
+      },
+      {
+        id: 'waterbom',
+        name: 'Waterbom Bali Park',
+        category: 'Water Adventure',
+        duration: '1 Day',
+        rating: '4.7',
+        priceUSD: 32.0,
+        image: 'https://images.unsplash.com/photo-1570789210967-2cac24afeb00?auto=format&fit=crop&w=600&q=80',
+      },
+    ],
+  },
+  {
+    id: 'cappadocia',
+    num: '02',
+    name: 'Cappadocia',
+    heroTitle: 'CAPPADOCIA',
+    heroSubtitle: "The word Cappadocia in Persian means 'Land of Beautiful Horses', which leads to daydreaming of wild horses running through fairy chimney landscapes at sunrise.",
+    heroImage: 'https://images.unsplash.com/photo-1641128324972-af3212f0f6bd?auto=format&fit=crop&w=1920&q=85',
+    exploreVisual: 'https://images.unsplash.com/photo-1570939274717-7eda259b50ed?auto=format&fit=crop&w=1200&q=80',
+    exploreTitle: 'EXPLORE CAPPADOCIA WITH US',
+    exploreLead: 'We are an online based travel company allowing us to keep our prices competitive. We will take care of the booking process for you from start to finish.',
+    experiences: [
+      {
+        id: 'balloon-tour',
+        name: 'Sunrise Balloon Tour',
+        category: 'Hot Air Balloon',
+        duration: '3h',
+        rating: '4.95',
+        priceUSD: 50.0,
+        image: 'https://images.unsplash.com/photo-1507608616759-54f48f0af0ee?auto=format&fit=crop&w=600&q=80',
+      },
+      {
+        id: 'cave-suites',
+        name: 'Ottoman Cave Suites',
+        category: 'Luxury Boutique Cave',
+        duration: '1 Night',
+        rating: '4.8',
+        priceUSD: 132.8,
+        image: 'https://images.unsplash.com/photo-1578683010236-d716f9a3f461?auto=format&fit=crop&w=600&q=80',
+      },
+      {
+        id: 'horse-riding',
+        name: 'Sunset Valley Trail',
+        category: 'Horse Riding',
+        duration: '2h',
+        rating: '4.7',
+        priceUSD: 45.0,
+        image: 'https://images.unsplash.com/photo-1553284965-83fd3e82fa5f?auto=format&fit=crop&w=600&q=80',
+      },
+    ],
+  },
+  {
+    id: 'maldives',
+    num: '03',
+    name: 'Maldives',
+    heroTitle: 'MALDIVES',
+    heroSubtitle: 'An archipelago south-west of India comprising nearly 1,200 coral islands with crystal turquoise lagoons, world-renowned overwater villas, and vibrant coral reefs.',
+    heroImage: 'https://images.unsplash.com/photo-1514282401047-d79a71a590e8?auto=format&fit=crop&w=1920&q=85',
+    exploreVisual: 'https://images.unsplash.com/photo-1573843981267-be1999ff37cd?auto=format&fit=crop&w=1200&q=80',
+    exploreTitle: 'EXPLORE MALDIVES WITH US',
+    exploreLead: 'We are an online based travel company allowing us to keep our prices competitive. We will take care of the booking process for you from start to finish.',
+    experiences: [
+      {
+        id: 'male',
+        name: 'Malé City & Harbor Tour',
+        category: 'Cultural Excursion',
+        duration: '1 Day',
+        rating: '4.5',
+        priceUSD: 96.57,
+        image: 'https://images.unsplash.com/photo-1506953823976-52e1fdc0149a?auto=format&fit=crop&w=600&q=80',
+      },
+      {
+        id: 'fulhadhoo',
+        name: 'Fulhadhoo Beach Sanctuary',
+        category: 'Pristine Atoll Reef',
+        duration: '1 Day',
+        rating: '4.95',
+        priceUSD: 103.0,
+        image: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=600&q=80',
+      },
+      {
+        id: 'addu-city',
+        name: 'Addu Coral Reef Safari',
+        category: 'Scuba Diving & Snorkel',
+        duration: '4h',
+        rating: '4.8',
+        priceUSD: 88.0,
+        image: 'https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&w=600&q=80',
+      },
+    ],
+  },
+];
+
+const PACKAGES_SHOWCASE = [
+  {
+    slug: 'bali',
+    name: 'Bali Tropical Island Escape',
+    location: 'Bali, Indonesia',
+    nights: '5 Nights / 6 Days',
+    rating: '4.9',
+    reviews: '1,420',
+    price: 85000,
+    priceUSD: 799,
+    image: 'https://images.unsplash.com/photo-1537996194471-e657df975ab4?auto=format&fit=crop&w=800&q=80',
+    tag: 'Trending Escape',
+    inclusions: ['Flights Included', '5★ Ocean Resort', 'Daily Breakfast', 'Private Airport Transfers', 'Ubud & Beach Day Tour'],
+    description: 'Experience mystical temple sunrises, luxury beach clubs, and serene emerald rice terraces in Bali with 24/7 dedicated concierge.',
+  },
+  {
+    slug: 'dubai',
+    name: 'Dubai Luxury Skyline & Desert Safari',
+    location: 'Dubai, UAE',
+    nights: '6 Nights / 7 Days',
+    rating: '4.95',
+    reviews: '2,150',
+    price: 92000,
+    priceUSD: 899,
+    image: 'https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=800&q=80',
+    tag: 'Ultra-Luxury',
+    inclusions: ['Direct Carrier Flights', '5★ Marina Suites', 'Red Dune VIP Safari', 'Burj Khalifa Sky Deck', 'Private Chauffeur Transfers'],
+    description: 'Unmatched glamour: explore world-class shopping, five-star private yachting, and sunset dune banquets under desert stars.',
+  },
+  {
+    slug: 'phuket',
+    name: 'Thailand Beach & Island Hopping',
+    location: 'Phuket & Krabi, Thailand',
+    nights: '6 Nights / 7 Days',
+    rating: '4.85',
+    reviews: '980',
+    price: 68000,
+    priceUSD: 599,
+    image: 'https://images.unsplash.com/photo-1589394815804-964ed0be2eb5?auto=format&fit=crop&w=800&q=80',
+    tag: 'Best Value',
+    inclusions: ['Round-Trip Airfare', 'Beachfront Pool Villa', 'Phi Phi Speedboat Tour', 'Daily Breakfast', 'Island Visa On Arrival Guide'],
+    description: 'Crystal-clear Andaman waters, limestone sea caves, lively night bazaars, and secluded powdery white beaches.',
+  },
+  {
+    slug: 'maldives',
+    name: 'Maldives Overwater Lagoon Retreat',
+    location: 'Malé & Atolls, Maldives',
+    nights: '5 Nights / 6 Days',
+    rating: '5.0',
+    reviews: '850',
+    price: 135000,
+    priceUSD: 1499,
+    image: 'https://images.unsplash.com/photo-1514282401047-d79a71a590e8?auto=format&fit=crop&w=800&q=80',
+    tag: 'Honeymoon Choice',
+    inclusions: ['Direct Island Transfers', 'Overwater Lagoon Villa', 'All-Inclusive Meals & Wine', 'Complimentary Snorkel & Spa', 'Sunset Dolphin Cruise'],
+    description: 'The pinnacle of private luxury: awaken above turquoise reef lagoons, indulge in floating breakfasts, and swim with sea turtles.',
+  },
+];
+---
+
+<Base
+  title="Plan a holiday | Takeotrip.com"
+  description="Explore world-class luxury holidays to Bali, Dubai, Thailand, and Maldives. Handpicked boutique resorts, curated excursions, and seamless booking."
+  path="/holidays"
+  jsonLd={[faqPageLd(holidayFaqs)]}
+>
+  <div class="holiday-experience">
+
+    <!-- ================= CINEMATIC HERO SLIDER SECTION ================= -->
+    <section class="dribbble-hero" id="dribbble-hero" aria-label="Holiday Destination Showcase">
+      <!-- Background slides -->
+      <div class="hero-slides-wrapper" id="hero-slides-wrapper">
+        {HOLIDAY_DESTINATIONS.map((dest, idx) => (
+          <div
+            class={`hero-slide ${idx === 0 ? 'active' : ''}`}
+            data-slide-index={idx}
+            style={`background-image: url('${dest.heroImage}');`}
+          >
+            <div class="hero-slide-overlay"></div>
+          </div>
+        ))}
+      </div>
+
+      <!-- Hero Main Content (Dynamic across active destination) -->
+      <h1 class="sr-only">Plan a Holiday — Curated Global Destinations & Handpicked Itineraries</h1>
+      <div class="hero-content-wrap">
+        <div class="hero-text-block">
+          {HOLIDAY_DESTINATIONS.map((dest, idx) => (
+            <div class={`hero-meta-slide ${idx === 0 ? 'active' : ''}`} data-meta-index={idx}>
+              <div class="hero-destination-title">{dest.heroTitle}</div>
+              <p class="hero-destination-sub">{dest.heroSubtitle}</p>
+              <div class="hero-actions-row">
+                <a href="#explore-section" class="btn-discover" data-dest-id={dest.id}>
+                  Discover Experiences →
+                </a>
+                <a href="#holiday-packages-catalog" class="btn-discover-packages">
+                  Browse All Packages
+                </a>
+              </div>
+            </div>
+          ))}
+        </div>
+
+        <!-- Interactive Progress Slider Track (01 ── 03) -->
+        <div class="hero-slider-controls">
+          <button type="button" class="slider-step-btn" data-jump-slide="0" id="step-btn-01">01</button>
+          <div class="slider-track" id="slider-track" role="slider" aria-valuemin="1" aria-valuemax="3" aria-valuenow="1" tabindex="0">
+            <div class="slider-rail"></div>
+            <div class="slider-thumb" id="slider-thumb"></div>
+          </div>
+          <button type="button" class="slider-step-btn" data-jump-slide="2" id="step-btn-03">03</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= HOLIDAY SEARCH & FINDER CONSOLE ================= -->
+    <section class="holiday-search-console-section" aria-label="Search Holiday Packages">
+      <div class="wrap">
+        <div class="holiday-search-card">
+          <div class="trego-search-row">
+            <!-- Starting From -->
+            <div class="trego-field" data-autocomplete-custom="holiday-origin">
+              <span class="trego-field-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+              </span>
+              <div class="trego-field-content">
+                <label for="holiday-origin" class="trego-label">Starting From</label>
+                <input id="holiday-origin" type="text" placeholder="e.g. Delhi, Mumbai" value="Delhi (DEL)" class="trego-input" autocomplete="off" />
+              </div>
+              <ul class="suggest" role="listbox" id="holiday-origin-suggest" hidden></ul>
+            </div>
+
+            <span class="trego-divider" aria-hidden="true"></span>
+
+            <!-- Destination / Vibe -->
+            <div class="trego-field">
+              <span class="trego-field-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+              </span>
+              <div class="trego-field-content">
+                <label for="holiday-destination-select" class="trego-label">Destination / Vibe</label>
+                <select id="holiday-destination-select" class="trego-select">
+                  <option value="all" selected>All Dream Destinations</option>
+                  <option value="bali">🌴 Bali · Island Retreat</option>
+                  <option value="dubai">✨ Dubai · Luxury Skyline</option>
+                  <option value="cappadocia">🎈 Cappadocia · Scenic Hot Air</option>
+                  <option value="maldives">🌊 Maldives · Overwater Villas</option>
+                  <option value="phuket">🏖️ Thailand · Beachfront Paradise</option>
+                </select>
+              </div>
+            </div>
+
+            <span class="trego-divider" aria-hidden="true"></span>
+
+            <!-- Month & Duration -->
+            <div class="trego-field">
+              <span class="trego-field-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+              </span>
+              <div class="trego-field-content">
+                <label for="holiday-duration-select" class="trego-label">Month & Duration</label>
+                <select id="holiday-duration-select" class="trego-select">
+                  <option value="next-30" selected>Upcoming 30 Days (5-7 Nights)</option>
+                  <option value="december">December · Holiday Celebrations</option>
+                  <option value="january">January · New Year Escapes</option>
+                  <option value="february">February · Valentine & Romance</option>
+                  <option value="extended">Extended 10+ Nights Tour</option>
+                </select>
+              </div>
+            </div>
+
+            <span class="trego-divider" aria-hidden="true"></span>
+
+            <!-- Travelers & Style -->
+            <div class="trego-field">
+              <span class="trego-field-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle></svg>
+              </span>
+              <div class="trego-field-content">
+                <label for="holiday-style-select" class="trego-label">Travelers & Style</label>
+                <select id="holiday-style-select" class="trego-select">
+                  <option value="couple" selected>2 Adults · Luxury Couple</option>
+                  <option value="family">Family (2 Adults + 1 Child)</option>
+                  <option value="group">Friends Group (4+ Travelers)</option>
+                  <option value="solo">Solo Adventure (1 Adult)</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Search Action Button -->
+            <button type="button" id="btn-filter-holidays" class="trego-search-btn" aria-label="Search Packages">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              </svg>
+            </button>
+          </div>
+
+          <!-- Quick Trending Package Chips -->
+          <div class="h-chips-bar">
+            <span class="h-chips-label">Trending Packages:</span>
+            <div class="h-chips-list">
+              <button type="button" class="h-quick-chip" data-filter-dest="bali">🌴 Bali 5D/4N from $799</button>
+              <button type="button" class="h-quick-chip" data-filter-dest="dubai">✨ Dubai Luxury 6D/5N from $899</button>
+              <button type="button" class="h-quick-chip" data-filter-dest="phuket">🏖️ Thailand Beach Escape from $599</button>
+              <button type="button" class="h-quick-chip" data-filter-dest="maldives">🌊 Maldives Overwater Villas from $1,499</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= "EXPLORE [DESTINATION] WITH US" SECTION ================= -->
+    <section class="explore-section" id="explore-section" aria-label="Explore Destinations">
+      <div class="explore-container">
+        <!-- Left Column: Organic Cloud/Wave Masked Scenic Feature Visual -->
+        <div class="explore-visual-col">
+          <div class="explore-visual-frame" id="explore-visual-frame">
+            {HOLIDAY_DESTINATIONS.map((dest, idx) => (
+              <img
+                class={`explore-visual-img ${idx === 0 ? 'active' : ''}`}
+                src={dest.exploreVisual}
+                alt={`${dest.name} scenic landscape`}
+                data-explore-img-index={idx}
+                loading="lazy"
+              />
+            ))}
+            <div class="explore-visual-mist-mask"></div>
+          </div>
+        </div>
+
+        <!-- Right Column: Header & Experience Cards -->
+        <div class="explore-content-col">
+          <div class="explore-text-header">
+            {HOLIDAY_DESTINATIONS.map((dest, idx) => (
+              <div class={`explore-heading-slide ${idx === 0 ? 'active' : ''}`} data-heading-index={idx}>
+                <h2 class="explore-title">{dest.exploreTitle}</h2>
+                <p class="explore-lead">{dest.exploreLead}</p>
+              </div>
+            ))}
+          </div>
+
+          <!-- Experience Cards Carousel / Grid -->
+          <div class="experience-cards-wrapper" id="experience-cards-wrapper">
+            {HOLIDAY_DESTINATIONS.map((dest, idx) => (
+              <div class={`experience-card-group ${idx === 0 ? 'active' : ''}`} data-cards-index={idx}>
+                <div class="experience-cards-grid">
+                  {dest.experiences.map((exp) => (
+                    <div class="experience-card">
+                      <div class="exp-photo-wrap">
+                        <img
+                          class="exp-photo"
+                          src={exp.image}
+                          alt={exp.name}
+                          loading="lazy"
+                        />
+                      </div>
+                      <div class="exp-body">
+                        <h3 class="exp-title">{exp.name}</h3>
+                        <div class="exp-meta">
+                          <span>{exp.category}</span>
+                          <span class="meta-dot">|</span>
+                          <span>{exp.duration}</span>
+                        </div>
+                        <div class="exp-footer">
+                          <span class="exp-rating">
+                            <span class="star">★</span> {exp.rating}
+                          </span>
+                          <span class="exp-price" data-price-usd={exp.priceUSD}>
+                            ${exp.priceUSD.toFixed(1)}
+                          </span>
+                        </div>
+                        <button
+                          type="button"
+                          class="exp-book-btn"
+                          data-dest-id={dest.id}
+                          data-exp-name={exp.name}
+                          data-exp-price={exp.priceUSD}
+                        >
+                          Book Experience
+                        </button>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= ALL HANDCRAFTED HOLIDAY PACKAGES ================= -->
+    <section class="section holiday-catalog-section" id="holiday-packages-catalog">
+      <div class="wrap">
+        <div class="catalog-heading-wrap">
+          <div>
+            <span class="catalog-eyebrow">Handcrafted Luxury Getaways</span>
+            <h2 class="catalog-title">All Handcrafted Holiday Outlines</h2>
+            <p class="catalog-lead">Curated bespoke itineraries with 5-star accommodations, private transfers, and instant travel voucher issuance.</p>
+          </div>
+        </div>
+
+        <!-- 4-Card Luxury Showcase Grid -->
+        <div class="packages-showcase-grid">
+          {PACKAGES_SHOWCASE.map((pkg) => (
+            <article class="luxury-package-card" data-package-slug={pkg.slug}>
+              <!-- Cover Image & Badges -->
+              <div class="pkg-media-wrap">
+                <img src={pkg.image} alt={pkg.name} class="pkg-cover-img" loading="lazy" />
+                <div class="pkg-top-badges">
+                  <span class="pkg-badge-tag">{pkg.tag}</span>
+                  <span class="pkg-rating-pill">★ {pkg.rating} <small>({pkg.reviews})</small></span>
+                </div>
+                <div class="pkg-duration-pill">{pkg.nights}</div>
+              </div>
+
+              <!-- Package Body -->
+              <div class="pkg-card-body">
+                <div class="pkg-location-strip">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+                  <span>{pkg.location}</span>
+                </div>
+                <h3 class="pkg-title">{pkg.name}</h3>
+                <p class="pkg-desc">{pkg.description}</p>
+
+                <!-- Inclusions Pills -->
+                <div class="pkg-inclusions-row">
+                  {pkg.inclusions.map((inc) => (
+                    <span class="pkg-inc-chip">
+                      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                      {inc}
+                    </span>
+                  ))}
+                </div>
+
+                <!-- Price & Booking Action Footer -->
+                <div class="pkg-card-footer">
+                  <div class="pkg-price-col">
+                    <span class="pkg-price-caption">Starting From</span>
+                    <strong class="pkg-price-amount" data-package-usd={pkg.priceUSD}>${pkg.priceUSD}</strong>
+                    <span class="pkg-price-note">Per adult · All taxes included</span>
+                  </div>
+
+                  <div class="pkg-actions-col">
+                    <button
+                      type="button"
+                      class="btn-book-package"
+                      data-package-slug={pkg.slug}
+                      data-package-name={pkg.name}
+                      data-package-price={pkg.priceUSD}
+                    >
+                      Book Package →
+                    </button>
+                    <a href={`#holiday-enquiry?dest=${pkg.name}`} class="btn-enquire-package">
+                      Enquire
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </article>
+          ))}
+        </div>
+
+        <div class="catalog-notes-bar">
+          <span>Explore deep itinerary notes:</span>
+          <a href="/holidays/thailand-tour-package" class="notes-link">Complete Thailand Tour Guide →</a>
+          <span class="bullet">•</span>
+          <a href="/holidays/dubai-holiday-package" class="notes-link">Dubai 6D/5N Luxury Itinerary →</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= SEND A HOLIDAY ENQUIRY ================= -->
+    <div id="holiday-enquiry" class="holiday-enquiry-wrapper">
+      <div class="wrap">
+        <div class="enquiry-luxury-card">
+          <div class="enquiry-header">
+            <span class="enquiry-eyebrow">Personalized Trip Planning</span>
+            <h2 class="enquiry-title">Send a Holiday Enquiry</h2>
+            <p class="enquiry-subtitle">Describe your dream destination, travel dates, and companion preferences. Our certified destination specialists will reply with a tailored proposal within 2 hours.</p>
+          </div>
+
+          <form name="holiday-enquiry" method="POST" data-netlify="true" netlify-honeypot="bot-field" class="enquiry-form-grid">
+            <input type="hidden" name="form-name" value="holiday-enquiry" />
+            <p class="hp" style="display: none;"><label>Leave blank<input name="bot-field" /></label></p>
+
+            <div class="enquiry-fields-row">
+              <div class="field">
+                <label for="holiday-enquiry-name">Your Full Name</label>
+                <input id="holiday-enquiry-name" name="name" required maxlength="120" placeholder="e.g. Gautam Raja" />
+              </div>
+              <div class="field">
+                <label for="holiday-enquiry-email">Contact Email</label>
+                <input id="holiday-enquiry-email" name="email" type="email" required maxlength="120" placeholder="you@domain.com" />
+              </div>
+            </div>
+
+            <div class="enquiry-fields-row">
+              <div class="field">
+                <label for="holiday-enquiry-phone">Phone / WhatsApp</label>
+                <input id="holiday-enquiry-phone" name="phone" type="tel" maxlength="40" placeholder="+91 98765 43210" />
+              </div>
+              <div class="field">
+                <label for="holiday-enquiry-city">Departure City</label>
+                <input id="holiday-enquiry-city" name="city" maxlength="80" placeholder="e.g. Delhi, Mumbai, Bengaluru" />
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="holiday-enquiry-msg">Trip Vision & Preferences</label>
+              <textarea id="holiday-enquiry-msg" name="message" rows="4" maxlength="2000" placeholder="Tell us which package or destination you want, your preferred dates, and any special requests (e.g. private villa, pool, dietary preferences)..."></textarea>
+            </div>
+
+            <div class="enquiry-submit-row">
+              <button class="btn btn-navy enquiry-submit-btn" type="submit">
+                <span>Send Holiday Enquiry →</span>
+              </button>
+              <span class="enquiry-privacy-note">🔒 100% confidential. No spam or unsolicited marketing.</span>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= FAQS SECTION ================= -->
+    <Faq heading="Plan a holiday: FAQs" items={holidayFaqs} />
+
+  </div>
+</Base>
+
+<script>
+  import { travelStore, formatCurrencyPrice } from '../scripts/travelStore';
+  import { initCustomSelects, initCustomAutocompletes } from '../scripts/places-ui';
+
+  initCustomSelects();
+  initCustomAutocompletes();
+
+  let currentSlide = 0;
+  const totalSlides = 3;
+
+  // Elements
+  const heroSlides = document.querySelectorAll('.hero-slide');
+  const metaSlides = document.querySelectorAll('.hero-meta-slide');
+  const visualImgs = document.querySelectorAll('.explore-visual-img');
+  const headingSlides = document.querySelectorAll('.explore-heading-slide');
+  const cardGroups = document.querySelectorAll('.experience-card-group');
+  const sliderThumb = document.getElementById('slider-thumb');
+  const sliderTrack = document.getElementById('slider-track');
+  const stepBtn01 = document.getElementById('step-btn-01');
+  const stepBtn03 = document.getElementById('step-btn-03');
+
+  function setSlide(index: number) {
+    if (index < 0) index = 0;
+    if (index >= totalSlides) index = totalSlides - 1;
+    currentSlide = index;
+
+    // Update hero background slides
+    heroSlides.forEach((slide, i) => {
+      slide.classList.toggle('active', i === currentSlide);
+    });
+
+    // Update hero metadata
+    metaSlides.forEach((meta, i) => {
+      meta.classList.toggle('active', i === currentSlide);
+    });
+
+    // Update left explore visuals
+    visualImgs.forEach((img, i) => {
+      img.classList.toggle('active', i === currentSlide);
+    });
+
+    // Update right explore headings
+    headingSlides.forEach((heading, i) => {
+      heading.classList.toggle('active', i === currentSlide);
+    });
+
+    // Update experience card groups
+    cardGroups.forEach((group, i) => {
+      group.classList.toggle('active', i === currentSlide);
+    });
+
+    // Update slider thumb position
+    if (sliderThumb) {
+      const percent = (currentSlide / (totalSlides - 1)) * 100;
+      sliderThumb.style.left = `${percent}%`;
+    }
+
+    if (sliderTrack) {
+      sliderTrack.setAttribute('aria-valuenow', (currentSlide + 1).toString());
+    }
+
+    // Step buttons active state
+    if (stepBtn01) stepBtn01.classList.toggle('active', currentSlide === 0);
+    if (stepBtn03) stepBtn03.classList.toggle('active', currentSlide === 2);
+  }
+
+  // Clickable step numbers
+  stepBtn01?.addEventListener('click', () => setSlide(0));
+  stepBtn03?.addEventListener('click', () => setSlide(2));
+
+  // Slider track click handling
+  if (sliderTrack) {
+    sliderTrack.addEventListener('click', (e: MouseEvent) => {
+      const rect = sliderTrack.getBoundingClientRect();
+      const clickX = e.clientX - rect.left;
+      const ratio = Math.max(0, Math.min(1, clickX / rect.width));
+      const targetIndex = Math.round(ratio * (totalSlides - 1));
+      setSlide(targetIndex);
+    });
+  }
+
+  // Auto-advance hero slides every 7 seconds
+  let heroInterval = setInterval(() => {
+    setSlide((currentSlide + 1) % totalSlides);
+  }, 7000);
+
+  const heroWrapper = document.getElementById('dribbble-hero');
+  heroWrapper?.addEventListener('mouseenter', () => clearInterval(heroInterval));
+  heroWrapper?.addEventListener('mouseleave', () => {
+    clearInterval(heroInterval);
+    heroInterval = setInterval(() => {
+      setSlide((currentSlide + 1) % totalSlides);
+    }, 7000);
+  });
+
+  // Book experience enquiry scroller (holiday-specific)
+  document.querySelectorAll<HTMLButtonElement>('.exp-book-btn').forEach((btn) => {
+    btn.addEventListener('click', (e) => {
+      e.preventDefault();
+      const expName = btn.dataset.expName || 'Customized Tour';
+      const msgField = document.getElementById('holiday-enquiry-msg') as HTMLTextAreaElement | null;
+      if (msgField) {
+        msgField.value = `I am interested in booking the "${expName}" tour. Please send details, pricing, and available dates.`;
+      }
+      document.getElementById('holiday-enquiry')?.scrollIntoView({ behavior: 'smooth' });
+    });
+  });
+
+  // Book package enquiry scroller
+  document.querySelectorAll<HTMLButtonElement>('.btn-book-package').forEach((btn) => {
+    btn.addEventListener('click', (e) => {
+      e.preventDefault();
+      const name = btn.dataset.packageName || 'Holiday Package';
+      const msgField = document.getElementById('holiday-enquiry-msg') as HTMLTextAreaElement | null;
+      if (msgField) {
+        msgField.value = `I am interested in booking the "${name}". Please send proposal and itinerary options.`;
+      }
+      document.getElementById('holiday-enquiry')?.scrollIntoView({ behavior: 'smooth' });
+    });
+  });
+
+  // Quick filter chips click handler
+  document.querySelectorAll<HTMLButtonElement>('.h-quick-chip').forEach((chip) => {
+    chip.addEventListener('click', () => {
+      const dest = chip.dataset.filterDest;
+      const destCards = document.querySelectorAll<HTMLElement>('.luxury-package-card');
+      destCards.forEach((card) => {
+        if (!dest || dest === 'all' || card.dataset.packageSlug === dest) {
+          card.style.display = 'flex';
+        } else {
+          card.style.display = 'none';
+        }
+      });
+      const catalogEl = document.getElementById('holiday-packages-catalog');
+      catalogEl?.scrollIntoView({ behavior: 'smooth' });
+    });
+  });
+
+  // Search filter button handler
+  document.getElementById('btn-filter-holidays')?.addEventListener('click', () => {
+    const sel = document.getElementById('holiday-destination-select') as HTMLSelectElement | null;
+    const dest = sel?.value || 'all';
+    const destCards = document.querySelectorAll<HTMLElement>('.luxury-package-card');
+    destCards.forEach((card) => {
+      if (dest === 'all' || card.dataset.packageSlug === dest) {
+        card.style.display = 'flex';
+      } else {
+        card.style.display = 'none';
+      }
+    });
+    const catalogEl = document.getElementById('holiday-packages-catalog');
+    catalogEl?.scrollIntoView({ behavior: 'smooth' });
+  });
+
+  // Submit enquiry to backend API
+  const enqForm = document.querySelector<HTMLFormElement>('form[name="holiday-enquiry"]');
+  if (enqForm) {
+    enqForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const submitBtn = enqForm.querySelector<HTMLButtonElement>('.enquiry-submit-btn');
+      const nameInput = document.getElementById('holiday-enquiry-name') as HTMLInputElement | null;
+      const emailInput = document.getElementById('holiday-enquiry-email') as HTMLInputElement | null;
+      const phoneInput = document.getElementById('holiday-enquiry-phone') as HTMLInputElement | null;
+      const cityInput = document.getElementById('holiday-enquiry-city') as HTMLInputElement | null;
+      const msgInput = document.getElementById('holiday-enquiry-msg') as HTMLTextAreaElement | null;
+
+      if (!nameInput?.value || !emailInput?.value) return;
+
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.innerHTML = '<span>Sending Enquiry...</span>';
+      }
+
+      try {
+        await fetch('/api/enquire', {
+          method: 'POST',
+          headers: { 'content-type': 'application/json' },
+          body: JSON.stringify({
+            name: nameInput.value,
+            email: emailInput.value,
+            phone: phoneInput?.value || '',
+            city: cityInput?.value || '',
+            destination: 'Holiday Package Enquiry',
+            message: msgInput?.value || '',
+          }),
+        });
+
+        if (submitBtn) {
+          submitBtn.innerHTML = '<span>✓ Enquiry Sent! We will contact you soon.</span>';
+        }
+        enqForm.reset();
+        setTimeout(() => {
+          if (submitBtn) {
+            submitBtn.disabled = false;
+            submitBtn.innerHTML = '<span>Send Holiday Enquiry →</span>';
+          }
+        }, 5000);
+      } catch {
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.innerHTML = '<span>Send Holiday Enquiry →</span>';
+        }
+      }
+    });
+  }
+
+  // Live Currency Sync for Experience and Package Prices
+  function updatePrices() {
+    const state = travelStore.getState();
+    document.querySelectorAll<HTMLElement>('.exp-price[data-price-usd]').forEach((el) => {
+      const priceUSD = parseFloat(el.dataset.priceUsd || '0');
+      el.textContent = formatCurrencyPrice(priceUSD, state.activeCurrency);
+    });
+    document.querySelectorAll<HTMLElement>('.pkg-price-amount[data-package-usd]').forEach((el) => {
+      const priceUSD = parseFloat(el.dataset.packageUsd || '0');
+      el.textContent = formatCurrencyPrice(priceUSD, state.activeCurrency);
+    });
+  }
+
+  updatePrices();
+  travelStore.subscribe(updatePrices);
+</script>
+
+<style>
+  /* ==========================================================================
+     GLOBAL HOLIDAY EXPERIENCE & PURE SANS-SERIF TYPOGRAPHY OVERRIDE
+     ========================================================================== */
+  .holiday-experience,
+  .holiday-experience *,
+  .holiday-experience h1,
+  .holiday-experience h1,
+  .holiday-experience h2,
+  .holiday-experience h3,
+  .holiday-experience h4 {
+    font-family: var(--heading, 'Poppins', system-ui, -apple-system, sans-serif) !important;
+    box-sizing: border-box;
+  }
+
+  .holiday-experience p,
+  .holiday-experience span,
+  .holiday-experience strong,
+  .holiday-experience a,
+  .holiday-experience button,
+  .holiday-experience input,
+  .holiday-experience select {
+    font-family: var(--font-sans, 'Inter', system-ui, -apple-system, sans-serif);
+    box-sizing: border-box;
+  }
+
+  .holiday-experience {
+    color: #0f172a;
+    background: #ffffff;
+    overflow-x: hidden;
+  }
+
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  /* ==========================================================================
+     CINEMATIC HERO SLIDER
+     ========================================================================== */
+  .dribbble-hero {
+    position: relative;
+    width: 100%;
+    min-height: 82vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    overflow: hidden;
+    background-color: #070a14;
+    color: #ffffff;
+  }
+
+  .hero-slides-wrapper {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+  }
+
+  .hero-slide {
+    position: absolute;
+    inset: 0;
+    background-size: cover;
+    background-position: center 38%;
+    opacity: 0;
+    transform: scale(1.04);
+    transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1), transform 1.2s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .hero-slide.active {
+    opacity: 1;
+    transform: scale(1);
+    z-index: 2;
+  }
+
+  .hero-slide-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      180deg,
+      rgba(7, 10, 20, 0.6) 0%,
+      rgba(7, 10, 20, 0.2) 35%,
+      rgba(7, 10, 20, 0.45) 70%,
+      rgba(7, 10, 20, 0.85) 100%
+    );
+  }
+
+  .hero-content-wrap {
+    position: relative;
+    z-index: 10;
+    max-width: 1200px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 3rem 2rem 2.5rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    gap: 2rem;
+  }
+
+  .hero-text-block {
+    position: relative;
+    min-height: 200px;
+  }
+
+  .hero-meta-slide {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    max-width: 640px;
+    opacity: 0;
+    transform: translateY(20px);
+    pointer-events: none;
+    transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1), transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .hero-meta-slide.active {
+    opacity: 1;
+    transform: translateY(0);
+    pointer-events: auto;
+  }
+
+  .hero-destination-title {
+    font-size: clamp(3.2rem, 8vw, 5.8rem) !important;
+    font-weight: 900 !important;
+    letter-spacing: -0.025em !important;
+    line-height: 1 !important;
+    text-transform: uppercase !important;
+    color: #ffffff !important;
+    margin: 0 0 0.85rem !important;
+    text-shadow: 0 4px 18px rgba(0, 0, 0, 0.4);
+  }
+
+  .hero-destination-sub {
+    font-size: 0.95rem !important;
+    line-height: 1.6 !important;
+    color: rgba(255, 255, 255, 0.92) !important;
+    margin: 0 0 1.5rem !important;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+    max-width: 520px;
+  }
+
+  .hero-actions-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .btn-discover {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.7rem 1.6rem;
+    background: #004ee8;
+    color: #ffffff !important;
+    font-size: 0.85rem !important;
+    font-weight: 700 !important;
+    border-radius: 999px;
+    text-decoration: none;
+    box-shadow: 0 6px 18px rgba(0, 78, 232, 0.35);
+    transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .btn-discover:hover {
+    background: #003bb5;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 22px rgba(0, 78, 232, 0.5);
+  }
+
+  .btn-discover-packages {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.7rem 1.6rem;
+    background: rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(8px);
+    color: #ffffff !important;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    font-size: 0.85rem !important;
+    font-weight: 700 !important;
+    border-radius: 999px;
+    text-decoration: none;
+    transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .btn-discover-packages:hover {
+    background: rgba(255, 255, 255, 0.35);
+    transform: translateY(-2px);
+  }
+
+  .hero-slider-controls {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+    width: 280px;
+  }
+
+  .slider-step-btn {
+    background: transparent;
+    border: 0;
+    color: rgba(255, 255, 255, 0.65);
+    font-size: 0.85rem !important;
+    font-weight: 800 !important;
+    cursor: pointer;
+    padding: 0;
+    transition: color 0.2s ease;
+  }
+  .slider-step-btn:hover,
+  .slider-step-btn.active {
+    color: #ffffff;
+  }
+
+  .slider-track {
+    position: relative;
+    flex: 1;
+    height: 28px;
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+    outline: none;
+  }
+
+  .slider-rail {
+    width: 100%;
+    height: 2px;
+    background: rgba(255, 255, 255, 0.3);
+    border-radius: 1px;
+  }
+
+  .slider-thumb {
+    position: absolute;
+    top: 50%;
+    left: 0%;
+    transform: translate(-50%, -50%);
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: #004ee8;
+    box-shadow: 0 0 12px #004ee8, 0 0 0 3px rgba(0, 78, 232, 0.3);
+    transition: left 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  /* ==========================================================================
+     HOLIDAY SEARCH & FINDER CONSOLE
+     ========================================================================== */
+  .holiday-search-console-section {
+    padding: 1.5rem 0 0.5rem;
+    position: relative;
+    z-index: 20;
+    margin-top: -36px;
+  }
+
+  .holiday-search-card {
+    background: #ffffff;
+    border: 1.5px solid #e2e8f0;
+    border-radius: 28px;
+    box-shadow: 0 16px 40px -10px rgba(15, 23, 42, 0.12), 0 0 0 1px rgba(15, 23, 42, 0.04);
+    padding: 10px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .holiday-search-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #f8fafc;
+    border: 1.5px solid #e2e8f0;
+    border-radius: 999px;
+    padding: 6px 8px 6px 18px;
+    gap: 4px;
+    transition: all 0.2s ease;
+  }
+  .holiday-search-row:focus-within {
+    border-color: #004ee8;
+    background: #ffffff;
+    box-shadow: 0 6px 20px rgba(0, 78, 232, 0.12);
+  }
+
+  .h-search-field {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex: 1 1 0;
+    min-width: 0;
+    padding: 6px 8px;
+  }
+
+  .h-field-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #475569;
+    flex-shrink: 0;
+  }
+
+  .h-field-content {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    width: 100%;
+  }
+
+  .h-label {
+    font-size: 0.65rem !important;
+    font-weight: 800 !important;
+    text-transform: uppercase !important;
+    color: #64748b !important;
+    letter-spacing: 0.05em !important;
+    margin-bottom: 2px;
+  }
+
+  .h-input,
+  .h-select {
+    width: 100%;
+    background: transparent;
+    border: none;
+    font-size: 0.85rem !important;
+    font-weight: 700 !important;
+    color: #0f172a !important;
+    padding: 0;
+    outline: none;
+    cursor: pointer;
+  }
+
+  .h-divider {
+    width: 1px;
+    height: 32px;
+    background: #cbd5e1;
+    flex-shrink: 0;
+  }
+
+  .h-search-btn {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: #004ee8;
+    color: #ffffff;
+    border: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    flex-shrink: 0;
+    box-shadow: 0 4px 12px rgba(0, 78, 232, 0.3);
+    transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .h-search-btn:hover {
+    background: #003bb5;
+    transform: scale(1.05);
+  }
+
+  .h-chips-bar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 4px 8px;
+    flex-wrap: wrap;
+  }
+  .h-chips-label {
+    font-size: 0.72rem;
+    font-weight: 800;
+    color: #475569;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+  .h-chips-list {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .h-quick-chip {
+    background: #f1f5f9;
+    border: 1px solid #e2e8f0;
+    color: #1e293b;
+    font-size: 0.74rem !important;
+    font-weight: 700 !important;
+    padding: 4px 12px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+  .h-quick-chip:hover {
+    background: #eff6ff;
+    border-color: #bfdbfe;
+    color: #004ee8;
+  }
+
+  @media (max-width: 900px) {
+    .holiday-search-row {
+      flex-direction: column;
+      border-radius: 20px;
+      padding: 12px;
+      gap: 10px;
+    }
+    .h-divider { display: none; }
+    .h-search-field { width: 100%; }
+    .h-search-btn { width: 100%; border-radius: 12px; height: 42px; }
+  }
+
+  /* ==========================================================================
+     EXPLORE SECTION
+     ========================================================================== */
+  .explore-section {
+    background: #ffffff;
+    padding: 4rem 2rem 5rem;
+    position: relative;
+    z-index: 5;
+  }
+
+  .explore-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 440px 1fr;
+    gap: 3.5rem;
+    align-items: start;
+  }
+
+  .explore-visual-col {
+    position: relative;
+  }
+
+  .explore-visual-frame {
+    position: relative;
+    width: 100%;
+    height: 480px;
+    border-radius: 28px;
+    overflow: hidden;
+    box-shadow: 0 20px 40px -10px rgba(15, 23, 42, 0.16);
+    background: #f1f5f9;
+  }
+
+  .explore-visual-img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0;
+    transform: scale(1.04);
+    transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .explore-visual-img.active {
+    opacity: 1;
+    transform: scale(1);
+    z-index: 2;
+  }
+
+  .explore-visual-mist-mask {
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    pointer-events: none;
+    background: linear-gradient(180deg, transparent 65%, rgba(255, 255, 255, 0.8) 95%, #ffffff 100%);
+  }
+
+  .explore-content-col {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+  }
+
+  .explore-text-header {
+    position: relative;
+    min-height: 120px;
+  }
+
+  .explore-heading-slide {
+    position: absolute;
+    top: 0;
+    left: 0;
+    opacity: 0;
+    transform: translateY(15px);
+    pointer-events: none;
+    transition: opacity 0.5s ease, transform 0.5s ease;
+  }
+  .explore-heading-slide.active {
+    opacity: 1;
+    transform: translateY(0);
+    pointer-events: auto;
+  }
+
+  .explore-title {
+    font-size: clamp(1.8rem, 3.5vw, 2.5rem) !important;
+    font-weight: 900 !important;
+    letter-spacing: -0.025em !important;
+    color: #0f172a !important;
+    line-height: 1.15 !important;
+    margin: 0 0 0.8rem !important;
+    text-transform: uppercase !important;
+  }
+
+  .explore-lead {
+    font-size: 0.925rem !important;
+    line-height: 1.6 !important;
+    color: #475569 !important;
+    margin: 0 !important;
+    max-width: 580px;
+  }
+
+  .experience-cards-wrapper {
+    position: relative;
+    min-height: 310px;
+  }
+
+  .experience-card-group {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    opacity: 0;
+    transform: translateX(20px);
+    pointer-events: none;
+    transition: opacity 0.5s cubic-bezier(0.22, 1, 0.36, 1), transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .experience-card-group.active {
+    opacity: 1;
+    transform: translateX(0);
+    pointer-events: auto;
+  }
+
+  .experience-cards-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.15rem;
+  }
+
+  .experience-card {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 20px;
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    box-shadow: 0 6px 18px rgba(15, 23, 42, 0.05);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+  }
+  .experience-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 14px 28px rgba(15, 23, 42, 0.12);
+    border-color: #bfdbfe;
+  }
+
+  .exp-photo-wrap {
+    width: 100%;
+    height: 125px;
+    border-radius: 14px;
+    overflow: hidden;
+    background: #f1f5f9;
+  }
+  .exp-photo {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s ease;
+  }
+  .experience-card:hover .exp-photo {
+    transform: scale(1.06);
+  }
+
+  .exp-body {
+    padding: 10px 4px 4px;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+
+  .exp-title {
+    font-size: 0.95rem !important;
+    font-weight: 800 !important;
+    color: #0f172a !important;
+    margin: 0 !important;
+    line-height: 1.25 !important;
+  }
+
+  .exp-meta {
+    font-size: 0.75rem;
+    color: #64748b;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+  .meta-dot { color: #cbd5e1; }
+
+  .exp-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 6px;
+    padding-top: 6px;
+    border-top: 1px solid #f1f5f9;
+  }
+
+  .exp-rating {
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: #0f172a;
+    display: flex;
+    align-items: center;
+    gap: 3px;
+  }
+  .exp-rating .star { color: #eab308; }
+
+  .exp-price {
+    font-size: 0.925rem;
+    font-weight: 800;
+    color: #004ee8;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .exp-book-btn {
+    margin-top: 8px;
+    width: 100%;
+    padding: 8px 12px;
+    border-radius: 999px;
+    border: 0;
+    background: linear-gradient(135deg, #004ee8 0%, #1A1F71 100%);
+    color: #ffffff !important;
+    font-size: 0.78rem !important;
+    font-weight: 700 !important;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(0, 78, 232, 0.25);
+    transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .exp-book-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(0, 78, 232, 0.38);
+  }
+
+  @media (max-width: 900px) {
+    .explore-container {
+      grid-template-columns: 1fr;
+      gap: 2rem;
+    }
+    .experience-cards-grid {
+      grid-template-columns: 1fr;
+    }
+    .explore-visual-frame {
+      height: 320px;
+    }
+  }
+
+  /* ==========================================================================
+     ALL HANDCRAFTED HOLIDAY PACKAGES GRID
+     ========================================================================== */
+  .holiday-catalog-section {
+    background: #f8fafc;
+    border-top: 1px solid #e2e8f0;
+    padding: 4.5rem 0 5rem;
+  }
+
+  .catalog-heading-wrap {
+    margin-bottom: 2.5rem;
+  }
+  .catalog-eyebrow {
+    display: inline-block;
+    font-size: 0.75rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    color: #004ee8;
+    letter-spacing: 0.06em;
+    margin-bottom: 4px;
+  }
+  .catalog-title {
+    font-size: clamp(1.8rem, 3.2vw, 2.4rem) !important;
+    font-weight: 900 !important;
+    color: #0f172a !important;
+    letter-spacing: -0.02em !important;
+    margin: 0 0 0.5rem !important;
+  }
+  .catalog-lead {
+    font-size: 0.95rem !important;
+    color: #475569 !important;
+    max-width: 600px;
+    margin: 0 !important;
+  }
+
+  .packages-showcase-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.75rem;
+  }
+  @media (max-width: 768px) {
+    .packages-showcase-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .luxury-package-card {
+    background: #ffffff;
+    border: 1.5px solid #e2e8f0;
+    border-radius: 24px;
+    overflow: hidden;
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.05);
+    display: flex;
+    flex-direction: column;
+    transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .luxury-package-card:hover {
+    transform: translateY(-4px);
+    border-color: #bfdbfe;
+    box-shadow: 0 16px 36px rgba(0, 78, 232, 0.1);
+  }
+
+  .pkg-media-wrap {
+    position: relative;
+    width: 100%;
+    height: 220px;
+    background: #0f172a;
+    overflow: hidden;
+  }
+  .pkg-cover-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+  }
+  .luxury-package-card:hover .pkg-cover-img {
+    transform: scale(1.05);
+  }
+
+  .pkg-top-badges {
+    position: absolute;
+    top: 14px;
+    left: 14px;
+    right: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    z-index: 5;
+  }
+  .pkg-badge-tag {
+    background: rgba(15, 23, 42, 0.75);
+    backdrop-filter: blur(8px);
+    color: #ffffff;
+    font-size: 0.68rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    padding: 4px 10px;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+  }
+  .pkg-rating-pill {
+    background: rgba(255, 255, 255, 0.95);
+    color: #0f172a;
+    font-size: 0.72rem;
+    font-weight: 800;
+    padding: 3px 9px;
+    border-radius: 999px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+  }
+  .pkg-rating-pill small {
+    color: #64748b;
+    font-weight: 600;
+  }
+
+  .pkg-duration-pill {
+    position: absolute;
+    bottom: 12px;
+    left: 14px;
+    background: #004ee8;
+    color: #ffffff;
+    font-size: 0.72rem;
+    font-weight: 800;
+    padding: 3px 10px;
+    border-radius: 999px;
+    box-shadow: 0 4px 10px rgba(0, 78, 232, 0.3);
+  }
+
+  .pkg-card-body {
+    padding: 1.35rem 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+    flex: 1;
+  }
+
+  .pkg-location-strip {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.76rem;
+    font-weight: 700;
+    color: #004ee8;
+  }
+
+  .pkg-title {
+    font-size: 1.25rem !important;
+    font-weight: 800 !important;
+    color: #0f172a !important;
+    margin: 0 !important;
+    line-height: 1.3 !important;
+  }
+
+  .pkg-desc {
+    font-size: 0.82rem !important;
+    color: #475569 !important;
+    line-height: 1.5 !important;
+    margin: 0 !important;
+  }
+
+  .pkg-inclusions-row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+    padding: 8px 0;
+    border-top: 1px solid #f1f5f9;
+    border-bottom: 1px solid #f1f5f9;
+  }
+  .pkg-inc-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    background: #f1f5f9;
+    color: #334155;
+    font-size: 0.69rem;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 8px;
+  }
+  .pkg-inc-chip svg {
+    color: #004ee8;
+  }
+
+  .pkg-card-footer {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: auto;
+    padding-top: 0.5rem;
+  }
+
+  .pkg-price-col {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .pkg-price-caption {
+    font-size: 0.65rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    color: #64748b;
+    letter-spacing: 0.04em;
+  }
+  .pkg-price-amount {
+    font-size: 1.5rem !important;
+    font-weight: 900 !important;
+    color: #004ee8 !important;
+    font-feature-settings: "tnum" !important;
+    line-height: 1.1 !important;
+  }
+  .pkg-price-note {
+    font-size: 0.68rem;
+    color: #64748b;
+  }
+
+  .pkg-actions-col {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .btn-book-package {
+    background: linear-gradient(135deg, #004ee8 0%, #1A1F71 100%);
+    color: #ffffff !important;
+    font-size: 0.8rem !important;
+    font-weight: 700 !important;
+    padding: 9px 18px !important;
+    border-radius: 12px !important;
+    border: none !important;
+    cursor: pointer !important;
+    box-shadow: 0 4px 12px rgba(0, 78, 232, 0.25) !important;
+    transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1) !important;
+    white-space: nowrap;
+  }
+  .btn-book-package:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(0, 78, 232, 0.38) !important;
+  }
+
+  .btn-enquire-package {
+    background: #ffffff;
+    color: #475569 !important;
+    border: 1.5px solid #cbd5e1;
+    font-size: 0.8rem !important;
+    font-weight: 700 !important;
+    padding: 8px 14px;
+    border-radius: 12px;
+    text-decoration: none;
+    transition: all 0.2s ease;
+    white-space: nowrap;
+  }
+  .btn-enquire-package:hover {
+    border-color: #004ee8;
+    color: #004ee8 !important;
+    background: #eff6ff;
+  }
+
+  .catalog-notes-bar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 2.5rem;
+    font-size: 0.85rem;
+    color: #64748b;
+    flex-wrap: wrap;
+  }
+  .notes-link {
+    color: #004ee8;
+    font-weight: 700;
+    text-decoration: underline;
+  }
+  .bullet { color: #cbd5e1; }
+
+  /* ==========================================================================
+     SEND A HOLIDAY ENQUIRY
+     ========================================================================== */
+  .holiday-enquiry-wrapper {
+    padding: 4.5rem 0;
+    background: #ffffff;
+  }
+
+  .enquiry-luxury-card {
+    background: linear-gradient(180deg, #f8fafc 0%, #ffffff 100%);
+    border: 1.5px solid #e2e8f0;
+    border-radius: 28px;
+    padding: 2.5rem 3rem;
+    box-shadow: 0 16px 40px -10px rgba(15, 23, 42, 0.08);
+  }
+  @media (max-width: 640px) {
+    .enquiry-luxury-card {
+      padding: 1.5rem;
+    }
+  }
+
+  .enquiry-header {
+    margin-bottom: 2rem;
+    text-align: center;
+    max-width: 640px;
+    margin-inline: auto;
+  }
+  .enquiry-eyebrow {
+    display: inline-block;
+    font-size: 0.74rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    color: #004ee8;
+    letter-spacing: 0.06em;
+    margin-bottom: 4px;
+  }
+  .enquiry-title {
+    font-size: clamp(1.8rem, 3.2vw, 2.4rem) !important;
+    font-weight: 900 !important;
+    color: #0f172a !important;
+    letter-spacing: -0.02em !important;
+    margin: 0 0 0.6rem !important;
+  }
+  .enquiry-subtitle {
+    font-size: 0.88rem !important;
+    color: #475569 !important;
+    line-height: 1.55 !important;
+    margin: 0 !important;
+  }
+
+  .enquiry-form-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    max-width: 780px;
+    margin: 0 auto;
+  }
+
+  .enquiry-fields-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.25rem;
+  }
+  @media (max-width: 640px) {
+    .enquiry-fields-row {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .enquiry-submit-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+    padding-top: 0.5rem;
+  }
+  .enquiry-submit-btn {
+    background: linear-gradient(135deg, #004ee8 0%, #1A1F71 100%) !important;
+    color: #ffffff !important;
+    font-size: 0.9rem !important;
+    font-weight: 700 !important;
+    padding: 12px 28px !important;
+    border-radius: 14px !important;
+    border: none !important;
+    cursor: pointer !important;
+    box-shadow: 0 4px 16px rgba(0, 78, 232, 0.3) !important;
+    transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1) !important;
+  }
+  .enquiry-submit-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(0, 78, 232, 0.42) !important;
+  }
+  .enquiry-privacy-note {
+    font-size: 0.76rem;
+    color: #64748b;
+  }
+</style>

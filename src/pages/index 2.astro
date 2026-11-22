@@ -1,0 +1,1461 @@
+---
+import Base from '../layouts/Base.astro';
+import Sky from '../components/Sky.astro';
+import { DESTINATIONS } from '../data/travelData';
+import { addDays, defaultDepart } from '../lib/format';
+import { getCollection } from 'astro:content';
+
+const journalGroup: Record<string, { group: string; label: string }> = {
+  'how-takeotrip-shows-fares': { group: 'news', label: 'Travel & News' },
+  'cheapest-flights-delhi-to-goa': { group: 'guides', label: 'Guides' },
+  'affordable-months-fly-dubai': { group: 'tips', label: 'Travel Tips' },
+  'mumbai-bangkok-long-weekend': { group: 'guides', label: 'Guides' },
+  'bengaluru-singapore-when-to-book': { group: 'guides', label: 'Guides' },
+};
+const posts = (await getCollection('blog'))
+  .filter((post) => !post.data.draft)
+  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
+  .map((post) => {
+    const meta = journalGroup[post.id] || { group: 'guides', label: post.data.category };
+    const when = post.data.pubDate.toLocaleDateString('en-IN', { month: 'short', year: 'numeric' });
+    const articlePhotos: Record<string, { photo: string; photoAlt: string }> = {
+      'cheapest-flights-delhi-to-goa': {
+        photo: 'https://images.unsplash.com/photo-1512343879784-a960bf40e7f2?auto=format&fit=crop&w=800&q=80',
+        photoAlt: 'Scenic coastline with palm trees at Palolem Beach in Goa',
+      },
+      'affordable-months-fly-dubai': {
+        photo: 'https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=800&q=80',
+        photoAlt: 'Downtown Dubai skyline and Burj Khalifa reflected at dusk',
+      },
+      'mumbai-bangkok-long-weekend': {
+        photo: 'https://images.unsplash.com/photo-1508009603885-50cf7c579365?auto=format&fit=crop&w=800&q=80',
+        photoAlt: 'Wat Arun Buddhist temple along Chao Phraya River in Bangkok',
+      },
+      'bengaluru-singapore-when-to-book': {
+        photo: 'https://images.unsplash.com/photo-1525625293386-3f8f99389edd?auto=format&fit=crop&w=800&q=80',
+        photoAlt: 'Marina Bay Sands skyline illuminated at dusk in Singapore',
+      },
+      'how-takeotrip-shows-fares': {
+        photo: 'https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fit=crop&w=800&q=80',
+        photoAlt: 'Commercial passenger airliner wing soaring above golden clouds',
+      },
+    };
+    const defaultPhoto = { photo: 'https://images.unsplash.com/photo-1697360855755-eaf8c2779c7c?auto=format&fit=crop&w=800&q=80', photoAlt: 'Modern city skyline' };
+    return { ...post, ...meta, when, ...(articlePhotos[post.id] || defaultPhoto) };
+  });
+
+const depart = defaultDepart();
+const back = addDays(depart, 6);
+const tripMonths = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const tripFace = (iso: string) => {
+  const [year, month, day] = iso.split('-');
+  return `${Number(day)} ${tripMonths[Number(month) - 1]} ${year}`;
+};
+const departFace = tripFace(depart);
+const returnFace = tripFace(back);
+
+const [dYear, dMonth, dDay] = depart.split('-');
+const [bYear, bMonth, bDay] = back.split('-');
+const departDayNum = Number(dDay).toString().padStart(2, '0');
+const returnDayNum = Number(bDay).toString().padStart(2, '0');
+const departSub = `${tripMonths[Number(dMonth) - 1]}, ${new Date(depart + 'T00:00:00').toLocaleDateString('en-US', { weekday: 'short' })}`;
+const returnSub = `${tripMonths[Number(bMonth) - 1]}, ${new Date(back + 'T00:00:00').toLocaleDateString('en-US', { weekday: 'short' })}`;
+---
+<Base
+  title="Find the trip that feels right"
+  description="Compare routes, choose your dates, and take the next step with confidence. Cached fares can change before you pay."
+  path="/"
+  chrome="motion"
+>
+  <div class="motion-home">
+    <section class="hero" aria-label="Homepage">
+      <Sky />
+      <div class="content hero-content">
+        <div class="hero-badge">
+          <span class="badge-dot"></span>
+          <span class="badge-text">Take off into your next getaway</span>
+        </div>
+        <h1>Find the trip that feels right.</h1>
+        <p class="hero-copy">Compare routes, choose your dates, and take the next step with confidence.</p>
+      </div>
+    </section>
+    <!-- Abandoned Search Re-engagement Pill (Personalized & Privacy-Friendly) -->
+    <div id="tot-recent-search-chip" class="recent-search-dock" style="display:none;">
+      <div class="wrap recent-search-wrap">
+        <div class="recent-search-card">
+          <div class="recent-search-left">
+            <span class="recent-search-badge">Recent Search</span>
+            <span class="recent-search-msg" id="recent-search-msg">Welcome back! Still planning <strong>DEL → DXB</strong>?</span>
+          </div>
+          <div class="recent-search-actions">
+            <button type="button" id="resume-recent-search-btn" class="btn-resume-pill">Resume Search →</button>
+            <button type="button" id="dismiss-recent-search-btn" class="btn-dismiss-pill" aria-label="Dismiss">×</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="search-wrap" id="search">
+      <form class="search" data-fare-form action="/search" method="get" id="home-search">
+        <div class="trego-tabs-wrap">
+          <nav class="trego-tabs" aria-label="Search services">
+            <button type="button" data-home-tab="flights" aria-pressed="true" class="trego-tab"><span class="service-icon" aria-hidden="true"><svg viewBox="0 0 32 32"><defs><linearGradient id="iconFlight" x2="0" y2="1"><stop stop-color="#7fb3ff"/><stop offset="1" stop-color="#1748b0"/></linearGradient></defs><path d="M4 18.5 13 16 10 5.5q-.2-1.5 1.3-1.8l2.1-.4 6.1 11.5 7.2-2q2.4-.6 3.2 1.3.6 1.7-1.8 2.7L11 25.3 6 23q-1.7-.8-.7-2.1l2-1.3z" fill="url(#iconFlight)" stroke="#163b8c" stroke-width=".7" stroke-linejoin="round"/><path d="m12 6 2 .5m6 8.3 6.7-1.9" stroke="#fff" stroke-width="1" stroke-linecap="round" opacity=".9"/></svg></span><span>Flights</span></button>
+            <button type="button" data-home-tab="hotels" aria-pressed="false" class="trego-tab"><span class="service-icon" aria-hidden="true"><svg viewBox="0 0 32 32"><defs><linearGradient id="iconHotel" x2="0" y2="1"><stop stop-color="#94c4ff"/><stop offset="1" stop-color="#2862c5"/></linearGradient></defs><path d="M7 27V8l9-4 9 4v19z" fill="url(#iconHotel)" stroke="#183c85" stroke-width="1.2" stroke-linejoin="round"/><path d="M11 11h3v3h-3zm7 0h3v3h-3zm-7 6h3v3h-3zm7 0h3v3h-3z" fill="#eff6ff"/><path d="M14 22h5v5h-5z" fill="#173c8d"/><path d="M9 8 16 5l7 3" fill="none" stroke="#fff" stroke-width="1.3" stroke-linecap="round"/></svg></span><span>Hotels</span></button>
+            <button type="button" data-home-tab="cars" aria-pressed="false" class="trego-tab"><span class="service-icon" aria-hidden="true"><svg viewBox="0 0 32 32"><defs><linearGradient id="iconCar" x2="0" y2="1"><stop stop-color="#79adff"/><stop offset="1" stop-color="#1644a7"/></linearGradient></defs><path d="m5 18 2-6q.8-2 3-2h11q2 0 3 2l3 6 2 2v5h-3v-2H7v2H4v-5z" fill="url(#iconCar)" stroke="#163b8c" stroke-width="1.2" stroke-linejoin="round"/><path d="m9 12-1.5 5h15L20 12z" fill="#eaf3ff" stroke="#2f5cac" stroke-width=".8"/><circle cx="9" cy="23" r="2.5" fill="#18316d"/><circle cx="23" cy="23" r="2.5" fill="#18316d"/><path d="M5 19h3m17 0h3" stroke="#fff" stroke-width="1" stroke-linecap="round"/></svg></span><span>Car rentals</span></button>
+            <button type="button" data-home-tab="holidays" aria-pressed="false" class="trego-tab"><span class="service-icon" aria-hidden="true"><svg viewBox="0 0 32 32"><defs><linearGradient id="iconSun" x2="0" y2="1"><stop stop-color="#ffe998"/><stop offset="1" stop-color="#f39a27"/></linearGradient><linearGradient id="iconBag" x2="0" y2="1"><stop stop-color="#77b5ff"/><stop offset="1" stop-color="#204ba7"/></linearGradient></defs><circle cx="21.5" cy="9" r="5.2" fill="url(#iconSun)" stroke="#d8871f" stroke-width=".8"/><path d="M5 24c4-5 8-5 12 0m-9 0q4-8 8-10m-5 10-2-8m5 8q1-5 6-7" fill="none" stroke="#168276" stroke-width="1.8" stroke-linecap="round"/><rect x="17" y="18" width="11" height="10" rx="2" fill="url(#iconBag)" stroke="#163b8c" stroke-width=".8"/><path d="M20 18v-2h5v2m-2 3v4" fill="none" stroke="#e8f2ff" stroke-width="1.2" stroke-linecap="round"/></svg></span><span>Holiday packages</span></button>
+            <button type="button" data-home-tab="visa" aria-pressed="false" class="trego-tab"><span class="service-icon" aria-hidden="true"><svg viewBox="0 0 32 32"><defs><linearGradient id="iconVisa" x2="0" y2="1"><stop stop-color="#5276d9"/><stop offset="1" stop-color="#172d78"/></linearGradient></defs><path d="M7 5h17q2 0 2 2v19H9q-2 0-2-2z" fill="url(#iconVisa)" stroke="#14265f" stroke-width="1.1"/><path d="M10 8h12" stroke="#dbe8ff" stroke-width="1.2"/><circle cx="17" cy="17" r="5" fill="#e9f2ff" stroke="#91b7ef" stroke-width=".8"/><path d="M12 17h10m-5-5c-2 2-2 8 0 10m0-10c2 2 2 8 0 10" fill="none" stroke="#4472c4" stroke-width=".8"/><path d="M7 9H5v15q0 2 2 2" fill="none" stroke="#8ca9e5" stroke-width="1.2"/></svg></span><span>Visa</span></button>
+          </nav>
+        </div>
+        <div data-home-panel="flights">
+          <div class="trip-options-bar">
+            <div class="trego-radio-group" role="group" aria-label="Trip type">
+              <button type="button" data-trip="oneway" aria-pressed="false" class="trego-radio-btn">
+                <span class="trego-radio-dot"></span>
+                <span>One Way</span>
+              </button>
+              <button type="button" data-trip="round" aria-pressed="true" class="trego-radio-btn active">
+                <span class="trego-radio-dot"></span>
+                <span>Round Trip</span>
+              </button>
+              <button type="button" data-trip="multi" aria-pressed="false" class="trego-radio-btn">
+                <span class="trego-radio-dot"></span>
+                <span>Multi City</span>
+              </button>
+            </div>
+            <div class="trego-cabin-selector">
+              <select name="cabin" id="cabin-class" class="trego-select" aria-label="Cabin Class">
+                <option value="economy" selected>Economy</option>
+                <option value="premium">Premium Economy</option>
+                <option value="business">Business Class</option>
+                <option value="first">First Class</option>
+              </select>
+            </div>
+          </div>
+          <p class="multi-city-note" id="multi-note" hidden>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>
+            <span>Multi-city search is not available. Search one route at a time.</span>
+          </p>
+
+          <div class="trego-search-row">
+            <!-- ORIGIN -->
+            <div class="trego-field" data-autocomplete>
+              <span class="trego-field-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M2.5 19h19M6.5 13.5l4-7.5 2 1-2 6.5 6 3 1.5-1.5 1.5.5-2 3.5-16.5-4z"/>
+                </svg>
+              </span>
+              <div class="trego-field-content">
+                <label for="origin" class="trego-label">From</label>
+                <input id="origin" name="origin" required value="Delhi (DEL)" autocomplete="off" placeholder="Departure City or Airport" class="trego-input" />
+              </div>
+              <ul role="listbox" hidden></ul>
+            </div>
+
+            <!-- SWAP -->
+            <button class="trego-swap-btn" type="button" data-swap aria-label="Swap origin and destination">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M7 16V4M7 4L3 8M7 4L11 8M17 8V20M17 20L21 16M17 20L13 16" />
+              </svg>
+            </button>
+
+            <!-- DESTINATION -->
+            <div class="trego-field" data-autocomplete>
+              <span class="trego-field-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M2.5 19h19M17.5 13.5l-4-7.5-2 1 2 6.5-6 3-1.5-1.5-1.5.5 2 3.5 16.5-4z"/>
+                </svg>
+              </span>
+              <div class="trego-field-content">
+                <label for="destination" class="trego-label">To</label>
+                <input id="destination" name="destination" required autocomplete="off" placeholder="Arrival City or Airport (e.g. Dubai DXB)" class="trego-input" />
+              </div>
+              <ul role="listbox" hidden></ul>
+            </div>
+
+            <!-- DIVIDER -->
+            <span class="trego-divider" aria-hidden="true"></span>
+
+            <!-- FLIGHT DATES: DEPARTURE & RETURN -->
+            <div class="trego-dates-block" id="dates-unified-block">
+              <div class="trego-date-part" data-date-target="depart">
+                <strong class="trego-day-num" id="depart-day-num">{departDayNum}</strong>
+                <div class="trego-date-text">
+                  <span class="trego-label">Departure</span>
+                  <span class="trego-date-sub" id="depart-sub-text">{departSub}</span>
+                </div>
+                <input id="depart" class="date-native" name="depart" type="date" required value={depart} />
+              </div>
+
+              <div class="trego-date-part" data-date-target="return" data-return-field>
+                <strong class="trego-day-num" id="return-day-num">{returnDayNum}</strong>
+                <div class="trego-date-text">
+                  <span class="trego-label">Return</span>
+                  <span class="trego-date-sub" id="return-sub-text">{returnSub}</span>
+                </div>
+                <input id="return" class="date-native" name="return" type="date" required value={back} />
+              </div>
+            </div>
+
+            <!-- DIVIDER -->
+            <span class="trego-divider" aria-hidden="true"></span>
+
+            <!-- PASSENGERS -->
+            <div class="trego-field trego-traveler-field">
+              <span class="trego-field-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                  <circle cx="9" cy="7" r="4"></circle>
+                </svg>
+              </span>
+              <div class="trego-field-content">
+                <label for="adults" class="trego-label">Passengers</label>
+                <select id="adults" name="adults" class="trego-select">
+                  {[1,2,3,4,5,6,7,8,9].map((n) => <option value={n}>{n.toString().padStart(2, '0')} Passenger{n === 1 ? '' : 's'}</option>)}
+                </select>
+              </div>
+            </div>
+
+            <!-- ACTION SEARCH BUTTON -->
+            <button class="trego-search-btn" type="submit" aria-label="Search flights">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              </svg>
+            </button>
+          </div>
+
+          <!-- TRENDING FLIGHT CHIPS -->
+          <div class="search-chips-row">
+            <span class="search-chip-label">Popular Routes:</span>
+            <div class="search-chips-list">
+              <a href="/flights/delhi-to-dubai" class="search-quick-chip">✈️ Delhi → Dubai from ₹13,900</a>
+              <a href="/flights/mumbai-to-london" class="search-quick-chip">✈️ Mumbai → London from ₹32,400</a>
+              <a href="/flights/bengaluru-to-singapore" class="search-quick-chip">✈️ Bengaluru → Singapore from ₹11,200</a>
+              <a href="/flights/delhi-to-goa" class="search-quick-chip">✈️ Delhi → Goa from ₹4,850</a>
+              <a href="/flights/delhi-to-bangkok" class="search-quick-chip">✈️ Delhi → Bangkok from ₹9,650</a>
+            </div>
+          </div>
+
+          <input type="hidden" name="trip" value="round" />
+          <input type="hidden" name="currency" value="INR" />
+          <input type="hidden" name="subid" value="takeotrip-home" />
+          <p class="form-error" data-form-error role="alert"></p>
+        </div>
+
+        <!-- HOTELS PANEL -->
+        <div data-home-panel="hotels" hidden>
+          <div class="trego-search-row">
+            <div class="trego-field" data-autocomplete-custom="hotel">
+              <span class="trego-field-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                  <circle cx="12" cy="10" r="3"></circle>
+                </svg>
+              </span>
+              <div class="trego-field-content">
+                <label for="hotel-city" class="trego-label">City / Destination</label>
+                <input id="hotel-city" name="destination" form="hotel-search" required placeholder="Goa, Dubai, Bangkok, London..." class="trego-input" autocomplete="off" />
+              </div>
+              <ul class="suggest" role="listbox" id="hotel-city-suggest" hidden></ul>
+            </div>
+            <span class="trego-divider" aria-hidden="true"></span>
+            <div class="trego-dates-block" id="hotel-dates-block">
+              <div class="trego-date-part" data-hotel-date-target="checkIn">
+                <strong class="trego-day-num" id="hotel-checkin-day-num">{departDayNum}</strong>
+                <div class="trego-date-text">
+                  <span class="trego-label">Check-in</span>
+                  <span class="trego-date-sub" id="hotel-checkin-sub-text">{departSub}</span>
+                </div>
+                <input id="checkIn" name="checkIn" form="hotel-search" class="date-native" type="date" required value={depart} />
+              </div>
+              <div class="trego-date-part" data-hotel-date-target="checkOut">
+                <strong class="trego-day-num" id="hotel-checkout-day-num">{returnDayNum}</strong>
+                <div class="trego-date-text">
+                  <div class="trego-label-row">
+                    <span class="trego-label">Check-out</span>
+                    <span class="trego-duration-badge" id="hotel-duration-badge">6 nights</span>
+                  </div>
+                  <span class="trego-date-sub" id="hotel-checkout-sub-text">{returnSub}</span>
+                </div>
+                <input id="checkOut" name="checkOut" form="hotel-search" class="date-native" type="date" required value={back} />
+              </div>
+            </div>
+            <span class="trego-divider" aria-hidden="true"></span>
+            <div class="trego-field trego-traveler-field">
+              <span class="trego-field-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                  <circle cx="9" cy="7" r="4"></circle>
+                </svg>
+              </span>
+              <div class="trego-field-content">
+                <label for="hotel-adults" class="trego-label">Guests</label>
+                <select id="hotel-adults" name="adults" form="hotel-search" class="trego-select">
+                  <option value="1">01 Adult</option>
+                  <option value="2" selected>02 Adults</option>
+                  <option value="3">03 Adults</option>
+                  <option value="4">04 Adults</option>
+                </select>
+              </div>
+            </div>
+            <button class="trego-search-btn" type="submit" form="hotel-search" aria-label="Search hotels">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              </svg>
+            </button>
+          </div>
+
+          <!-- TRENDING HOTEL CHIPS -->
+          <div class="search-chips-row">
+            <span class="search-chip-label">Top Hotel Stays:</span>
+            <div class="search-chips-list">
+              <a href="/hotels/dubai" class="search-quick-chip">🏨 Dubai Luxury Resorts</a>
+              <a href="/hotels/bangkok" class="search-quick-chip">🏨 Bangkok Skyline Stays</a>
+              <a href="/hotels" class="search-quick-chip">🏖️ Goa Beachfront Villas</a>
+              <a href="/hotels" class="search-quick-chip">🌸 Kyoto Heritage Ryokans</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- CARS PANEL -->
+        <div data-home-panel="cars" hidden>
+          <div class="trego-search-row">
+            <!-- PICK-UP LOCATION -->
+            <div class="trego-field" style="flex: 1.3 1 0;" data-autocomplete-custom="car">
+              <span class="trego-field-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                  <circle cx="12" cy="10" r="3"></circle>
+                </svg>
+              </span>
+              <div class="trego-field-content">
+                <label for="car-pickup-city" class="trego-label">Pick-up Location</label>
+                <input id="car-pickup-city" placeholder="Airport or City (e.g. Dubai DXB, Goa)" class="trego-input" value="Dubai International (DXB)" autocomplete="off" />
+              </div>
+              <ul class="suggest" role="listbox" id="car-pickup-suggest" hidden></ul>
+            </div>
+
+            <span class="trego-divider" aria-hidden="true"></span>
+
+            <!-- RENTAL DATES: PICK-UP & RETURN -->
+            <div class="trego-dates-block" id="car-dates-block">
+              <div class="trego-date-part" data-car-date-target="pickUp">
+                <strong class="trego-day-num" id="car-pickup-day-num">{departDayNum}</strong>
+                <div class="trego-date-text">
+                  <span class="trego-label">Pick-up</span>
+                  <span class="trego-date-sub" id="car-pickup-sub-text">{departSub}</span>
+                </div>
+                <input id="carPickUp" name="carPickUp" class="date-native" type="date" required value={depart} />
+              </div>
+
+              <div class="trego-date-part" data-car-date-target="dropOff">
+                <strong class="trego-day-num" id="car-dropoff-day-num">{returnDayNum}</strong>
+                <div class="trego-date-text">
+                  <div class="trego-label-row">
+                    <span class="trego-label">Drop-off</span>
+                    <span class="trego-duration-badge" id="car-duration-badge">6 days</span>
+                  </div>
+                  <span class="trego-date-sub" id="car-dropoff-sub-text">{returnSub}</span>
+                </div>
+                <input id="carDropOff" name="carDropOff" class="date-native" type="date" required value={back} />
+              </div>
+            </div>
+
+            <span class="trego-divider" aria-hidden="true"></span>
+
+            <!-- VEHICLE CATEGORY -->
+            <div class="trego-field trego-traveler-field">
+              <span class="trego-field-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"></path>
+                  <circle cx="7" cy="17" r="2"></circle>
+                  <path d="M9 17h6"></path>
+                  <circle cx="17" cy="17" r="2"></circle>
+                </svg>
+              </span>
+              <div class="trego-field-content">
+                <label for="car-type" class="trego-label">Vehicle Class</label>
+                <select id="car-type" class="trego-select">
+                  <option value="suv" selected>🚙 SUVs & 4x4 Off-Road</option>
+                  <option value="luxury">🏎️ Luxury & Sports Convertibles</option>
+                  <option value="sedan">🚗 Premium Executive Sedans</option>
+                  <option value="electric">⚡ Electric & Hybrids (EV)</option>
+                  <option value="economy">🚘 Economy & Compact</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- SEARCH BUTTON -->
+            <a class="trego-search-btn" href="https://getrentacar.com/en-US/car-rental/widget?widget_id=40" target="_blank" rel="noopener noreferrer" aria-label="Search car rentals">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              </svg>
+            </a>
+          </div>
+
+          <!-- TRENDING CAR RENTAL CHIPS -->
+          <div class="search-chips-row">
+            <span class="search-chip-label">Top Rental Hubs:</span>
+            <div class="search-chips-list">
+              <a href="https://getrentacar.com/en-US/car-rental/widget?widget_id=40" target="_blank" rel="noopener noreferrer" class="search-quick-chip">🏎️ Dubai Luxury Supercars from $120/day</a>
+              <a href="https://getrentacar.com/en-US/car-rental/widget?widget_id=40" target="_blank" rel="noopener noreferrer" class="search-quick-chip">🚙 Goa Open-Top Thar & Jeeps from ₹2,200/day</a>
+              <a href="https://getrentacar.com/en-US/car-rental/widget?widget_id=40" target="_blank" rel="noopener noreferrer" class="search-quick-chip">⚡ Zurich & Munich Airport Rentals</a>
+              <a href="https://getrentacar.com/en-US/car-rental/widget?widget_id=40" target="_blank" rel="noopener noreferrer" class="search-quick-chip">🏔️ Iceland & Scotland 4x4 Campers</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- HOLIDAY PACKAGES PANEL -->
+        <div data-home-panel="holidays" hidden>
+          <div class="trego-search-row">
+            <!-- STARTING CITY -->
+            <div class="trego-field" data-autocomplete-custom="holiday-origin">
+              <span class="trego-field-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                  <circle cx="12" cy="10" r="3"></circle>
+                </svg>
+              </span>
+              <div class="trego-field-content">
+                <label for="holiday-origin" class="trego-label">Starting From</label>
+                <input id="holiday-origin" name="origin" form="holiday-search" value="Delhi (DEL)" class="trego-input" placeholder="Departure City" autocomplete="off" />
+              </div>
+              <ul class="suggest" role="listbox" id="holiday-origin-suggest" hidden></ul>
+            </div>
+
+            <span class="trego-divider" aria-hidden="true"></span>
+
+            <!-- DESTINATION / THEME -->
+            <div class="trego-field" style="flex: 1.4 1 0;" data-autocomplete-custom="holiday-dest">
+              <span class="trego-field-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="5"></circle>
+                  <line x1="12" y1="1" x2="12" y2="3"></line>
+                  <line x1="12" y1="21" x2="12" y2="23"></line>
+                  <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                  <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                  <line x1="1" y1="12" x2="3" y2="12"></line>
+                  <line x1="21" y1="12" x2="23" y2="12"></line>
+                  <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                  <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                </svg>
+              </span>
+              <div class="trego-field-content">
+                <label for="holiday-destination" class="trego-label">Holiday Destination / Vibe</label>
+                <input id="holiday-destination" name="destination" form="holiday-search" required placeholder="Bali, Dubai, Thailand, Maldives..." class="trego-input" autocomplete="off" />
+              </div>
+              <ul class="suggest" role="listbox" id="holiday-dest-suggest" hidden></ul>
+            </div>
+
+            <span class="trego-divider" aria-hidden="true"></span>
+
+            <!-- MONTH & DURATION -->
+            <div class="trego-field">
+              <span class="trego-field-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                  <line x1="16" y1="2" x2="16" y2="6"></line>
+                  <line x1="8" y1="2" x2="8" y2="6"></line>
+                  <line x1="3" y1="10" x2="21" y2="10"></line>
+                </svg>
+              </span>
+              <div class="trego-field-content">
+                <label for="holiday-duration" class="trego-label">Month & Duration</label>
+                <select id="holiday-duration" name="duration" form="holiday-search" class="trego-select">
+                  <option value="next-30" selected>Next 30 Days (5-7 Nights)</option>
+                  <option value="december">December · Year End Holidays</option>
+                  <option value="january">January · New Year Getaways</option>
+                  <option value="february">February · Romantic Retreats</option>
+                  <option value="extended">Extended Tour · 10+ Nights</option>
+                </select>
+              </div>
+            </div>
+
+            <span class="trego-divider" aria-hidden="true"></span>
+
+            <!-- TRAVELERS & STYLE -->
+            <div class="trego-field trego-traveler-field">
+              <span class="trego-field-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                  <circle cx="9" cy="7" r="4"></circle>
+                </svg>
+              </span>
+              <div class="trego-field-content">
+                <label for="holiday-guests" class="trego-label">Travelers & Style</label>
+                <select id="holiday-guests" name="guests" form="holiday-search" class="trego-select">
+                  <option value="couple" selected>2 Adults · Couple / Honeymoon</option>
+                  <option value="family">Family (2 Adults + 1 Child)</option>
+                  <option value="solo">Solo Explorer (1 Adult)</option>
+                  <option value="group">Friends Group (4+ Adults)</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- SEARCH BUTTON -->
+            <button class="trego-search-btn" type="submit" form="holiday-search" aria-label="Search holiday packages">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              </svg>
+            </button>
+          </div>
+
+          <!-- TRENDING HOLIDAY CHIPS -->
+          <div class="search-chips-row">
+            <span class="search-chip-label">Trending Packages:</span>
+            <div class="search-chips-list">
+              <a href="/holidays#bali" class="search-quick-chip">🌴 Bali 5D/4N from $799</a>
+              <a href="/holidays/dubai-holiday-package" class="search-quick-chip">✨ Dubai Luxury 6D/5N from $899</a>
+              <a href="/holidays/thailand-tour-package" class="search-quick-chip">🏖️ Thailand Beach Escape from $599</a>
+              <a href="/holidays" class="search-quick-chip">🌊 Maldives Overwater Villas</a>
+              <a href="/holidays" class="search-quick-chip">🏔️ Kashmir & Himachal Escapes</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- VISA PANEL -->
+        <div data-home-panel="visa" hidden>
+          <div class="trego-search-row">
+            <!-- CITIZEN / PASSPORT -->
+            <div class="trego-field">
+              <span class="trego-field-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="10"></circle>
+                  <line x1="2" y1="12" x2="22" y2="12"></line>
+                  <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+                </svg>
+              </span>
+              <div class="trego-field-content">
+                <label for="visa-citizen" class="trego-label">Citizen / Passport of</label>
+                <select id="visa-citizen" name="citizen" form="visa-search" class="trego-select">
+                  <option value="IN" selected>🇮🇳 India (Indian Passport)</option>
+                  <option value="US">🇺🇸 United States</option>
+                  <option value="GB">🇬🇧 United Kingdom</option>
+                  <option value="AE">🇦🇪 UAE</option>
+                  <option value="SG">🇸🇬 Singapore</option>
+                  <option value="CA">🇨🇦 Canada</option>
+                  <option value="AU">🇦🇺 Australia</option>
+                </select>
+              </div>
+            </div>
+
+            <span class="trego-divider" aria-hidden="true"></span>
+
+            <!-- DESTINATION COUNTRY -->
+            <div class="trego-field" style="flex: 1.4 1 0;" data-autocomplete-custom="visa">
+              <span class="trego-field-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                  <circle cx="12" cy="10" r="3"></circle>
+                </svg>
+              </span>
+              <div class="trego-field-content">
+                <label for="visa-destination" class="trego-label">Traveling To (Destination)</label>
+                <input id="visa-destination" name="q" form="visa-search" required placeholder="Thailand, UAE, Singapore, Japan..." class="trego-input" autocomplete="off" />
+              </div>
+              <ul class="suggest" role="listbox" id="visa-destination-suggest" hidden></ul>
+            </div>
+
+            <span class="trego-divider" aria-hidden="true"></span>
+
+            <!-- VISA CATEGORY -->
+            <div class="trego-field">
+              <span class="trego-field-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                </svg>
+              </span>
+              <div class="trego-field-content">
+                <label for="visa-purpose" class="trego-label">Visa Category</label>
+                <select id="visa-purpose" name="purpose" form="visa-search" class="trego-select">
+                  <option value="tourist" selected>Tourist / Leisure Visa</option>
+                  <option value="business">Business & Conference</option>
+                  <option value="transit">Transit Visa (&lt; 96h)</option>
+                  <option value="work">Digital Nomad / Long Stay</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- SEARCH BUTTON -->
+            <button class="trego-search-btn" type="submit" form="visa-search" aria-label="Check visa requirements">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              </svg>
+            </button>
+          </div>
+
+          <!-- TRENDING VISA RULES CHIPS -->
+          <div class="search-chips-row">
+            <span class="search-chip-label">Live Visa Rules:</span>
+            <div class="search-chips-list">
+              <a href="/visa/thailand" class="search-quick-chip"><span style="color:#10b981;font-weight:bold;">●</span> Thailand · 60 Days Visa-Free</a>
+              <a href="/visa/malaysia" class="search-quick-chip"><span style="color:#10b981;font-weight:bold;">●</span> Malaysia · 30 Days Visa-Free</a>
+              <a href="/visa/united-arab-emirates" class="search-quick-chip"><span style="color:#0284c7;font-weight:bold;">●</span> UAE / Dubai · Express 24h eVisa</a>
+              <a href="/visa/vietnam" class="search-quick-chip"><span style="color:#0284c7;font-weight:bold;">●</span> Vietnam · 3-Day Electronic Visa</a>
+              <a href="/visa/indonesia" class="search-quick-chip"><span style="color:#f59e0b;font-weight:bold;">●</span> Indonesia / Bali · Visa on Arrival</a>
+              <a href="/visa-map" class="search-quick-chip">🗺️ View Interactive Visa Map →</a>
+            </div>
+          </div>
+        </div>
+      </form>
+      <form id="hotel-search" action="/api/hotels" method="get" hidden>
+        <input type="hidden" name="subid" value="takeotrip-hotels" />
+      </form>
+      <form id="holiday-search" action="/holidays" method="get" hidden>
+        <input type="hidden" name="subid" value="takeotrip-holidays" />
+      </form>
+      <form id="visa-search" action="/visa" method="get" hidden></form>
+    </div>
+    <section class="style-section style-section-top" aria-labelledby="style-title">
+      <div class="content">
+        <div class="section-heading"><div><h2 id="style-title">Explore by Travel Style</h2><p>Find a trip that fits the way you like to travel</p></div></div>
+        <div class="style-strip">
+          <a class="style-card" href="#curated"><img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=600&q=80" alt="Snowy mountain peaks" loading="lazy" /><div class="style-label"><span class="style-symbol"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 19 6-9 3 4 3-6 6 11H3z"/><path d="m8 19 4-6 3 3"/></svg></span>Adventure</div></a>
+          <a class="style-card" href="#curated"><img src="https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?auto=format&fit=crop&w=600&q=80" alt="Traditional Kyoto street" loading="lazy" /><div class="style-label"><span class="style-symbol"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20h18M5 20V9l7-5 7 5v11M9 20v-6h6v6M8 10h.01M12 10h.01M16 10h.01"/></svg></span>Culture</div></a>
+          <a class="style-card" href="#curated"><img src="https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=600&q=80" alt="Mountain lake landscape" loading="lazy" /><div class="style-label"><span class="style-symbol"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4C9 4 4 8 4 15c0 3 2 5 5 5 7 0 11-6 11-16Z"/><path d="M4 20c3-5 7-8 12-11"/></svg></span>Nature</div></a>
+          <a class="style-card" href="#curated"><img src="https://images.unsplash.com/photo-1545389336-cf090694435e?auto=format&fit=crop&w=600&q=80" alt="A peaceful wellness retreat" loading="lazy" /><div class="style-label"><span class="style-symbol"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20c-1-4-4-6-8-6 1 4 4 6 8 6Zm0 0c1-4 4-6 8-6-1 4-4 6-8 6Zm0-1c-3-3-3-7 0-11 3 4 3 8 0 11Z"/><path d="M12 8V4"/></svg></span>Wellness</div></a>
+          <a class="style-card" href="#curated"><img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=600&q=80" alt="A table of prepared food" loading="lazy" /><div class="style-label"><span class="style-symbol"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v7M10 4v7M13 4v7M7 8h6M10 11v9M18 4c-2 3-2 7 0 9v7"/></svg></span>Food & Drink</div></a>
+        </div>
+      </div>
+    </section>
+    <section class="promo-banner" aria-label="Featured holiday">
+      <div class="promo-inner">
+        <div class="promo-copy">
+          <span class="promo-kicker">A NEW WAY TO GET AWAY</span>
+          <h2>Make room for a little more Bali.</h2>
+          <p>Temple mornings, green rice terraces, and time to slow down. Find a holiday that feels like yours.</p>
+          <a class="promo-cta" href="/holidays">Explore holiday packages →</a>
+        </div>
+        <div class="promo-fact">Bali · 5 days / 4 nights</div>
+      </div>
+    </section>
+    <section class="after">
+      <div class="content">
+        <div class="section-heading">
+          <div><h2>Popular routes</h2><p>Quick fare ideas from Delhi. This page does not read your location.</p></div>
+          <span class="airport-tag">⌖ <span>Example airport · <b>Delhi (DEL)</b></span></span>
+        </div>
+        <div class="route-grid">
+          <a class="route-card" href="/flights/delhi-to-goa" data-price-usd="58"><div class="route-destination"><div><h3>Goa</h3><small>Beach escape</small></div><span class="route-code-pill">GOI</span></div><div class="route-codes"><span><b>DEL</b><small>Delhi</small></span><i class="route-connector"><span>✈</span></i><span><b>GOI</b><small>Goa</small></span></div><div class="route-meta"><small>Direct · 2h 35m</small><span class="route-fare"><span class="route-fare-val">₹4,850</span><small>sample fare</small></span></div></a>
+          <a class="route-card" href="/search?origin=DEL&destination=BOM" data-price-usd="63"><div class="route-destination"><div><h3>Mumbai</h3><small>City break</small></div><span class="route-code-pill">BOM</span></div><div class="route-codes"><span><b>DEL</b><small>Delhi</small></span><i class="route-connector"><span>✈</span></i><span><b>BOM</b><small>Mumbai</small></span></div><div class="route-meta"><small>Direct · 2h 10m</small><span class="route-fare"><span class="route-fare-val">₹5,240</span><small>sample fare</small></span></div></a>
+          <a class="route-card" href="/flights/delhi-to-dubai" data-price-usd="167"><div class="route-destination"><div><h3>Dubai</h3><small>International favourite</small></div><span class="route-code-pill">DXB</span></div><div class="route-codes"><span><b>DEL</b><small>Delhi</small></span><i class="route-connector"><span>✈</span></i><span><b>DXB</b><small>Dubai</small></span></div><div class="route-meta"><small>Direct · 3h 45m</small><span class="route-fare"><span class="route-fare-val">₹13,900</span><small>sample fare</small></span></div></a>
+          <a class="route-card" href="/flights/delhi-to-bangkok" data-price-usd="116"><div class="route-destination"><div><h3>Bangkok</h3><small>Culture & food</small></div><span class="route-code-pill">BKK</span></div><div class="route-codes"><span><b>DEL</b><small>Delhi</small></span><i class="route-connector"><span>✈</span></i><span><b>BKK</b><small>Bangkok</small></span></div><div class="route-meta"><small>Direct · 4h 20m</small><span class="route-fare"><span class="route-fare-val">₹9,650</span><small>sample fare</small></span></div></a>
+        </div>
+        <section class="curated-section" id="curated" aria-labelledby="curated-title">
+          <div class="curated-heading">
+            <div>
+              <span class="curated-eyebrow">CURATED FOR YOU</span>
+              <h2 id="curated-title">Extraordinary Places, Handpicked</h2>
+              <p>A collection of iconic escapes and hidden gems with live visa intelligence and direct booking.</p>
+            </div>
+            <a class="curated-cta" href="/flights">Explore all destinations <span>→</span></a>
+          </div>
+
+          <div class="destination-grid">
+            {DESTINATIONS.map((dest) => (
+              <div
+                class="destination-card dest-card-item"
+                data-dest-id={dest.id}
+                data-price-usd={dest.priceUSD}
+              >
+                <div class="destination-photo-wrap">
+                  <img
+                    class="destination-photo"
+                    src={dest.heroImage}
+                    alt={`${dest.name}, ${dest.country}`}
+                    loading="lazy"
+                  />
+                  <div class="dest-badge-overlay">
+                    <span
+                      class="visa-status-pill"
+                      data-dest-visa={dest.id}
+                    >
+                      Visa-Free
+                    </span>
+                    <span class="dest-rating-pill">
+                      ★ {dest.rating}
+                    </span>
+                  </div>
+                </div>
+                <div class="destination-info">
+                  <div>
+                    <h3>{dest.name}, {dest.country}</h3>
+                    <p>{dest.tagline}</p>
+                    <div class="tag-row">
+                      {dest.vibeTags.slice(0, 2).map((tag) => (
+                        <span class="dest-tag">{tag}</span>
+                      ))}
+                    </div>
+                  </div>
+                  <div class="dest-card-footer">
+                    <div class="dest-price-wrap">
+                      <small>From</small>
+                      <strong class="dest-dynamic-price" data-price-slot={dest.id}>
+                        ${dest.priceUSD.toLocaleString()}
+                      </strong>
+                    </div>
+                    <div class="dest-action-btns">
+                      <a
+                        href={dest.id === 'dubai' ? '/flights/delhi-to-dubai' : '/flights'}
+                        class="dest-book-btn"
+                        aria-label={`Explore flights to ${dest.name}`}
+                      >
+                        <span>Explore Flights</span>
+                        <svg class="dest-btn-icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                          <path d="M5 12h14M12 5l7 7-7 7" />
+                        </svg>
+                      </a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        <!-- TRUST & CONFIDENCE BADGES -->
+        <section class="trust-strip-section" aria-label="Why travelers choose Takeotrip">
+          <div class="trust-strip-grid">
+            <div class="trust-item">
+              <span class="trust-icon" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                  <path d="m9 12 2 2 4-4"></path>
+                </svg>
+              </span>
+              <div class="trust-copy">
+                <h4>Zero Hidden Markups</h4>
+                <p>Direct carrier fares with 100% price transparency and no unexpected checkout fees.</p>
+              </div>
+            </div>
+
+            <div class="trust-item">
+              <span class="trust-icon" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="10"></circle>
+                  <line x1="2" y1="12" x2="22" y2="12"></line>
+                  <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+                </svg>
+              </span>
+              <div class="trust-copy">
+                <h4>Live Visa Intelligence</h4>
+                <p>Instant embassy regulations, e-Visa eligibility, and entry rules for 195+ countries.</p>
+              </div>
+            </div>
+
+            <div class="trust-item">
+              <span class="trust-icon" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.3c.4-.2.6-.6.5-1.1z"></path>
+                </svg>
+              </span>
+              <div class="trust-copy">
+                <h4>Direct Carrier Reservation</h4>
+                <p>Instant digital boarding pass generation and seamless handoff to verified airlines.</p>
+              </div>
+            </div>
+
+            <div class="trust-item">
+              <span class="trust-icon" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                  <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                </svg>
+              </span>
+              <div class="trust-copy">
+                <h4>Privacy-Protected Search</h4>
+                <p>Search dates, routes, and passenger records are strictly private and never shared.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="journal-section" aria-labelledby="journal-title">
+          <div class="journal-head">
+            <div><h2 id="journal-title"><a href="/traveljournal">Travel Journal</a></h2><p>Guides, travel news and useful tips for your next trip. <a href="/traveljournal">Read stories &rarr;</a></p></div>
+            <nav class="journal-filters" aria-label="Travel Journal categories">
+              <button type="button" data-journal-filter="all" aria-pressed="true">All stories</button>
+              <button type="button" data-journal-filter="guides" aria-pressed="false">Guides</button>
+              <button type="button" data-journal-filter="news" aria-pressed="false">Travel & News</button>
+              <button type="button" data-journal-filter="tips" aria-pressed="false">Travel Tips</button>
+            </nav>
+          </div>
+          <div class="journal-grid">
+            {posts.map((post) => (
+              <a class="journal-card" data-journal-category={post.group} href={`/traveljournal/${post.id}`}>
+                <img class="journal-photo" src={post.photo} alt={post.photoAlt} loading="lazy" />
+                <div class="journal-body">
+                  <div class="journal-meta"><span class="journal-category">{post.label}</span><span class="journal-read">{post.when}</span></div>
+                  <h3>{post.data.title}</h3>
+                  <p>{post.data.description}</p>
+                  <div class="journal-footer"><span>{post.data.category}</span><span class="journal-more">Read story →</span></div>
+                </div>
+              </a>
+            ))}
+          </div>
+        </section>
+      </div>
+    </section>
+  </div>
+</Base>
+<script>
+  import { initPlaces, initCustomSelects, initCustomAutocompletes } from '../scripts/places-ui';
+  initPlaces(document);
+  const tabs = [...document.querySelectorAll<HTMLButtonElement>('[data-home-tab]')];
+  const panels = [...document.querySelectorAll<HTMLElement>('[data-home-panel]')];
+  const requested = new URLSearchParams(location.search).get('panel');
+  const showTab = (name: string) => {
+    tabs.forEach((tab) => tab.setAttribute('aria-pressed', tab.dataset.homeTab === name ? 'true' : 'false'));
+    panels.forEach((panel) => { panel.hidden = panel.dataset.homePanel !== name; });
+  };
+  tabs.forEach((tab) => tab.addEventListener('click', () => showTab(tab.dataset.homeTab || 'flights')));
+  if (requested) showTab(requested);
+  const tripInput = document.querySelector<HTMLInputElement>('input[name="trip"]');
+  const returnField = document.querySelector<HTMLElement>('[data-return-field]');
+  const returnInput = document.querySelector<HTMLInputElement>('#return');
+  const departInput = document.querySelector<HTMLInputElement>('#depart');
+  const checkInInput = document.querySelector<HTMLInputElement>('#checkIn');
+  const checkOutInput = document.querySelector<HTMLInputElement>('#checkOut');
+  const carPickUpInput = document.querySelector<HTMLInputElement>('#carPickUp');
+  const carDropOffInput = document.querySelector<HTMLInputElement>('#carDropOff');
+  const multi = document.querySelector<HTMLElement>('#multi-note');
+  const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  const weekdays = ['Su', 'Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa'];
+  const dayNames = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+
+  const paintHotelDate = () => {
+    if (!checkInInput || !checkOutInput) return;
+    const matchIn = /^(\d{4})-(\d{2})-(\d{2})$/.exec(checkInInput.value);
+    const matchOut = /^(\d{4})-(\d{2})-(\d{2})$/.exec(checkOutInput.value);
+    if (matchIn) {
+      const dIn = new Date(Number(matchIn[1]), Number(matchIn[2]) - 1, Number(matchIn[3]));
+      const dayIn = Number(matchIn[3]).toString().padStart(2, '0');
+      const subIn = `${months[Number(matchIn[2]) - 1]}, ${dayNames[dIn.getDay()]}`;
+      const dayEl = document.querySelector<HTMLElement>('#hotel-checkin-day-num');
+      const subEl = document.querySelector<HTMLElement>('#hotel-checkin-sub-text');
+      if (dayEl) dayEl.textContent = dayIn;
+      if (subEl) subEl.textContent = subIn;
+    }
+    if (matchOut) {
+      const dOut = new Date(Number(matchOut[1]), Number(matchOut[2]) - 1, Number(matchOut[3]));
+      const dayOut = Number(matchOut[3]).toString().padStart(2, '0');
+      const subOut = `${months[Number(matchOut[2]) - 1]}, ${dayNames[dOut.getDay()]}`;
+      const dayEl = document.querySelector<HTMLElement>('#hotel-checkout-day-num');
+      const subEl = document.querySelector<HTMLElement>('#hotel-checkout-sub-text');
+      if (dayEl) dayEl.textContent = dayOut;
+      if (subEl) subEl.textContent = subOut;
+    }
+    if (checkInInput.value && checkOutInput.value) {
+      const d1 = new Date(checkInInput.value).getTime();
+      const d2 = new Date(checkOutInput.value).getTime();
+      const diff = Math.max(1, Math.round((d2 - d1) / (1000 * 60 * 60 * 24)));
+      const badge = document.querySelector<HTMLElement>('#hotel-duration-badge');
+      if (badge) badge.textContent = `${diff} night${diff === 1 ? '' : 's'}`;
+    }
+  };
+
+  const paintCarDate = () => {
+    if (!carPickUpInput || !carDropOffInput) return;
+    const matchIn = /^(\d{4})-(\d{2})-(\d{2})$/.exec(carPickUpInput.value);
+    const matchOut = /^(\d{4})-(\d{2})-(\d{2})$/.exec(carDropOffInput.value);
+    if (matchIn) {
+      const d = new Date(Number(matchIn[1]), Number(matchIn[2]) - 1, Number(matchIn[3]));
+      const dayIn = Number(matchIn[3]).toString().padStart(2, '0');
+      const subIn = `${months[Number(matchIn[2]) - 1]}, ${dayNames[d.getDay()]}`;
+      const dayEl = document.querySelector<HTMLElement>('#car-pickup-day-num');
+      const subEl = document.querySelector<HTMLElement>('#car-pickup-sub-text');
+      if (dayEl) dayEl.textContent = dayIn;
+      if (subEl) subEl.textContent = subIn;
+    }
+    if (matchOut) {
+      const d = new Date(Number(matchOut[1]), Number(matchOut[2]) - 1, Number(matchOut[3]));
+      const dayOut = Number(matchOut[3]).toString().padStart(2, '0');
+      const subOut = `${months[Number(matchOut[2]) - 1]}, ${dayNames[d.getDay()]}`;
+      const dayEl = document.querySelector<HTMLElement>('#car-dropoff-day-num');
+      const subEl = document.querySelector<HTMLElement>('#car-dropoff-sub-text');
+      if (dayEl) dayEl.textContent = dayOut;
+      if (subEl) subEl.textContent = subOut;
+    }
+    if (carPickUpInput.value && carDropOffInput.value) {
+      const d1 = new Date(carPickUpInput.value).getTime();
+      const d2 = new Date(carDropOffInput.value).getTime();
+      const diff = Math.max(1, Math.round((d2 - d1) / (1000 * 60 * 60 * 24)));
+      const badge = document.querySelector<HTMLElement>('#car-duration-badge');
+      if (badge) badge.textContent = `${diff} day${diff === 1 ? '' : 's'}`;
+    }
+  };
+
+  const paintDate = (input: HTMLInputElement | null) => {
+    if (!input) return;
+    const label = document.querySelector<HTMLElement>(`[data-date-for="${input.id}"]`);
+    const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(input.value);
+    if (label && match) label.textContent = `${Number(match[3])} ${months[Number(match[2]) - 1]} ${match[1]}`;
+
+    if (match) {
+      const d = new Date(Number(match[1]), Number(match[2]) - 1, Number(match[3]));
+      const dayNum = Number(match[3]).toString().padStart(2, '0');
+      const sub = `${dayNames[d.getDay()]}, ${months[Number(match[2]) - 1]}`;
+
+      if (input.id === 'depart') {
+        const dayNumEl = document.querySelector<HTMLElement>('#depart-day-num');
+        const subTextEl = document.querySelector<HTMLElement>('#depart-sub-text');
+        if (dayNumEl) dayNumEl.textContent = dayNum;
+        if (subTextEl) subTextEl.textContent = sub;
+      } else if (input.id === 'return') {
+        const dayNumEl = document.querySelector<HTMLElement>('#return-day-num');
+        const subTextEl = document.querySelector<HTMLElement>('#return-sub-text');
+        if (dayNumEl) dayNumEl.textContent = dayNum;
+        if (subTextEl) subTextEl.textContent = sub;
+      }
+    }
+
+    if (departInput && returnInput && departInput.value && returnInput.value) {
+      const d1 = new Date(departInput.value).getTime();
+      const d2 = new Date(returnInput.value).getTime();
+      const diff = Math.max(1, Math.round((d2 - d1) / (1000 * 60 * 60 * 24)));
+      const badge = document.querySelector<HTMLElement>('#trip-duration-badge');
+      const isOneWay = tripInput?.value === 'oneway';
+      if (badge) {
+        badge.textContent = isOneWay ? 'One Way' : `Round Trip · ${diff} Days`;
+      }
+    }
+  };
+
+  const isoOf = (date: Date) => {
+    const month = String(date.getMonth() + 1).padStart(2, '0');
+    const day = String(date.getDate()).padStart(2, '0');
+    return `${date.getFullYear()}-${month}-${day}`;
+  };
+  const todayIso = isoOf(new Date());
+
+  const keepOrder = () => {
+    const now = new Date();
+    const d7 = new Date(now.getTime() + 7 * 24 * 60 * 60 * 1000);
+    const d14 = new Date(now.getTime() + 14 * 24 * 60 * 60 * 1000);
+
+    if (departInput && returnInput) {
+      if (!departInput.value || departInput.value < todayIso) {
+        departInput.value = isoOf(d7);
+      }
+      departInput.min = todayIso;
+      returnInput.min = departInput.value;
+      if (!returnInput.value || returnInput.value < departInput.value) {
+        returnInput.value = isoOf(d14);
+      }
+      paintDate(departInput);
+      paintDate(returnInput);
+    }
+
+    if (checkInInput && checkOutInput) {
+      if (!checkInInput.value || checkInInput.value < todayIso) {
+        checkInInput.value = isoOf(d7);
+      }
+      checkInInput.min = todayIso;
+      checkOutInput.min = checkInInput.value;
+      if (!checkOutInput.value || checkOutInput.value <= checkInInput.value) {
+        const dCheckout = new Date(new Date(checkInInput.value).getTime() + 6 * 24 * 60 * 60 * 1000);
+        checkOutInput.value = isoOf(dCheckout);
+      }
+      paintHotelDate();
+    }
+
+    if (carPickUpInput && carDropOffInput) {
+      if (!carPickUpInput.value || carPickUpInput.value < todayIso) {
+        carPickUpInput.value = isoOf(d7);
+      }
+      carPickUpInput.min = todayIso;
+      carDropOffInput.min = carPickUpInput.value;
+      if (!carDropOffInput.value || carDropOffInput.value <= carPickUpInput.value) {
+        const dDrop = new Date(new Date(carPickUpInput.value).getTime() + 6 * 24 * 60 * 60 * 1000);
+        carDropOffInput.value = isoOf(dDrop);
+      }
+      paintCarDate();
+    }
+  };
+
+  const pop = document.createElement('div');
+  pop.className = 'date-pop';
+  pop.hidden = true;
+  pop.innerHTML = '<div class="date-pop-chips"><button type="button" class="date-pop-chip" data-chip="weekend">A weekend</button><button type="button" class="date-pop-chip" data-chip="week">A week</button><button type="button" class="date-pop-chip" data-chip="month">A month</button><button type="button" class="date-pop-chip active" data-chip="custom">Custom</button></div><div class="date-pop-bar"><button type="button" data-cal-prev aria-label="Previous month">‹</button><strong data-cal-title></strong><button type="button" data-cal-next aria-label="Next month">›</button></div><div class="date-pop-week"></div><div class="date-pop-grid" role="grid"></div><div class="date-pop-footer"><div class="date-pop-summary" data-cal-summary></div><button type="button" class="date-pop-done-btn" data-cal-done>Done</button></div>';
+  document.body.appendChild(pop);
+  const weekRow = pop.querySelector<HTMLElement>('.date-pop-week');
+  const grid = pop.querySelector<HTMLElement>('.date-pop-grid');
+  const title = pop.querySelector<HTMLElement>('[data-cal-title]');
+  const summaryEl = pop.querySelector<HTMLElement>('[data-cal-summary]');
+  const doneBtn = pop.querySelector<HTMLElement>('[data-cal-done]');
+  if (weekRow) weekRow.innerHTML = weekdays.map((name) => `<span>${name}</span>`).join('');
+  let active: HTMLInputElement | null = null;
+  let view = new Date();
+
+  const placePop = (field: HTMLElement) => {
+    const box = field.getBoundingClientRect();
+    const width = 336;
+    const left = Math.min(Math.max(8, box.left), window.innerWidth - width - 8);
+    pop.style.left = `${left}px`;
+    pop.style.top = `${box.bottom + 8}px`;
+  };
+
+  const renderCal = () => {
+    if (!grid || !title || !active) return;
+    const year = view.getFullYear();
+    const month = view.getMonth();
+    title.textContent = `${months[month]} ${year}`;
+
+    let min = todayIso;
+    let rangeStart = '';
+    let rangeEnd = '';
+
+    if (active === checkInInput || active === checkOutInput) {
+      rangeStart = checkInInput?.value || '';
+      rangeEnd = checkOutInput?.value || '';
+      if (active === checkOutInput && checkInInput?.value) min = checkInInput.value;
+    } else if (active === carPickUpInput || active === carDropOffInput) {
+      rangeStart = carPickUpInput?.value || '';
+      rangeEnd = carDropOffInput?.value || '';
+      if (active === carDropOffInput && carPickUpInput?.value) min = carPickUpInput.value;
+    } else {
+      rangeStart = departInput?.value || '';
+      rangeEnd = returnInput?.value || '';
+      if (active === returnInput && departInput?.value) min = departInput.value;
+    }
+
+    const first = new Date(year, month, 1).getDay();
+    const count = new Date(year, month + 1, 0).getDate();
+    const cells: string[] = [];
+    for (let i = 0; i < first; i += 1) cells.push('<span></span>');
+    for (let day = 1; day <= count; day += 1) {
+      const iso = isoOf(new Date(year, month, day));
+      const disabled = iso < min;
+      const isStart = iso === rangeStart;
+      const isEnd = iso === rangeEnd;
+      const isMid = rangeStart && rangeEnd && iso > rangeStart && iso < rangeEnd;
+      const classes: string[] = [];
+      if (isStart) classes.push('range-start');
+      if (isEnd) classes.push('range-end');
+      if (isMid) classes.push('range-mid');
+      cells.push(`<button type="button" data-iso="${iso}" ${disabled ? 'disabled' : ''} class="${classes.join(' ')}" aria-pressed="${iso === active.value ? 'true' : 'false'}">${day}</button>`);
+    }
+    grid.innerHTML = cells.join('');
+
+    if (summaryEl) {
+      if (rangeStart && rangeEnd) {
+        const d1 = new Date(rangeStart).getTime();
+        const d2 = new Date(rangeEnd).getTime();
+        const diff = Math.max(1, Math.round((d2 - d1) / (1000 * 60 * 60 * 24)));
+        const unit = (active === carPickUpInput || active === carDropOffInput) ? 'days' : 'nights';
+        summaryEl.innerHTML = `<span>🗓️ ${rangeStart.slice(5)} → ${rangeEnd.slice(5)} (${diff} ${unit})</span>`;
+      } else if (rangeStart) {
+        summaryEl.textContent = `🗓️ Starts ${rangeStart}`;
+      } else {
+        summaryEl.textContent = 'Select date';
+      }
+    }
+  };
+
+  const openCal = (input: HTMLInputElement) => {
+    active = input;
+    const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(input.value);
+    view = match ? new Date(Number(match[1]), Number(match[2]) - 1, 1) : new Date();
+    const field = input.closest('.trego-dates-block') || input.closest('.date-face');
+    if (field instanceof HTMLElement) placePop(field);
+    pop.hidden = false;
+    renderCal();
+  };
+  const closeCal = () => { pop.hidden = true; active = null; };
+
+  doneBtn?.addEventListener('click', closeCal);
+
+  // Duration chips handler
+  pop.querySelectorAll<HTMLButtonElement>('[data-chip]').forEach((chip) => {
+    chip.addEventListener('click', () => {
+      pop.querySelectorAll('[data-chip]').forEach((c) => c.classList.remove('active'));
+      chip.classList.add('active');
+      const type = chip.dataset.chip;
+
+      const isCar = active === carPickUpInput || active === carDropOffInput;
+      const isHotel = active === checkInInput || active === checkOutInput;
+      const startInput = isCar ? carPickUpInput : (isHotel ? checkInInput : departInput);
+      const endInput = isCar ? carDropOffInput : (isHotel ? checkOutInput : returnInput);
+
+      if (!startInput || !endInput) return;
+
+      const baseDate = startInput.value ? new Date(startInput.value) : new Date();
+      if (type === 'weekend') {
+        const day = baseDate.getDay();
+        const daysToFriday = (5 - day + 7) % 7 || 7;
+        const friday = new Date(baseDate.getTime() + daysToFriday * 86400000);
+        const sunday = new Date(friday.getTime() + 2 * 86400000);
+        startInput.value = isoOf(friday);
+        endInput.value = isoOf(sunday);
+      } else if (type === 'week') {
+        const nextWeek = new Date(baseDate.getTime() + 7 * 86400000);
+        endInput.value = isoOf(nextWeek);
+      } else if (type === 'month') {
+        const nextMonth = new Date(baseDate.getTime() + 30 * 86400000);
+        endInput.value = isoOf(nextMonth);
+      }
+      keepOrder();
+      if (type !== 'custom') {
+        closeCal();
+      } else {
+        renderCal();
+      }
+    });
+  });
+
+  // Flight dates click
+  document.querySelectorAll<HTMLElement>('[data-date-target]').forEach((part) => {
+    part.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const targetName = part.dataset.dateTarget;
+      const input = targetName === 'return' ? returnInput : departInput;
+      if (input && !input.disabled) openCal(input);
+    });
+  });
+
+  // Hotel dates click
+  document.querySelectorAll<HTMLElement>('[data-hotel-date-target]').forEach((part) => {
+    part.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const targetName = part.dataset.hotelDateTarget;
+      const input = targetName === 'checkOut' ? checkOutInput : checkInInput;
+      if (input && !input.disabled) openCal(input);
+    });
+  });
+
+  // Car dates click
+  document.querySelectorAll<HTMLElement>('[data-car-date-target]').forEach((part) => {
+    part.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const targetName = part.dataset.carDateTarget;
+      const input = targetName === 'dropOff' ? carDropOffInput : carPickUpInput;
+      if (input && !input.disabled) openCal(input);
+    });
+  });
+
+  document.getElementById('car-dates-block')?.addEventListener('click', (e) => {
+    const target = (e.target as HTMLElement).closest('[data-car-date-target]');
+    if (!target && carPickUpInput) openCal(carPickUpInput);
+  });
+
+  document.getElementById('hotel-dates-block')?.addEventListener('click', (e) => {
+    const target = (e.target as HTMLElement).closest('[data-hotel-date-target]');
+    if (!target && checkInInput) openCal(checkInInput);
+  });
+
+  document.getElementById('dates-unified-block')?.addEventListener('click', (e) => {
+    const target = (e.target as HTMLElement).closest('[data-date-target]');
+    if (!target && departInput) openCal(departInput);
+  });
+
+  document.querySelectorAll<HTMLElement>('.date-face:not(#dates-unified-block):not(#hotel-dates-block):not(#car-dates-block)').forEach((field) => {
+    field.addEventListener('click', () => {
+      const input = field.querySelector<HTMLInputElement>('input[type="date"]');
+      if (input && !input.disabled) openCal(input);
+    });
+  });
+
+  pop.querySelector('[data-cal-prev]')?.addEventListener('click', () => {
+    view = new Date(view.getFullYear(), view.getMonth() - 1, 1);
+    renderCal();
+  });
+  pop.querySelector('[data-cal-next]')?.addEventListener('click', () => {
+    view = new Date(view.getFullYear(), view.getMonth() + 1, 1);
+    renderCal();
+  });
+
+  grid?.addEventListener('click', (event) => {
+    const button = (event.target as HTMLElement).closest<HTMLButtonElement>('button[data-iso]');
+    if (!button || !active || button.disabled) return;
+    const clickedIso = button.dataset.iso || active.value;
+    active.value = clickedIso;
+
+    if (active === departInput && returnInput && returnInput.value < active.value) {
+      const d1 = new Date(active.value);
+      const d2 = new Date(d1.getTime() + 7 * 86400000);
+      returnInput.value = isoOf(d2);
+    } else if (active === checkInInput && checkOutInput && checkOutInput.value <= active.value) {
+      const d1 = new Date(active.value);
+      const d2 = new Date(d1.getTime() + 6 * 86400000);
+      checkOutInput.value = isoOf(d2);
+    } else if (active === carPickUpInput && carDropOffInput && carDropOffInput.value <= active.value) {
+      const d1 = new Date(active.value);
+      const d2 = new Date(d1.getTime() + 6 * 86400000);
+      carDropOffInput.value = isoOf(d2);
+    }
+
+    keepOrder();
+    closeCal();
+  });
+
+  document.addEventListener('click', (event) => {
+    const target = event.target as Node;
+    if (pop.hidden || pop.contains(target)) return;
+    if ((target as HTMLElement).closest?.('.date-face') || (target as HTMLElement).closest?.('.trego-dates-block')) return;
+    closeCal();
+  });
+  document.addEventListener('keydown', (event) => { if (event.key === 'Escape') closeCal(); });
+  keepOrder();
+  paintHotelDate();
+  paintCarDate();
+
+  initCustomSelects();
+  initCustomAutocompletes();
+
+  // Smart visa form search redirect
+  const visaForm = document.querySelector<HTMLFormElement>('#visa-search');
+  const visaDestInput = document.querySelector<HTMLInputElement>('#visa-destination');
+  if (visaForm && visaDestInput) {
+    visaForm.addEventListener('submit', (e) => {
+      const val = visaDestInput.value.trim().toLowerCase();
+      const slugMap: Record<string, string> = {
+        'thailand': '/visa/thailand',
+        'dubai': '/visa/united-arab-emirates',
+        'uae': '/visa/united-arab-emirates',
+        'united arab emirates': '/visa/united-arab-emirates',
+        'malaysia': '/visa/malaysia',
+        'vietnam': '/visa/vietnam',
+        'singapore': '/visa/singapore',
+        'indonesia': '/visa/indonesia',
+        'bali': '/visa/indonesia',
+        'philippines': '/visa/philippines',
+        'cambodia': '/visa/cambodia',
+        'japan': '/visa/japan',
+      };
+      if (slugMap[val]) {
+        e.preventDefault();
+        window.location.href = slugMap[val];
+      }
+    });
+  }
+  document.querySelectorAll<HTMLButtonElement>('[data-trip]').forEach((button) => {
+    button.addEventListener('click', () => {
+      const mode = button.dataset.trip || 'round';
+      document.querySelectorAll<HTMLButtonElement>('[data-trip]').forEach((item) => {
+        const isActive = item === button;
+        item.setAttribute('aria-pressed', isActive ? 'true' : 'false');
+        item.classList.toggle('active', isActive);
+      });
+      if (multi) multi.hidden = mode !== 'multi';
+      if (mode === 'multi') return;
+      if (tripInput) tripInput.value = mode;
+      if (returnField) {
+        if (mode === 'oneway') {
+          returnField.style.opacity = '0.35';
+          returnField.style.pointerEvents = 'none';
+        } else {
+          returnField.style.opacity = '1';
+          returnField.style.pointerEvents = 'auto';
+        }
+      }
+      if (returnInput) returnInput.disabled = mode === 'oneway';
+      const badge = document.querySelector<HTMLElement>('#trip-duration-badge');
+      if (badge) {
+        if (mode === 'oneway') {
+          badge.textContent = 'One Way';
+        } else if (departInput && returnInput) {
+          const d1 = new Date(departInput.value).getTime();
+          const d2 = new Date(returnInput.value).getTime();
+          const diff = Math.max(1, Math.round((d2 - d1) / (1000 * 60 * 60 * 24)));
+          badge.textContent = `${diff} night${diff === 1 ? '' : 's'}`;
+        }
+      }
+    });
+  });
+  document.querySelector<HTMLButtonElement>('[data-swap]')?.addEventListener('click', () => {
+    const from = document.querySelector<HTMLInputElement>('#origin');
+    const to = document.querySelector<HTMLInputElement>('#destination');
+    if (!from || !to) return;
+    const next = from.value;
+    from.value = to.value;
+    to.value = next;
+  });
+  const motion = matchMedia('(prefers-reduced-motion: reduce)');
+  const sky = document.querySelector<SVGSVGElement>('svg.sky');
+  const applyMotion = () => {
+    if (!sky) return;
+    if (motion.matches) sky.pauseAnimations();
+    else sky.unpauseAnimations();
+  };
+  applyMotion();
+  motion.addEventListener?.('change', applyMotion);
+  const filters = [...document.querySelectorAll<HTMLButtonElement>('[data-journal-filter]')];
+  const cards = [...document.querySelectorAll<HTMLElement>('[data-journal-category]')];
+  filters.forEach((button) => {
+    button.addEventListener('click', () => {
+      const group = button.dataset.journalFilter || 'all';
+      filters.forEach((item) => item.setAttribute('aria-pressed', item === button ? 'true' : 'false'));
+      cards.forEach((card) => { card.hidden = group !== 'all' && card.dataset.journalCategory !== group; });
+    });
+  });
+
+  // ================= CURATED CARDS & BOOKING ENGINE STORE SYNC =================
+  import { travelStore, formatCurrencyPrice, getDestinationById } from '../scripts/travelStore';
+
+  function updateStorefrontCards() {
+    const state = travelStore.getState();
+
+    // Update popular route fares to match selected currency
+    document.querySelectorAll<HTMLElement>('.route-card[data-price-usd]').forEach((card) => {
+      const baseUSD = parseFloat(card.dataset.priceUsd || '0');
+      const fareSlot = card.querySelector<HTMLElement>('.route-fare-val');
+      if (fareSlot) {
+        fareSlot.textContent = formatCurrencyPrice(baseUSD, state.activeCurrency);
+      }
+    });
+
+    document.querySelectorAll<HTMLElement>('.dest-card-item').forEach((card) => {
+      const destId = card.dataset.destId;
+      const baseUSD = parseFloat(card.dataset.priceUsd || '0');
+      const priceSlot = card.querySelector<HTMLElement>('.dest-dynamic-price');
+      if (priceSlot) {
+        priceSlot.textContent = formatCurrencyPrice(baseUSD, state.activeCurrency);
+      }
+
+      if (destId) {
+        const dest = getDestinationById(destId);
+        if (dest) {
+          const visaRule = dest.visaRules[state.userPassport] || { requirement: 'Visa Required' };
+          const visaPill = card.querySelector<HTMLElement>('.visa-status-pill');
+          if (visaPill) {
+            visaPill.textContent = visaRule.requirement;
+            if (visaRule.requirement.includes('Free')) {
+              visaPill.className = 'visa-status-pill px-2.5 py-1 rounded-full text-[10px] font-bold tracking-wide uppercase bg-emerald-500/90 text-white backdrop-blur-md shadow-sm';
+            } else if (visaRule.requirement.includes('Arrival') || visaRule.requirement.includes('e-Visa')) {
+              visaPill.className = 'visa-status-pill px-2.5 py-1 rounded-full text-[10px] font-bold tracking-wide uppercase bg-sky-500/90 text-white backdrop-blur-md shadow-sm';
+            } else {
+              visaPill.className = 'visa-status-pill px-2.5 py-1 rounded-full text-[10px] font-bold tracking-wide uppercase bg-amber-500/90 text-white backdrop-blur-md shadow-sm';
+            }
+          }
+        }
+      }
+    });
+  }
+
+  updateStorefrontCards();
+  travelStore.subscribe(updateStorefrontCards);
+
+  // Abandoned Search Re-engagement Pill
+  try {
+    const rawSearch = localStorage.getItem('tot_recent_search');
+    if (rawSearch) {
+      const data = JSON.parse(rawSearch);
+      const isRecent = Date.now() - (data.timestamp || 0) < 7 * 24 * 3600 * 1000;
+      if (isRecent && data.destination) {
+        const chip = document.getElementById('tot-recent-search-chip');
+        const msg = document.getElementById('recent-search-msg');
+        if (chip && msg) {
+          msg.innerHTML = `Welcome back! Still planning <strong>${data.origin || 'DEL'} → ${data.destination}</strong>?`;
+          chip.style.display = 'block';
+
+          document.getElementById('resume-recent-search-btn')?.addEventListener('click', () => {
+            const originInput = document.querySelector<HTMLInputElement>('#search input[name="origin"]');
+            const destInput = document.querySelector<HTMLInputElement>('#search input[name="destination"]');
+            const depInput = document.querySelector<HTMLInputElement>('#search input[name="depart"]');
+            if (originInput && data.origin) originInput.value = data.origin;
+            if (destInput && data.destination) destInput.value = data.destination;
+            if (depInput && data.depart) depInput.value = data.depart;
+            document.getElementById('search')?.scrollIntoView({ behavior: 'smooth' });
+          });
+
+          document.getElementById('dismiss-recent-search-btn')?.addEventListener('click', () => {
+            chip.style.display = 'none';
+            localStorage.removeItem('tot_recent_search');
+          });
+        }
+      }
+    }
+  } catch {}
+</script>
+
+<style>
+  .recent-search-dock {
+    margin: -10px auto 16px;
+    position: relative;
+    z-index: 30;
+  }
+  .recent-search-wrap {
+    max-width: 1040px;
+    margin: 0 auto;
+    padding: 0 16px;
+  }
+  .recent-search-card {
+    background: #0f172a;
+    color: #ffffff;
+    border-radius: 999px;
+    padding: 8px 16px 8px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.15);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+  }
+  .recent-search-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 13.5px;
+  }
+  .recent-search-badge {
+    background: #2563eb;
+    color: #ffffff;
+    font-size: 10.5px;
+    font-weight: 800;
+    padding: 2px 8px;
+    border-radius: 999px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+  .recent-search-msg strong {
+    color: #93c5fd;
+  }
+  .recent-search-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .btn-resume-pill {
+    background: #ffffff;
+    color: #0f172a;
+    font-size: 12.5px;
+    font-weight: 700;
+    padding: 6px 14px;
+    border-radius: 999px;
+    border: none;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .btn-resume-pill:hover {
+    background: #f1f5f9;
+    transform: translateY(-1px);
+  }
+  .btn-dismiss-pill {
+    background: transparent;
+    color: #94a3b8;
+    border: none;
+    font-size: 18px;
+    line-height: 1;
+    cursor: pointer;
+    padding: 2px 6px;
+  }
+  .btn-dismiss-pill:hover {
+    color: #ffffff;
+  }
+  @media (max-width: 640px) {
+    .recent-search-card {
+      border-radius: 14px;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 12px 16px;
+    }
+    .recent-search-actions {
+      width: 100%;
+      justify-content: space-between;
+    }
+  }
+</style>

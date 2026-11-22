@@ -1,0 +1,91 @@
+---
+import Base from '../../layouts/Base.astro';
+
+const groups = [
+  {
+    id: 'documents',
+    title: 'Documents',
+    items: [
+      'Passport, and a copy stored separately from the passport',
+      'Visa printout or approval, if the trip needs one',
+      'Ticket and the booking reference',
+      'Hotel or host address',
+      'Travel insurance paper, if you bought a policy',
+    ],
+  },
+  {
+    id: 'health',
+    title: 'Health',
+    items: [
+      'Prescription medicines in your cabin bag, with the prescription',
+      'A small first-aid kit',
+      'Any letter a doctor gave you for equipment or liquids',
+    ],
+  },
+  {
+    id: 'clothes',
+    title: 'Clothes',
+    items: [
+      'Clothes for the number of days you will actually be away',
+      'One warmer layer if the destination evening is cool',
+      'Walking shoes that are already worn in',
+      'Sleepwear and underwear',
+    ],
+  },
+  {
+    id: 'cabin',
+    title: 'Cabin bag',
+    items: [
+      'Phone, charger, and a plug that fits the destination',
+      'Power bank in the cabin bag, not in checked baggage',
+      'Liquids inside the airline and airport limit',
+      'A pen for arrival cards',
+    ],
+  },
+  {
+    id: 'money',
+    title: 'Money',
+    items: [
+      'A bank card you have told the bank about',
+      'A little cash in the destination currency',
+      'A second way to pay, kept apart from the first card',
+    ],
+  },
+];
+---
+<Base title="Packing checklist" description="A packing list saved in this browser. It is not an airline rule. Print it before you leave." path="/tools/packing-checklist">
+  <section class="section">
+    <div class="wrap">
+      <p class="note"><a href="/tools">Travel tools</a> · <a href="/baggage">Airline baggage rules</a></p>
+      <h1>Packing checklist</h1>
+      <p class="lead">A personal list saved in this browser. It is not an airline allowance and not a visa decision. Tick what you packed, then print it.</p>
+      <div id="packing" class="checklist">
+        {groups.map((group) => (
+          <fieldset>
+            <legend>{group.title}</legend>
+            <ul class="check-list">
+              {group.items.map((item, index) => (
+                <li>
+                  <label>
+                    <input type="checkbox" data-item={`${group.id}-${index}`} />
+                    <span>{item}</span>
+                  </label>
+                </li>
+              ))}
+            </ul>
+          </fieldset>
+        ))}
+        <div class="check-actions no-print">
+          <button class="btn btn-blue" type="button" data-print>Print</button>
+          <button class="btn" type="button" data-reset>Clear this list</button>
+        </div>
+      </div>
+      <p class="note">Checked items stay on this device only. <a href="/currency-converter">Currency converter</a> · <a href="/check-in">Check-in times</a></p>
+    </div>
+  </section>
+</Base>
+<script>
+  import { bootChecklist } from '../../scripts/checklist';
+  const root = document.querySelector<HTMLElement>('#packing');
+  if (root) bootChecklist(root, 'takeotrip-packing-v1');
+</script>

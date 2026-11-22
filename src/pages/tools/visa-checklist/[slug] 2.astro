@@ -1,0 +1,48 @@
+---
+import Base from '../../../layouts/Base.astro';
+import { visaBySlug } from '../../../lib/visa';
+
+export function getStaticPaths() {
+  const slugs = ['united-arab-emirates', 'thailand', 'cambodia', 'vietnam', 'indonesia', 'malaysia', 'philippines'];
+  return slugs.map((slug) => ({ params: { slug } }));
+}
+const slug = Astro.params.slug || '';
+const country = visaBySlug(slug);
+if (!country) throw new Error(`Missing visa checklist for ${slug}`);
+const description = `Tick off ${country.name} visa documents copied from the Takeotrip visa note. Confirm them on the official site.`;
+---
+<Base title={`${country.name} visa documents`} description={description} path={`/tools/visa-checklist/${country.slug}`}>
+  <section class="section">
+    <div class="wrap">
+      <p class="note"><a href="/tools/visa-checklist">All visa checklists</a> · <a href={`/visa/${country.slug}`}>{country.name} visa note</a></p>
+      <h1><span aria-hidden="true">{country.flag}</span> {country.name} visa documents</h1>
+      <p class="lead">Copied from official visa notes. Ticks are saved in this browser. They do not file a visa and they do not mean the embassy has accepted the document.</p>
+      {country.documents.length === 0 ? (
+        <p>The visa note does not name a document list yet. Use the official links on the <a href={`/visa/${country.slug}`}>{country.name} visa page</a>.</p>
+      ) : (
+        <div id="visa-docs" class="checklist">
+          <ul class="check-list">
+            {country.documents.map((item, index) => (
+              <li>
+                <label>
+                  <input type="checkbox" data-item={String(index)} />
+                  <span>{item}</span>
+                </label>
+              </li>
+            ))}
+          </ul>
+          <div class="check-actions no-print">
+            <button class="btn btn-blue" type="button" data-print>Print</button>
+            <button class="btn" type="button" data-reset>Clear ticks</button>
+          </div>
+        </div>
+      )}
+      <p class="note"><a href="/currency-converter">Currency converter</a> for fee figures that are not in rupees. <a href={`/visa/${country.slug}`}>Read the full visa note</a>.</p>
+    </div>
+  </section>
+</Base>
+<script>
+  import { bootChecklist } from '../../../scripts/checklist';
+  const root = document.querySelector<HTMLElement>('#visa-docs');
+  if (root) bootChecklist(root, `takeotrip-visa-docs-${location.pathname}`);
+</script>

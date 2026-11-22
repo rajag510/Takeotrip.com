@@ -1,0 +1,29 @@
+local_backend: true
+backend:
+  name: git-gateway
+  branch: main
+media_folder: public/images/blog
+public_folder: /images/blog
+collections:
+  - name: blog
+    label: Travel Journal
+    folder: src/content/blog
+    preview_path: "traveljournal/{{slug}}"
+    create: true
+    slug: "{{slug}}"
+    extension: md
+    format: frontmatter
+    identifier_field: title
+    fields:
+      - { label: Title, name: title, widget: string }
+      - { label: Description, name: description, widget: text }
+      - { label: Publish date, name: pubDate, widget: datetime, date_format: "YYYY-MM-DD", time_format: false }
+      - { label: Updated date, name: updatedDate, widget: datetime, required: false, date_format: "YYYY-MM-DD", time_format: false }
+      - { label: Author, name: author, widget: string, default: "Arjun Mehta" }
+      - { label: Category, name: category, widget: string }
+      - { label: Tags, name: tags, widget: list }
+      - { label: Language, name: lang, widget: select, options: [en, hi], default: en }
+      - { label: Related routes, name: relatedRoutes, widget: list, required: false }
+      - { label: Draft, name: draft, widget: boolean, default: false }
+      - { label: Placeholder fares, name: placeholderFares, widget: boolean, default: false }
+      - { label: Body, name: body, widget: markdown }

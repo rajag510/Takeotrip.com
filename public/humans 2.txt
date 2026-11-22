@@ -1,0 +1,16 @@
+/* SITE */
+Name: Takeotrip.com
+URL: https://takeotrip.com
+Language: English (en-IN)
+Audience: Travellers in India
+
+/* STACK */
+Site: Astro static pages
+Language: TypeScript
+Hosting: Netlify
+Server: Netlify Functions for flight fares and visa applications
+
+/* NOTES */
+The founder name already published on the site is Arjun Mehta.
+The email and phone shown in the header are placeholders in src/data/site.ts.
+A real inbox is added only when CONTACT_EMAIL is set. This file does not invent an address, phone number, or credential.

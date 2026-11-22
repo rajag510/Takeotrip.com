@@ -1,0 +1,48 @@
+---
+import Base from '../layouts/Base.astro';
+import { weekendIdeas } from '../data/weekend';
+import { istDay } from '../lib/deals';
+import { upcomingWeekends } from '../lib/deals';
+
+const window = upcomingWeekends(istDay(), 1)[0];
+const cities = [...new Set(weekendIdeas.map((item) => item.from))];
+function href(from: string, to: string): string {
+  if (!window) return `/search?origin=${from}&destination=${to}&adults=1&trip=round&currency=INR&subid=takeotrip-weekend`;
+  const params = new URLSearchParams({
+    origin: from,
+    destination: to,
+    depart: window.depart,
+    return: window.returnDate,
+    adults: '1',
+    trip: 'round',
+    currency: 'INR',
+    subid: 'takeotrip-weekend',
+  });
+  return `/search?${params}`;
+}
+---
+<Base title="Weekend trips from India" description="Short breaks from Indian cities, each linked to a flight search for the coming Friday to Sunday. No price is listed here." path="/weekend-trips">
+  <section class="section">
+    <div class="wrap">
+      <h1>Weekend trips</h1>
+      <p class="lead">Short breaks from major Indian cities. Each link opens a flight search for the coming Friday to Sunday. This page does not show a price, a saving, or a ranking.</p>
+      {window && <p class="note">Dates in the links: depart {window.depart}, return {window.returnDate}. They follow the next Friday and the Sunday after it, in India.</p>}
+      {cities.map((city) => (
+        <div>
+          <h2>From {city}</h2>
+          <div class="guide-grid">
+            {weekendIdeas.filter((item) => item.from === city).map((item) => (
+              <article class="feature">
+                <h3>{item.to}</h3>
+                <p>{item.why}</p>
+                <p><a href={href(item.fromCode, item.toCode)}>Search {item.from} to {item.to}</a></p>
+                {item.visaSlug && <p><a href={`/visa/${item.visaSlug}`}>Visa note</a> · <a href="/currency-converter">Currency converter</a></p>}
+              </article>
+            ))}
+          </div>
+        </div>
+      ))}
+      <p><a href="/flights">All flight search</a> · <a href="/tools/packing-checklist">Packing checklist</a></p>
+    </div>
+  </section>
+</Base>

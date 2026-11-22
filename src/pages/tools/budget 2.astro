@@ -1,0 +1,15 @@
+---
+import Base from '../../layouts/Base.astro';
+---
+<Base title="Budget tool moved" description="The trip budget calculator now lives on its own page. This address only forwards you there." path="/tools/budget" noindex>
+  <meta slot="head" http-equiv="refresh" content="0;url=/trip-budget-calculator" />
+  <section class="section">
+    <div class="wrap">
+      <h1>Trip budget calculator has moved</h1>
+      <p><a href="/trip-budget-calculator">Open the trip budget calculator</a>. Hotel, food, and local amounts stay editable.</p>
+    </div>
+  </section>
+</Base>
+<script is:inline>
+  location.replace('/trip-budget-calculator');
+</script>

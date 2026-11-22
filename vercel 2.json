@@ -1,0 +1,197 @@
+{
+  "redirects": [
+    {
+      "source": "/guides/baggage-web-check-in",
+      "destination": "/baggage",
+      "permanent": true
+    },
+    {
+      "source": "/guides/baggage-web-check-in/",
+      "destination": "/baggage",
+      "permanent": true
+    },
+    {
+      "source": "/tools/currency",
+      "destination": "/currency-converter",
+      "permanent": true
+    },
+    {
+      "source": "/tools/currency/",
+      "destination": "/currency-converter",
+      "permanent": true
+    },
+    {
+      "source": "/tools/budget",
+      "destination": "/trip-budget-calculator",
+      "permanent": true
+    },
+    {
+      "source": "/tools/budget/",
+      "destination": "/trip-budget-calculator",
+      "permanent": true
+    },
+    {
+      "source": "/hi/flights/delhi-se-dubai",
+      "destination": "/flights/delhi-to-dubai",
+      "permanent": true
+    },
+    {
+      "source": "/hi/flights/delhi-se-goa",
+      "destination": "/flights/delhi-to-goa",
+      "permanent": true
+    },
+    {
+      "source": "/hi/flights/:path*",
+      "destination": "/flights",
+      "permanent": true
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/favicon.ico",
+      "destination": "/brand/favicon.ico"
+    },
+    {
+      "source": "/visa/track/:path*",
+      "destination": "/visa/track"
+    },
+    {
+      "source": "/api/:path*",
+      "destination": "/api?__takeotrip_path=:path*"
+    }
+  ],
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Frame-Options",
+          "value": "DENY"
+        },
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        },
+        {
+          "key": "Strict-Transport-Security",
+          "value": "max-age=15552000"
+        },
+        {
+          "key": "Permissions-Policy",
+          "value": "camera=(), microphone=(), geolocation=()"
+        },
+        {
+          "key": "Content-Security-Policy",
+          "value": "default-src 'self'; img-src 'self' data: https://pics.avs.io https://tpembars.com https://tpwdgt.com https://tpo.gg https://tpemb.com https://tp.media https://www.booking.com https://booking.com https://getrentacar.com https://images.unsplash.com https://static.wixstatic.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://tpwdgt.com; script-src 'self' 'unsafe-inline' https://tpembars.com https://tpwdgt.com https://tpo.gg https://tpemb.com; connect-src 'self' https://tpembars.com https://tpwdgt.com https://tpo.gg https://tpemb.com https://tp.media https://www.booking.com https://booking.com https://getrentacar.com https://api.open-meteo.com https://geocoding-api.open-meteo.com; font-src 'self' data: https://fonts.gstatic.com; frame-src https://tpembars.com https://tpwdgt.com https://tp.media https://www.booking.com https://booking.com https://getrentacar.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self'"
+        }
+      ]
+    },
+    {
+      "source": "/admin/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        },
+        {
+          "key": "Content-Security-Policy",
+          "value": "default-src 'self' https://unpkg.com; img-src 'self' data: https:; style-src 'self' 'unsafe-inline' https://unpkg.com https://fonts.googleapis.com; script-src 'self' 'unsafe-inline' https://unpkg.com; connect-src 'self' https:; font-src 'self' data: https: https://fonts.gstatic.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self'"
+        }
+      ]
+    },
+    {
+      "source": "/visa/track",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        },
+        {
+          "key": "Content-Security-Policy",
+          "value": "default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; script-src 'self' 'unsafe-inline'; connect-src 'self'; font-src 'self' data: https://fonts.gstatic.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self'"
+        }
+      ]
+    },
+    {
+      "source": "/visa/track/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        },
+        {
+          "key": "Content-Security-Policy",
+          "value": "default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; script-src 'self' 'unsafe-inline'; connect-src 'self'; font-src 'self' data: https://fonts.gstatic.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self'"
+        }
+      ]
+    },
+    {
+      "source": "/visa/([^/]+)/apply",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        },
+        {
+          "key": "Content-Security-Policy",
+          "value": "default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; script-src 'self' 'unsafe-inline' https://challenges.cloudflare.com; frame-src https://challenges.cloudflare.com; connect-src 'self' https://challenges.cloudflare.com; font-src 'self' data: https://fonts.gstatic.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self'"
+        }
+      ]
+    },
+    {
+      "source": "/brand/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=604800, stale-while-revalidate=86400"
+        }
+      ]
+    },
+    {
+      "source": "/images/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/_astro/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/og.png",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=604800"
+        }
+      ]
+    }
+  ],
+  "crons": [
+    {
+      "path": "/api/visa/retain",
+      "schedule": "0 3 * * *"
+    },
+    {
+      "path": "/api/alerts-check",
+      "schedule": "0 4 * * *"
+    }
+  ],
+  "functions": {
+    "api/index.ts": {
+      "includeFiles": "{src/lib/**,src/data/visa/**}"
+    }
+  }
+}

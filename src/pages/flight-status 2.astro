@@ -1,0 +1,62 @@
+---
+import Base from '../layouts/Base.astro';
+import Faq from '../components/Faq.astro';
+import { faqPageLd, statusFaqs } from '../lib/faq';
+import { STATUS_AIRLINES } from '../lib/flight-status';
+---
+<Base title="Check flight status" description="Open an airline's official status page for a flight number and date. Takeotrip does not check the flight itself." path="/flight-status" jsonLd={[faqPageLd(statusFaqs)]}>
+  <section class="finder">
+    <div class="wrap">
+      <h1>Check flight status</h1>
+      <p class="lead">Choose the airline, the flight number, and the date. Takeotrip opens that airline's official status page. Status comes from the airline's official site, not Takeotrip.</p>
+      <form class="search-card status-card" id="page-status" action="/flight-status" method="get">
+        <div class="form-grid status-grid">
+          <div class="field">
+            <label for="status-airline">Choose airline</label>
+            <div class="status-airline">
+              <span class="code-badge" data-status-badge aria-hidden="true">—</span>
+              <select id="status-airline" name="airline" required>
+                <option value="">Select</option>
+                {STATUS_AIRLINES.map((airline) => (
+                  <option value={airline.code}>{airline.name}</option>
+                ))}
+              </select>
+            </div>
+          </div>
+          <div class="field">
+            <label for="status-flight">Flight number</label>
+            <input id="status-flight" name="flight" type="text" required inputmode="text" autocapitalize="characters" autocomplete="off" spellcheck="false" maxlength="8" placeholder="2341 or 6E2341" aria-describedby="status-note status-error" />
+          </div>
+          <div class="field">
+            <label for="status-date">Date</label>
+            <input id="status-date" name="date" type="date" required />
+          </div>
+          <button class="btn btn-blue" type="submit">Search</button>
+        </div>
+        <p class="status-note" id="status-note">Status comes from the airline's official site, not Takeotrip.</p>
+        <p class="status-error" id="status-error" data-status-error role="alert"></p>
+        <div data-status-result></div>
+        <div class="status-recent-list" data-status-recent></div>
+      </form>
+    </div>
+  </section>
+  <section class="section">
+    <div class="wrap">
+      <h2>Official status pages</h2>
+      <ul class="status-links">
+        {STATUS_AIRLINES.map((airline) => (
+          <li>
+            <a href={airline.page} target="_blank" rel="noopener">{airline.name} flight status</a>
+            <span class="code-badge code-badge-inline">{airline.code}</span>
+          </li>
+        ))}
+      </ul>
+      <p><a href="/flights">Popular routes</a> · <a href="/baggage">Baggage allowance</a> · <a href="/check-in">Airline check-in</a></p>
+    </div>
+  </section>
+  <Faq heading="Flight status questions" items={statusFaqs} />
+</Base>
+<script>
+  import { bootFlightStatus } from '../scripts/flight-status';
+  bootFlightStatus();
+</script>

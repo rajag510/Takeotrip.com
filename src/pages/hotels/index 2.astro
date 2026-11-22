@@ -1,0 +1,1014 @@
+---
+import Base from '../../layouts/Base.astro';
+import Faq from '../../components/Faq.astro';
+import { faqPageLd, hotelFaqs } from '../../lib/faq';
+import { addDays, defaultDepart, isoDay } from '../../lib/format';
+
+const today = isoDay();
+const checkIn = defaultDepart();
+const checkOut = addDays(checkIn, 3);
+
+const tripMonths = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const [dYear, dMonth, dDay] = checkIn.split('-');
+const [bYear, bMonth, bDay] = checkOut.split('-');
+const checkInDayNum = Number(dDay).toString().padStart(2, '0');
+const checkOutDayNum = Number(bDay).toString().padStart(2, '0');
+const checkInSub = `${tripMonths[Number(dMonth) - 1]}, ${new Date(checkIn + 'T00:00:00').toLocaleDateString('en-US', { weekday: 'short' })}`;
+const checkOutSub = `${tripMonths[Number(bMonth) - 1]}, ${new Date(checkOut + 'T00:00:00').toLocaleDateString('en-US', { weekday: 'short' })}`;
+
+const checkInDate = new Date(checkIn + 'T00:00:00');
+const checkOutDate = new Date(checkOut + 'T00:00:00');
+const initialNights = Math.max(1, Math.round((checkOutDate.getTime() - checkInDate.getTime()) / (1000 * 60 * 60 * 24)));
+const initialNightsBadge = `${initialNights} night${initialNights > 1 ? 's' : ''}`;
+
+const HOTEL_DESTINATIONS = [
+  {
+    name: "Dubai",
+    country: "United Arab Emirates",
+    badge: "Top Global Hub · Tax-Free Luxury",
+    tagline: "Downtown Burj Khalifa views or Palm Jumeirah beachfront suites",
+    photo: "https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=800&q=80",
+    guideUrl: "/hotels/dubai",
+    neighborhoods: ["Downtown & Burj", "Dubai Marina", "Palm Jumeirah", "Deira & Creek"],
+    query: "Dubai"
+  },
+  {
+    name: "Bangkok",
+    country: "Thailand",
+    badge: "Skyline & Cultural Heritage",
+    tagline: "BTS transit convenience in Sukhumvit or Chao Phraya riverfront serenity",
+    photo: "https://images.unsplash.com/photo-1508009603885-50cf7c579365?auto=format&fit=crop&w=800&q=80",
+    guideUrl: "/hotels/bangkok",
+    neighborhoods: ["Sukhumvit BTS", "Chao Phraya River", "Silom & Sathorn", "Old City Temples"],
+    query: "Bangkok"
+  },
+  {
+    name: "Singapore",
+    country: "Singapore",
+    badge: "Garden City · Iconic Architecture",
+    tagline: "World-renowned Marina Bay infinity pools and luxury retail sanctuaries",
+    photo: "https://images.unsplash.com/photo-1525625293386-3f8f99389edd?auto=format&fit=crop&w=800&q=80",
+    guideUrl: "/hotels/singapore",
+    neighborhoods: ["Marina Bay", "Orchard Road", "Sentosa Island", "Chinatown"],
+    query: "Singapore"
+  },
+  {
+    name: "Bali",
+    country: "Indonesia",
+    badge: "Tropical Private Pool Villas",
+    tagline: "Lush Ubud rainforest wellness retreats or Seminyak oceanfront beach clubs",
+    photo: "https://images.unsplash.com/photo-1537996194471-e657df975ab4?auto=format&fit=crop&w=800&q=80",
+    guideUrl: "/hotels/bali",
+    neighborhoods: ["Ubud Jungle", "Seminyak Beach", "Canggu Lifestyle", "Uluwatu Cliffs"],
+    query: "Bali"
+  }
+];
+---
+<Base 
+  title="Search and Book Hotels" 
+  description="Compare and book luxury hotels, boutique resorts, and private villas worldwide. Powered by Booking.com via Travelpayouts with transparent real-time rates." 
+  path="/hotels" 
+  jsonLd={[faqPageLd(hotelFaqs)]}
+>
+  <div class="hotels-page-container">
+    <!-- HERO SECTION WITH OFFICIAL PARTNER BADGE -->
+    <header class="hotels-hero">
+      <div class="hotels-wrap">
+        <div class="hero-partner-badge">
+          <span class="partner-icon">🏨</span>
+          <span class="partner-text">Official Booking Partner: <strong>Booking.com</strong> via Travelpayouts</span>
+          <span class="partner-pill">Verified Rates</span>
+        </div>
+        <h1 class="hotels-hero-title">Find Your Perfect Stay Anywhere in the World</h1>
+        <p class="hotels-hero-lead">
+          Compare over 2,000,000+ luxury resorts, boutique villas, and business hotels. Instant digital confirmation with free cancellation on select stays.
+        </p>
+
+        <!-- LUXURY TREGO HOTEL SEARCH CONSOLE -->
+        <div class="hotels-search-card">
+          <form action="/api/hotels" method="get" id="hotel-search">
+            <div class="trego-search-row">
+              <!-- DESTINATION FIELD -->
+              <div class="trego-field trego-dest-field" data-autocomplete-custom="hotel">
+                <span class="trego-field-icon" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                    <circle cx="12" cy="10" r="3"></circle>
+                  </svg>
+                </span>
+                <div class="trego-field-content">
+                  <label for="hotel-destination" class="trego-label">City / Destination</label>
+                  <input 
+                    id="hotel-destination" 
+                    name="destination" 
+                    required 
+                    minlength="2" 
+                    maxlength="80" 
+                    placeholder="Goa, Dubai, Bangkok, Singapore, London..." 
+                    class="trego-input"
+                    autocomplete="off"
+                  />
+                </div>
+                <ul class="suggest" role="listbox" id="hotel-destination-suggest" hidden></ul>
+              </div>
+
+              <span class="trego-divider" aria-hidden="true"></span>
+
+              <!-- DATES BLOCK -->
+              <div class="trego-dates-block" id="hotel-dates-block">
+                <div class="trego-date-part" data-hotel-date-target="hotel-in" role="button" tabindex="0" aria-label="Select Check-in Date">
+                  <strong class="trego-day-num" id="hotel-checkin-day-num">{checkInDayNum}</strong>
+                  <div class="trego-date-text">
+                    <span class="trego-label">Check-in</span>
+                    <span class="trego-date-sub" id="hotel-checkin-sub-text">{checkInSub}</span>
+                  </div>
+                  <input id="hotel-in" name="checkIn" class="date-native" type="date" required value={checkIn} min={today} />
+                </div>
+
+                <div class="trego-date-part" data-hotel-date-target="hotel-out" role="button" tabindex="0" aria-label="Select Check-out Date">
+                  <strong class="trego-day-num" id="hotel-checkout-day-num">{checkOutDayNum}</strong>
+                  <div class="trego-date-text">
+                    <div class="trego-label-row">
+                      <span class="trego-label">Check-out</span>
+                      <span class="trego-duration-badge" id="hotel-duration-badge">{initialNightsBadge}</span>
+                    </div>
+                    <span class="trego-date-sub" id="hotel-checkout-sub-text">{checkOutSub}</span>
+                  </div>
+                  <input id="hotel-out" name="checkOut" class="date-native" type="date" required value={checkOut} min={checkIn} />
+                </div>
+              </div>
+
+              <span class="trego-divider" aria-hidden="true"></span>
+
+              <!-- GUESTS DROPDOWN -->
+              <div class="trego-field trego-traveler-field">
+                <span class="trego-field-icon" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                    <circle cx="9" cy="7" r="4"></circle>
+                  </svg>
+                </span>
+                <div class="trego-field-content">
+                  <label for="hotel-guests" class="trego-label">Guests</label>
+                  <select id="hotel-guests" name="adults" class="trego-select">
+                    <option value="1">01 Adult</option>
+                    <option value="2" selected>02 Adults</option>
+                    <option value="3">03 Adults</option>
+                    <option value="4">04 Adults</option>
+                  </select>
+                </div>
+              </div>
+
+              <!-- SUBMIT BUTTON -->
+              <button class="trego-search-btn" type="submit" aria-label="Search hotels on Booking.com">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="11" cy="11" r="8"></circle>
+                  <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                </svg>
+              </button>
+            </div>
+
+            <!-- HIDDEN FIELDS & VALIDATION -->
+            <input type="hidden" name="subid" value="takeotrip-hotels-page" />
+            <p class="form-error" data-hotel-error role="alert"></p>
+
+            <!-- POPULAR QUICK SELECTION CHIPS -->
+            <div class="search-chips-row">
+              <span class="search-chip-label">Top Hotel Stays:</span>
+              <div class="search-chips-list">
+                <button type="button" class="search-chip" data-quick-hotel="Dubai">🏨 Dubai Luxury Resorts</button>
+                <button type="button" class="search-chip" data-quick-hotel="Bangkok">🏨 Bangkok Skyline Stays</button>
+                <button type="button" class="search-chip" data-quick-hotel="Goa">🏖️ Goa Beachfront Villas</button>
+                <button type="button" class="search-chip" data-quick-hotel="Singapore">🌸 Singapore Marina Stays</button>
+                <button type="button" class="search-chip" data-quick-hotel="Bali">🏝️ Bali Private Pool Villas</button>
+              </div>
+            </div>
+
+            <p class="hotels-transparency-note">
+              🔒 <strong>Direct Booking Guarantee:</strong> Search links directly to Booking.com with selected dates and guest count. Zero additional platform markups or hidden fees.
+            </p>
+          </form>
+        </div>
+      </div>
+    </header>
+
+    <!-- TRUST PROPOSITIONS STRIP -->
+    <section class="hotels-trust-section">
+      <div class="hotels-wrap">
+        <div class="trust-features-grid">
+          <div class="trust-feature-card">
+            <span class="trust-icon">🛡️</span>
+            <div>
+              <h3>Free Cancellation</h3>
+              <p>Flexible booking options on thousands of properties with simple one-click cancellations.</p>
+            </div>
+          </div>
+          <div class="trust-feature-card">
+            <span class="trust-icon">💎</span>
+            <div>
+              <h3>Real-Time Live Inventory</h3>
+              <p>Direct connectivity to Booking.com ensures 100% accurate room availability and official prices.</p>
+            </div>
+          </div>
+          <div class="trust-feature-card">
+            <span class="trust-icon">⚡</span>
+            <div>
+              <h3>Instant Confirmation</h3>
+              <p>Instant digital boarding & hotel reservation voucher delivered straight to your email.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CURATED DESTINATION SHOWCASE -->
+    <section class="hotels-showcase-section">
+      <div class="hotels-wrap">
+        <div class="section-header-row">
+          <div>
+            <span class="section-kicker">CURATED GLOBAL DESTINATIONS</span>
+            <h2 class="section-title">Explore Premier Hotel Hubs</h2>
+            <p class="section-subtitle">Neighborhood breakdowns and verified luxury accommodations hand-selected for Indian & international travelers.</p>
+          </div>
+        </div>
+
+        <div class="hotel-destinations-grid">
+          {HOTEL_DESTINATIONS.map((dest) => (
+            <div class="hotel-dest-card">
+              <div class="dest-card-image-wrap">
+                <img src={dest.photo} alt={`${dest.name} hotel skyline`} class="dest-card-img" loading="lazy" />
+                <span class="dest-card-badge">{dest.badge}</span>
+              </div>
+              <div class="dest-card-body">
+                <div class="dest-card-title-row">
+                  <div>
+                    <h3 class="dest-card-name">{dest.name}</h3>
+                    <span class="dest-card-country">{dest.country}</span>
+                  </div>
+                </div>
+                <p class="dest-card-tagline">{dest.tagline}</p>
+                
+                <div class="dest-neighborhoods-wrap">
+                  <span class="neighborhood-heading">Key Stay Districts:</span>
+                  <div class="neighborhood-chips">
+                    {dest.neighborhoods.map((nh) => (
+                      <span class="nh-chip">{nh}</span>
+                    ))}
+                  </div>
+                </div>
+
+                <div class="dest-card-actions">
+                  <a 
+                    href={`/api/hotels?destination=${encodeURIComponent(dest.query)}&checkIn=${checkIn}&checkOut=${checkOut}&adults=2&subid=takeotrip-hotels-page`}
+                    class="btn-search-dest"
+                  >
+                    <span>Search {dest.name} Hotels</span>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                      <line x1="5" y1="12" x2="19" y2="12"></line>
+                      <polyline points="12 5 19 12 12 19"></polyline>
+                    </svg>
+                  </a>
+                  {dest.guideUrl && (
+                    <a href={dest.guideUrl} class="btn-guide-link">
+                      Area Guide →
+                    </a>
+                  )}
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQS ACCORDION -->
+    <Faq heading="Hotel Search & Booking: Frequently Asked Questions" items={hotelFaqs} />
+  </div>
+</Base>
+
+<style>
+  /* ==========================================================================
+     HOTELS PAGE STYLES - 100% POPPINS DESIGN SYSTEM
+     ========================================================================== */
+  .hotels-page-container {
+    font-family: var(--body, 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif) !important;
+    color: #1a1f71;
+    background: #f8fafc;
+    min-height: 100vh;
+  }
+
+  .hotels-page-container h1,
+  .hotels-page-container h2,
+  .hotels-page-container h3,
+  .hotels-page-container h4 {
+    font-family: var(--heading, 'Poppins', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif) !important;
+  }
+
+  .hotels-page-container p,
+  .hotels-page-container span,
+  .hotels-page-container button,
+  .hotels-page-container a,
+  .hotels-page-container input,
+  .hotels-page-container select {
+    font-family: var(--body, 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif);
+  }
+
+  .hotels-wrap {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  /* --- HERO SECTION --- */
+  .hotels-hero {
+    background: linear-gradient(180deg, #edf4ff 0%, #f8fafc 100%);
+    padding: 48px 0 36px;
+    border-bottom: 1px solid #e2e8f0;
+    text-align: center;
+  }
+
+  .hero-partner-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: #ffffff;
+    border: 1px solid #bfdbfe;
+    box-shadow: 0 2px 8px rgba(0, 78, 232, 0.08);
+    padding: 6px 14px;
+    border-radius: 9999px;
+    font-size: 13px;
+    color: #1e3a8a;
+    margin-bottom: 20px;
+  }
+
+  .partner-icon {
+    font-size: 15px;
+  }
+
+  .partner-pill {
+    background: #004ee8;
+    color: #ffffff;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 9999px;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+  }
+
+  .hotels-hero-title {
+    font-size: 40px;
+    font-weight: 800;
+    line-height: 1.2;
+    color: #0f172a;
+    margin: 0 0 12px;
+    letter-spacing: -0.025em;
+  }
+
+  .hotels-hero-lead {
+    font-size: 16px;
+    color: #475569;
+    max-width: 720px;
+    margin: 0 auto 36px;
+    line-height: 1.6;
+  }
+
+  /* --- TREGO LUXURY SEARCH CONSOLE --- */
+  .hotels-search-card {
+    background: #ffffff;
+    border-radius: 24px;
+    padding: 16px 20px;
+    box-shadow: 0 16px 40px -8px rgba(15, 23, 42, 0.12), 0 0 0 1px rgba(226, 232, 240, 0.8);
+    text-align: left;
+    margin-bottom: 8px;
+  }
+
+  /* --- CHIPS ROW --- */
+  .search-chips-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 16px;
+    padding-top: 14px;
+    border-top: 1px solid #f1f5f9;
+    flex-wrap: wrap;
+  }
+
+  .search-chip-label {
+    font-size: 12px;
+    font-weight: 700;
+    color: #64748b;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    white-space: nowrap;
+  }
+
+  .search-chips-list {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .search-chip {
+    background: #f1f5f9;
+    border: 1px solid #e2e8f0;
+    color: #1e293b;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 5px 12px;
+    border-radius: 9999px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+
+  .search-chip:hover {
+    background: #004ee8;
+    border-color: #004ee8;
+    color: #ffffff;
+    transform: translateY(-1px);
+  }
+
+  .hotels-transparency-note {
+    font-size: 12px;
+    color: #64748b;
+    margin: 14px 0 0;
+    line-height: 1.5;
+  }
+
+  .form-error {
+    color: #dc2626;
+    font-size: 13px;
+    font-weight: 600;
+    margin: 6px 0 0;
+  }
+
+  /* --- TRUST FEATURES STRIP --- */
+  .hotels-trust-section {
+    background: #ffffff;
+    border-bottom: 1px solid #e2e8f0;
+    padding: 32px 0;
+  }
+
+  .trust-features-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 28px;
+  }
+
+  .trust-feature-card {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+  }
+
+  .trust-icon {
+    font-size: 28px;
+    line-height: 1;
+    flex-shrink: 0;
+    padding: 8px;
+    background: #f1f5f9;
+    border-radius: 12px;
+  }
+
+  .trust-feature-card h3 {
+    font-size: 16px;
+    font-weight: 700;
+    color: #0f172a;
+    margin: 0 0 4px;
+  }
+
+  .trust-feature-card p {
+    font-size: 13px;
+    color: #64748b;
+    line-height: 1.5;
+    margin: 0;
+  }
+
+  /* --- DESTINATIONS SHOWCASE SECTION --- */
+  .hotels-showcase-section {
+    padding: 56px 0;
+  }
+
+  .section-header-row {
+    margin-bottom: 32px;
+  }
+
+  .section-kicker {
+    font-size: 12px;
+    font-weight: 800;
+    color: #004ee8;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    display: block;
+    margin-bottom: 6px;
+  }
+
+  .section-title {
+    font-size: 30px;
+    font-weight: 800;
+    color: #0f172a;
+    letter-spacing: -0.02em;
+    margin: 0 0 8px;
+  }
+
+  .section-subtitle {
+    font-size: 15px;
+    color: #64748b;
+    margin: 0;
+    max-width: 680px;
+  }
+
+  .hotel-destinations-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 28px;
+  }
+
+  .hotel-dest-card {
+    background: #ffffff;
+    border-radius: 20px;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 6px 18px rgba(15, 23, 42, 0.05);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.25s, box-shadow 0.25s;
+  }
+
+  .hotel-dest-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 16px 32px -6px rgba(15, 23, 42, 0.12);
+  }
+
+  .dest-card-image-wrap {
+    position: relative;
+    height: 220px;
+    width: 100%;
+    overflow: hidden;
+  }
+
+  .dest-card-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s ease;
+  }
+
+  .hotel-dest-card:hover .dest-card-img {
+    transform: scale(1.05);
+  }
+
+  .dest-card-badge {
+    position: absolute;
+    top: 14px;
+    left: 14px;
+    background: rgba(15, 23, 42, 0.85);
+    backdrop-filter: blur(8px);
+    color: #ffffff;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 5px 12px;
+    border-radius: 9999px;
+    letter-spacing: 0.02em;
+  }
+
+  .dest-card-body {
+    padding: 22px 24px;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+  }
+
+  .dest-card-title-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 6px;
+  }
+
+  .dest-card-name {
+    font-size: 22px;
+    font-weight: 800;
+    color: #0f172a;
+    margin: 0;
+  }
+
+  .dest-card-country {
+    font-size: 13px;
+    font-weight: 600;
+    color: #64748b;
+    margin-left: 8px;
+  }
+
+  .dest-card-tagline {
+    font-size: 13.5px;
+    color: #475569;
+    line-height: 1.5;
+    margin: 0 0 16px;
+    min-height: 42px;
+  }
+
+  .dest-neighborhoods-wrap {
+    margin-bottom: 20px;
+  }
+
+  .neighborhood-heading {
+    font-size: 11px;
+    font-weight: 700;
+    color: #94a3b8;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    display: block;
+    margin-bottom: 8px;
+  }
+
+  .neighborhood-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .nh-chip {
+    background: #f1f5f9;
+    color: #334155;
+    font-size: 11.5px;
+    font-weight: 600;
+    padding: 3px 10px;
+    border-radius: 6px;
+    border: 1px solid #e2e8f0;
+  }
+
+  .dest-card-actions {
+    margin-top: auto;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .btn-search-dest {
+    flex: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    background: #004ee8;
+    color: #ffffff !important;
+    font-size: 13.5px;
+    font-weight: 700;
+    padding: 11px 18px;
+    border-radius: 12px;
+    text-decoration: none;
+    transition: background 0.2s, transform 0.15s;
+  }
+
+  .btn-search-dest:hover {
+    background: #003bb5;
+    transform: translateY(-1px);
+  }
+
+  .btn-guide-link {
+    background: #eff6ff;
+    color: #004ee8 !important;
+    font-size: 13px;
+    font-weight: 700;
+    padding: 11px 16px;
+    border-radius: 12px;
+    text-decoration: none;
+    border: 1px solid #bfdbfe;
+    transition: background 0.2s;
+    white-space: nowrap;
+  }
+
+  .btn-guide-link:hover {
+    background: #dbeafe;
+  }
+
+  /* --- FAQS SECTION --- */
+  .hotels-faq-section {
+    padding: 48px 0 64px;
+    border-top: 1px solid #e2e8f0;
+    background: #ffffff;
+  }
+
+  /* --- RESPONSIVE MEDIA QUERIES --- */
+  @media (max-width: 1024px) {
+    .trust-features-grid {
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+
+    .hotel-destinations-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .hotels-hero-title {
+      font-size: 28px;
+    }
+
+    .hotels-hero-lead {
+      font-size: 14px;
+    }
+
+    .trego-dates-block {
+      flex-direction: column;
+      align-items: stretch;
+      gap: 10px;
+    }
+
+    .dest-card-actions {
+      flex-direction: column;
+      align-items: stretch;
+    }
+
+    .btn-guide-link {
+      text-align: center;
+    }
+  }
+</style>
+
+<script>
+  import { initCustomSelects, initCustomAutocompletes } from '../../scripts/places-ui';
+
+  initCustomSelects();
+  initCustomAutocompletes();
+
+  const form = document.querySelector<HTMLFormElement>('#hotel-search');
+  const destInput = form?.querySelector<HTMLInputElement>('#hotel-destination');
+  const checkIn = form?.querySelector<HTMLInputElement>('#hotel-in');
+  const checkOut = form?.querySelector<HTMLInputElement>('#hotel-out');
+  const checkInDayNum = document.querySelector<HTMLElement>('#hotel-checkin-day-num');
+  const checkInSubText = document.querySelector<HTMLElement>('#hotel-checkin-sub-text');
+  const checkOutDayNum = document.querySelector<HTMLElement>('#hotel-checkout-day-num');
+  const checkOutSubText = document.querySelector<HTMLElement>('#hotel-checkout-sub-text');
+  const durationBadge = document.querySelector<HTMLElement>('#hotel-duration-badge');
+
+  const tripMonths = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  const todayIso = new Date().toISOString().slice(0, 10);
+
+  function updateDateDisplays() {
+    if (checkIn && checkIn.value) {
+      const d = new Date(checkIn.value + 'T00:00:00');
+      if (!isNaN(d.getTime())) {
+        if (checkInDayNum) checkInDayNum.textContent = d.getDate().toString().padStart(2, '0');
+        if (checkInSubText) {
+          const weekday = d.toLocaleDateString('en-US', { weekday: 'short' });
+          checkInSubText.textContent = `${tripMonths[d.getMonth()]}, ${weekday}`;
+        }
+      }
+    }
+
+    if (checkOut && checkOut.value) {
+      const b = new Date(checkOut.value + 'T00:00:00');
+      if (!isNaN(b.getTime())) {
+        if (checkOutDayNum) checkOutDayNum.textContent = b.getDate().toString().padStart(2, '0');
+        if (checkOutSubText) {
+          const weekday = b.toLocaleDateString('en-US', { weekday: 'short' });
+          checkOutSubText.textContent = `${tripMonths[b.getMonth()]}, ${weekday}`;
+        }
+      }
+    }
+
+    if (checkIn && checkOut && checkIn.value && checkOut.value) {
+      const d = new Date(checkIn.value + 'T00:00:00');
+      const b = new Date(checkOut.value + 'T00:00:00');
+      if (!isNaN(d.getTime()) && !isNaN(b.getTime())) {
+        const diffDays = Math.max(1, Math.round((b.getTime() - d.getTime()) / (1000 * 60 * 60 * 24)));
+        if (durationBadge) {
+          durationBadge.textContent = `${diffDays} night${diffDays > 1 ? 's' : ''}`;
+        }
+      }
+    }
+  }
+
+  const isoOf = (date: Date) => {
+    const month = String(date.getMonth() + 1).padStart(2, '0');
+    const day = String(date.getDate()).padStart(2, '0');
+    return `${date.getFullYear()}-${month}-${day}`;
+  };
+
+  const weekdays = ['Su', 'Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa'];
+
+  // Custom Date Popup
+  let pop = document.querySelector<HTMLElement>('.date-pop');
+  if (!pop) {
+    pop = document.createElement('div');
+    pop.className = 'date-pop';
+    pop.hidden = true;
+    pop.innerHTML = '<div class="date-pop-chips"><button type="button" class="date-pop-chip" data-chip="weekend">A weekend</button><button type="button" class="date-pop-chip" data-chip="week">A week</button><button type="button" class="date-pop-chip" data-chip="month">A month</button><button type="button" class="date-pop-chip active" data-chip="custom">Custom</button></div><div class="date-pop-bar"><button type="button" data-cal-prev aria-label="Previous month">‹</button><strong data-cal-title></strong><button type="button" data-cal-next aria-label="Next month">›</button></div><div class="date-pop-week"></div><div class="date-pop-grid" role="grid"></div><div class="date-pop-footer"><div class="date-pop-summary" data-cal-summary></div><button type="button" class="date-pop-done-btn" data-cal-done>Done</button></div>';
+    document.body.appendChild(pop);
+    const weekRow = pop.querySelector<HTMLElement>('.date-pop-week');
+    if (weekRow) weekRow.innerHTML = weekdays.map((name) => `<span>${name}</span>`).join('');
+  }
+
+  const grid = pop.querySelector<HTMLElement>('.date-pop-grid');
+  const title = pop.querySelector<HTMLElement>('[data-cal-title]');
+  const summaryEl = pop.querySelector<HTMLElement>('[data-cal-summary]');
+  const doneBtn = pop.querySelector<HTMLElement>('[data-cal-done]');
+  let activeInput: HTMLInputElement | null = null;
+  let viewDate = new Date();
+
+  const placePop = (field: HTMLElement) => {
+    const box = field.getBoundingClientRect();
+    const width = 336;
+    const left = Math.min(Math.max(8, box.left), window.innerWidth - width - 8);
+    pop!.style.left = `${left}px`;
+    pop!.style.top = `${box.bottom + 8}px`;
+  };
+
+  const renderCal = () => {
+    if (!grid || !title || !activeInput) return;
+    const year = viewDate.getFullYear();
+    const month = viewDate.getMonth();
+    title.textContent = `${tripMonths[month]} ${year}`;
+    let min = todayIso;
+    if (activeInput === checkOut && checkIn?.value) min = checkIn.value;
+
+    const rangeStart = checkIn?.value || '';
+    const rangeEnd = checkOut?.value || '';
+
+    const first = new Date(year, month, 1).getDay();
+    const count = new Date(year, month + 1, 0).getDate();
+    const cells: string[] = [];
+    for (let i = 0; i < first; i += 1) cells.push('<span></span>');
+    for (let day = 1; day <= count; day += 1) {
+      const iso = isoOf(new Date(year, month, day));
+      const disabled = iso < min;
+      const isStart = iso === rangeStart;
+      const isEnd = iso === rangeEnd;
+      const isMid = rangeStart && rangeEnd && iso > rangeStart && iso < rangeEnd;
+      const classes: string[] = [];
+      if (isStart) classes.push('range-start');
+      if (isEnd) classes.push('range-end');
+      if (isMid) classes.push('range-mid');
+      cells.push(`<button type="button" data-iso="${iso}" ${disabled ? 'disabled' : ''} class="${classes.join(' ')}" aria-pressed="${iso === activeInput.value ? 'true' : 'false'}">${day}</button>`);
+    }
+    grid.innerHTML = cells.join('');
+
+    if (summaryEl) {
+      if (rangeStart && rangeEnd) {
+        const d1 = new Date(rangeStart).getTime();
+        const d2 = new Date(rangeEnd).getTime();
+        const diff = Math.max(1, Math.round((d2 - d1) / (1000 * 60 * 60 * 24)));
+        summaryEl.innerHTML = `<span>🏨 ${rangeStart.slice(5)} → ${rangeEnd.slice(5)} (${diff} ${diff === 1 ? 'night' : 'nights'})</span>`;
+      } else if (rangeStart) {
+        summaryEl.textContent = `🏨 Check-in ${rangeStart}`;
+      } else {
+        summaryEl.textContent = 'Select hotel dates';
+      }
+    }
+  };
+
+  const openCal = (input: HTMLInputElement) => {
+    activeInput = input;
+    const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(input.value);
+    viewDate = match ? new Date(Number(match[1]), Number(match[2]) - 1, 1) : new Date();
+    const field = document.getElementById('hotel-dates-block') || input.closest<HTMLElement>('.trego-dates-block');
+    if (field) placePop(field);
+    pop!.hidden = false;
+    renderCal();
+  };
+
+  const closeCal = () => { if (pop) { pop.hidden = true; activeInput = null; } };
+  doneBtn?.addEventListener('click', closeCal);
+
+  // Duration chips handler
+  pop.querySelectorAll<HTMLButtonElement>('[data-chip]').forEach((chip) => {
+    chip.addEventListener('click', () => {
+      pop!.querySelectorAll('[data-chip]').forEach((c) => c.classList.remove('active'));
+      chip.classList.add('active');
+      const type = chip.dataset.chip;
+      if (!checkIn || !checkOut) return;
+      const baseDate = checkIn.value ? new Date(checkIn.value + 'T00:00:00') : new Date();
+      if (type === 'weekend') {
+        const day = baseDate.getDay();
+        const daysToFriday = (5 - day + 7) % 7 || 7;
+        const friday = new Date(baseDate.getTime() + daysToFriday * 86400000);
+        const sunday = new Date(friday.getTime() + 2 * 86400000);
+        checkIn.value = isoOf(friday);
+        checkOut.value = isoOf(sunday);
+      } else if (type === 'week') {
+        const nextWeek = new Date(baseDate.getTime() + 7 * 86400000);
+        checkOut.value = isoOf(nextWeek);
+      } else if (type === 'month') {
+        const nextMonth = new Date(baseDate.getTime() + 30 * 86400000);
+        checkOut.value = isoOf(nextMonth);
+      }
+      updateDateDisplays();
+      if (type !== 'custom') {
+        closeCal();
+      } else {
+        renderCal();
+      }
+    });
+  });
+
+  document.querySelectorAll<HTMLElement>('[data-hotel-date-target]').forEach((datePart) => {
+    datePart.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const targetId = datePart.getAttribute('data-hotel-date-target');
+      if (targetId === 'hotel-in' && checkIn) openCal(checkIn);
+      else if (targetId === 'hotel-out' && checkOut) openCal(checkOut);
+    });
+  });
+
+  document.getElementById('hotel-dates-block')?.addEventListener('click', (e) => {
+    const target = (e.target as HTMLElement).closest('[data-hotel-date-target]');
+    if (!target && checkIn) {
+      openCal(checkIn);
+    }
+  });
+
+  if (pop) {
+    pop.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const target = e.target as HTMLElement;
+      if (target.matches('[data-cal-prev]')) {
+        viewDate = new Date(viewDate.getFullYear(), viewDate.getMonth() - 1, 1);
+        renderCal();
+      } else if (target.matches('[data-cal-next]')) {
+        viewDate = new Date(viewDate.getFullYear(), viewDate.getMonth() + 1, 1);
+        renderCal();
+      } else {
+        const btn = target.closest<HTMLButtonElement>('button[data-iso]');
+        if (btn && btn.dataset.iso && activeInput) {
+          activeInput.value = btn.dataset.iso;
+          if (activeInput === checkIn && checkOut && checkOut.value <= activeInput.value) {
+            const d1 = new Date(activeInput.value + 'T00:00:00');
+            const d2 = new Date(d1.getTime() + 3 * 86400000);
+            checkOut.value = isoOf(d2);
+          }
+          updateDateDisplays();
+          closeCal();
+        }
+      }
+    });
+  }
+
+  document.addEventListener('click', (e) => {
+    const target = e.target as Node;
+    if (pop && !pop.hidden && !pop.contains(target)) {
+      if ((target as HTMLElement).closest?.('#hotel-dates-block') || (target as HTMLElement).closest?.('.trego-dates-block')) return;
+      closeCal();
+    }
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') closeCal();
+  });
+
+  if (checkIn) {
+    checkIn.min = todayIso;
+    if (!checkIn.value || checkIn.value < todayIso) {
+      const d = new Date();
+      d.setDate(d.getDate() + 7);
+      checkIn.value = d.toISOString().slice(0, 10);
+    }
+    checkIn.addEventListener('change', () => {
+      if (checkOut && checkIn.value) {
+        checkOut.min = checkIn.value;
+        if (checkOut.value <= checkIn.value) {
+          const next = new Date(checkIn.value + 'T00:00:00');
+          next.setDate(next.getDate() + 3);
+          checkOut.value = next.toISOString().slice(0, 10);
+        }
+      }
+      updateDateDisplays();
+    });
+  }
+
+  if (checkOut) {
+    checkOut.min = checkIn?.value || todayIso;
+    if (!checkOut.value || checkOut.value <= (checkIn?.value || todayIso)) {
+      const d = new Date(checkIn?.value || todayIso);
+      d.setDate(d.getDate() + 3);
+      checkOut.value = d.toISOString().slice(0, 10);
+    }
+    checkOut.addEventListener('change', () => {
+      updateDateDisplays();
+    });
+  }
+
+  // Quick Chips
+  document.querySelectorAll<HTMLButtonElement>('[data-quick-hotel]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const city = btn.getAttribute('data-quick-hotel');
+      if (city && destInput) {
+        destInput.value = city;
+        form?.requestSubmit();
+      }
+    });
+  });
+
+  form?.addEventListener('submit', (event) => {
+    const error = form.querySelector<HTMLElement>('[data-hotel-error]');
+    if (error) error.textContent = '';
+    if (!checkIn?.value || !checkOut?.value || checkOut.value <= checkIn.value) {
+      event.preventDefault();
+      if (error) error.textContent = 'Check-out has to be after check-in.';
+    }
+  });
+
+  updateDateDisplays();
+</script>

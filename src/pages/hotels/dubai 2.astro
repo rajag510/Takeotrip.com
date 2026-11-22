@@ -1,0 +1,25 @@
+---
+import Base from '../../layouts/Base.astro';
+import Picture from '../../components/Picture.astro';
+import Enquiry from '../../components/Enquiry.astro';
+---
+<Base title="Hotels in Dubai" description="Hotels in Dubai: which area fits the trip. No invented nightly rate. Search opens on Booking.com." path="/hotels/dubai">
+  <section class="section">
+    <div class="wrap prose">
+      <p class="note"><a href="/hotels">Search hotels</a></p>
+      <h1>Hotels in Dubai</h1>
+      <Picture name="dubai" alt="Burj Khalifa and the Dubai skyline at dusk" widths={[640, 960]} width={960} height={640} sizes="(max-width: 800px) 100vw, 720px" />
+      <p>Pick the area before the hotel name. A cheap room in the wrong district becomes an expensive taxi, especially if you land at DXB and the hotel is in Deira, or the other way around.</p>
+      <h2>Where people from India usually stay</h2>
+      <ul>
+        <li><strong>Deira and Bur Dubai.</strong> Older commercial districts. Useful if you want markets and a shorter ride toward Sharjah.</li>
+        <li><strong>Downtown and Business Bay.</strong> Beside the Burj Khalifa. Better if the trip is a short city break and you will walk to the mall.</li>
+        <li><strong>Marina and JBR.</strong> The beach side. Further from the old city. Check the airport transfer time before you book a late landing.</li>
+      </ul>
+      <h2>What this page will not do</h2>
+      <p>There is no star ranking and no “from ₹” rate. Room prices move by the night. Use the hotel search on the <a href="/hotels">hotels page</a>. It opens Booking.com. Read the <a href="/visa/united-arab-emirates">UAE visa requirements</a> before you pay for a non-refundable room. <a href="/currency-converter">Currency converter</a>.</p>
+      <p>For a full trip enquiry, use the <a href="/holidays/dubai-holiday-package">Dubai holiday package</a> form. That form does not quote a package price either.</p>
+    </div>
+  </section>
+  <Enquiry level="h2" form="dubai-hotel-enquiry" title="Ask about a Dubai hotel area" intro="Tell us the month, the airport, and whether you want the beach or the old city. Do not expect a room rate in the reply." />
+</Base>

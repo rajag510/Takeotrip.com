@@ -1,0 +1,22 @@
+---
+import Base from '../../layouts/Base.astro';
+import Enquiry from '../../components/Enquiry.astro';
+---
+<Base title="Dubai holiday package" description="Dubai holiday package: flights, an area to stay, and the visa note. No package price on this page. Send the month and the city you fly from." path="/holidays/dubai-holiday-package">
+  <section class="section">
+    <div class="wrap prose">
+      <p class="note"><a href="/holidays">Plan a holiday</a></p>
+      <h1>Dubai holiday package</h1>
+      <p>A Dubai holiday here is usually a short flight plus a hotel in one district. Takeotrip can take the enquiry. We do not publish a package price, because the fare and the room both move.</p>
+      <h2>What people ask us to line up</h2>
+      <ul>
+        <li>Flights from Delhi, Mumbai, or Bangalore. Cached fares, when we show them, are labelled. The ticket is bought on Aviasales.</li>
+        <li>A hotel area: Deira, Downtown, or the Marina. See <a href="/hotels/dubai">hotels in Dubai</a> before you name a tower.</li>
+        <li>The visa. <a href="/visa/united-arab-emirates">UAE visa requirements</a> come first if the ticket is non-refundable.</li>
+      </ul>
+      <h2>What a useful enquiry includes</h2>
+      <p>Departure city, travel month, number of people, and how many nights. Leave the passport number off this form. If you already need a visa filed, use the apply page on the UAE note.</p>
+    </div>
+  </section>
+  <Enquiry level="h2" form="dubai-package-enquiry" country="United Arab Emirates" title="Enquire about a Dubai holiday" intro="Tell us the month and the city you fly from. We will not invent a package price." />
+</Base>
